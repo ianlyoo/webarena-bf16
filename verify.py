@@ -3,6 +3,7 @@
 import argparse
 import collections
 import csv
+import hashlib
 import io
 import json
 import statistics
@@ -48,6 +49,21 @@ def metrics(episodes):
     )
 
 
+def check_reset(e):
+    reset = e["reset"]
+    digest = hashlib.sha256(e["steps"][0]["state"]["html"].encode()).hexdigest()
+    if digest != reset["initial_html_sha256"]:
+        raise ValueError("Initial observation differs from reset receipt")
+    if (
+        reset["contexts"] != 1
+        or reset["pages"] != len(e["start_url"].split(" |AND| "))
+        or reset["site_reset_requested"] is not False
+        or not reset["browser_version"]
+        or not set(reset["login_attempts"]).issubset(e["sites"])
+    ):
+        raise ValueError("Unexpected browser reset")
+
+
 def check(e):
     if (e["kind"], e["weights"], e["settings"]["model"], e["harness"]) != (
         "episode",
@@ -58,13 +74,14 @@ def check(e):
         raise ValueError("Wrong episode provenance")
     if not 1 <= len(e["steps"]) <= 30:
         raise ValueError("Step count outside protocol")
+    check_reset(e)
     if (e["steps"][-1]["action"] == "STOP") != (e["stop"] == "exit"):
         raise ValueError("Terminal action mismatch")
     if e["stop"].startswith("Reach max steps") and len(e["steps"]) != 30:
         raise ValueError("Unexpected step limit")
     expected = e["rule_factor"]
     if e["judge_messages"]:
-        verdict = e["judge"]["response"].lower()
+        verdict = e["judge"]["response"].strip().lower()
         if verdict not in ("correct", "incorrect", "partially correct"):
             raise ValueError("Unresolved judgement")
         expected *= int(verdict == "correct")

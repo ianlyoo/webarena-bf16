@@ -1,6 +1,8 @@
 """Run a single text-only WebArena-Lite episode with the released WebAgent-R1 components."""
 
 import argparse
+from datetime import datetime, timezone
+import hashlib
 import json
 import os
 import re
@@ -156,8 +158,10 @@ def episode(task, endpoint, settings, folder, fixture=False):
     env.site_route = restrict
     start = time.monotonic()
     cfg = dict(task)
+    login_sites = []
     if cfg["storage_state"]:
-        renew_comb(get_site_comb_from_filepath(cfg["storage_state"]), str(folder))
+        login_sites = get_site_comb_from_filepath(cfg["storage_state"])
+        renew_comb(login_sites, str(folder))
         cfg["storage_state"] = str(folder / Path(cfg["storage_state"]).name)
     path = folder / "task.json"
     path.write_text(json.dumps(cfg).replace(FEED_VALUE, "sandboxFeedValue7342"))
@@ -176,8 +180,19 @@ def episode(task, endpoint, settings, folder, fixture=False):
     )
     trajectory, history = [], []
     try:
+        if env.reset_finished or cfg["require_reset"]:
+            raise ValueError("Expected a fresh WebArena-Lite browser environment")
         obs, info = env.reset(options={"config_file": str(path)})
         result["reset_s"] = time.monotonic() - start
+        result["reset"] = dict(
+            at_utc=datetime.now(timezone.utc).isoformat(),
+            browser_version=env.browser.version,
+            contexts=len(env.browser.contexts),
+            pages=len(env.context.pages),
+            login_attempts=login_sites,
+            site_reset_requested=cfg["require_reset"],
+            initial_html_sha256=hashlib.sha256(safe(obs["text"]).encode()).hexdigest(),
+        )
         while True:
             state = {"url": safe(env.page.url), "html": safe(obs["text"])}
             trajectory.append({"observation": {"text": state["html"]}, "info": info})
@@ -235,7 +250,13 @@ def episode(task, endpoint, settings, folder, fixture=False):
         result["wall_s"] = time.monotonic() - start
         return result
     finally:
-        env.close()
+        # Shut down routed pages before the release tears down Playwright's event loop.
+        try:
+            if env.reset_finished:
+                env.context.close()
+                env.browser.close()
+        finally:
+            env.close()
 
 
 def params(seed, thinking):

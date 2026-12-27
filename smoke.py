@@ -8,6 +8,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from study import episode, params, tasks, URLS
+from verify import check_reset
 
 
 class Fixture(BaseHTTPRequestHandler):
@@ -68,6 +69,7 @@ def smoke(endpoint):
             r = episode(
                 task, endpoint or url + "/v1", params(42, False), Path(tmp), True
             )
+        check_reset(r)
         assert (
             r["score"] == 1
             and r["steps"][0]["action"] == "CLICK"
@@ -77,6 +79,7 @@ def smoke(endpoint):
             json.dumps(
                 dict(
                     kind=r["kind"],
+                    reset=r["reset"],
                     actions=[s["action"] for s in r["steps"]],
                     reset_s=r["reset_s"],
                     click_s=r["steps"][0]["browser_s"],

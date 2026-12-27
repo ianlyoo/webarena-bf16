@@ -27,8 +27,8 @@ def grade(messages, key):
     candidate = data["candidates"][0]
     text = "".join(
         p["text"] for p in candidate["content"]["parts"] if not p.get("thought")
-    ).strip()
-    if candidate["finishReason"] != "STOP" or text.lower() not in (
+    )
+    if candidate["finishReason"] != "STOP" or text.strip().lower() not in (
         "correct",
         "incorrect",
         "partially correct",
@@ -57,7 +57,7 @@ def main():
         decision = grade(messages, key)
         episode["judge"] = decision
         episode["score"] = episode["rule_factor"] * int(
-            decision["response"].lower() == "correct"
+            decision["response"].strip().lower() == "correct"
         )
         part = path.with_suffix(".partial")
         part.write_text(json.dumps(episode, ensure_ascii=False, indent=2) + "\n")
