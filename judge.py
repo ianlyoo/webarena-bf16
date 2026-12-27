@@ -155,6 +155,7 @@ def grade_folder(folder, provider, send):
         if len(votes(existing)) > CALLS[provider] or any(
             v["prompt_sha256"] != prompt_digest(messages)
             or v["request"] != request_body(messages, provider)
+            or v["failure"] != failure(v, provider)
             for v in existing
         ):
             raise ValueError("Inconsistent saved calls")
@@ -173,10 +174,12 @@ def grade_folder(folder, provider, send):
             )
             if call["failure"]:
                 failures += 1
-                if (
-                    failures >= 3
-                    or call.get("http_status") in (400, 401, 403, 404, 429)
-                    or call["failure"] == "model_mismatch"
+                if failures >= 3 or call.get("http_status") in (
+                    400,
+                    401,
+                    403,
+                    404,
+                    429,
                 ):
                     raise RuntimeError(
                         f"Unresolved call on {path.name}. Inspect the saved log and resume."

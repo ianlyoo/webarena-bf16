@@ -267,6 +267,75 @@ def task_index():
     return rows
 
 
+def primary_call_table(episodes):
+    """Count primary attempts, including failed calls on unfinished episodes."""
+    index = task_index()
+    groups = {"All": [], **{site: [] for site in PORTS.values()}}
+    for episode in episodes:
+        task = episode["task_id"]
+        row = index[task]
+        if row["group"] != episode["group"]:
+            raise ValueError(f"Unexpected rubric family on task {task}")
+        if episode["group"] != "rules":
+            groups[row["start_site"]].append(episode)
+            groups["All"].append(episode)
+
+    output = io.StringIO()
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(
+        [
+            "site",
+            "semantic_tasks",
+            "pending",
+            "calls",
+            "invalid",
+            "refusals",
+            "model_mismatches",
+            "refusal_or_mismatch",
+            "affected_ids",
+        ]
+    )
+    for site, group in groups.items():
+        pending = total = invalid = refusals = mismatches = flagged = 0
+        affected = set()
+        for episode in group:
+            valid = 0
+            for call in episode.get("judges", {}).get("primary", []):
+                error = failure(call, "primary")
+                if (
+                    call["request_model"] != PRIMARY
+                    or call["request"]["model"] != PRIMARY
+                    or error != call["failure"]
+                    or valid >= CALLS["primary"]
+                ):
+                    raise ValueError("Inconsistent primary call record")
+                total += 1
+                valid += error is None
+                invalid += error is not None
+                refused = call["stop_reason"] == "refusal"
+                substituted = bool(call["model"]) and call["model"] != PRIMARY
+                refusals += refused
+                mismatches += substituted
+                if refused or substituted:
+                    flagged += 1
+                    affected.add(episode["task_id"])
+            pending += valid < CALLS["primary"]
+        writer.writerow(
+            [
+                site,
+                len(group),
+                pending,
+                total,
+                invalid,
+                refusals,
+                mismatches,
+                flagged,
+                " ".join(map(str, sorted(affected))),
+            ]
+        )
+    return output.getvalue()
+
+
 def check_task(e, row):
     first = e["start_url"].split(" |AND| ")[0]
     if (
@@ -503,6 +572,7 @@ def outputs(results):
         summary, judges = table(run)
         yield name + ".csv", summary
         yield name + "-judges.json", judges
+        yield name + "-judge-calls.csv", primary_call_table(run.values())
         if name != "primary":
             comparison = paired(runs["primary"], run)
             yield name + "-paired.json", json.dumps(comparison, indent=2) + "\n"
@@ -515,8 +585,15 @@ if __name__ == "__main__":
     mode.add_argument("--places-only", action="store_true")
     mode.add_argument("--probes-only", action="store_true")
     mode.add_argument("--review-ids", action="store_true")
+    mode.add_argument("--judge-status", type=Path, metavar="RUN")
     args = parser.parse_args()
     results = ROOT / "results"
+    if args.judge_status:
+        files = sorted(args.judge_status.glob("[0-9][0-9][0-9].json"))
+        if not files:
+            parser.error("No episodes in the specified folder")
+        print(primary_call_table(json.loads(p.read_text()) for p in files), end="")
+        raise SystemExit
     if args.review_ids:
         print(*failure_sample(load_runs(results)["primary"]))
         raise SystemExit
