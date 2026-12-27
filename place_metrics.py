@@ -211,6 +211,8 @@ def control_table(baseline, attempts):
             "latitude": "",
             "longitude": "",
             "destination": "",
+            "distance_m": "",
+            "duration_s": "",
             "time": "",
             "webrl_to": "",
             "webrl_time_visible": "",
@@ -264,6 +266,8 @@ def control_table(baseline, attempts):
             latitude=b["lat"],
             longitude=b["lon"],
             destination=b["label"],
+            distance_m=route_data["distance_m"],
+            duration_s=route_data["duration_s"],
             time=route_data["display_time"],
             webrl_to=parser.value or "",
             webrl_time_visible=int(route["display"] in record["webrl"]),
@@ -280,13 +284,49 @@ def control_table(baseline, attempts):
     return dest.getvalue()
 
 
+def shared_time_example(table):
+    """Validate the illustrative pair in each view before including it in prose."""
+    rows = list(csv.DictReader(io.StringIO(table)))
+    pair = []
+    for name, prefix in (
+        ("Philadelphia, PA", "Philadelphia Museum of Art,"),
+        ("Philadelphia, Pennsylvania", "Bensalem,"),
+    ):
+        subset = [r for r in rows if r["query"] == name]
+        if {r["map_view"] for r in subset} != {"default", "south"}:
+            raise ValueError("Missing view in the shared-time example")
+        for row in subset:
+            if not row["destination"].startswith(prefix) or any(
+                row[k] != subset[0][k]
+                for k in ("osm_type", "osm_id", "distance_m", "duration_s", "time")
+            ):
+                raise ValueError("Place or time changed across views")
+        pair.append(subset[0])
+    a, b = pair
+    if (
+        a["time"] != b["time"]
+        or a["osm_id"] == b["osm_id"]
+        or a["duration_s"] == b["duration_s"]
+    ):
+        raise ValueError("Expected distinct routes with equal rounded times")
+    hours, minutes = map(int, a["time"].split(":"))
+    return (
+        f"In both map views, “{a['query']}” selected the Philadelphia Museum of Art "
+        f"({float(a['distance_m']) / 1000:.0f} km) and “{b['query']}” selected a point in Bensalem "
+        f"({float(b['distance_m']) / 1000:.0f} km). Both routes displayed {hours} h {minutes} min. "
+        "The time alone could not identify the destination.\n"
+    )
+
+
 def place_outputs(folder):
     baseline = json.loads((folder / "places.json").read_text())
     trials = [
         json.loads(line)
         for line in (folder / "place-controls.jsonl").read_text().splitlines()
     ]
+    table = control_table(baseline, trials)
     return {
         **map_observations(baseline),
-        "place-controls.csv": control_table(baseline, trials),
+        "place-controls.csv": table,
+        "map-observation.md": shared_time_example(table),
     }
