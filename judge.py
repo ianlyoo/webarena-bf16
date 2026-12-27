@@ -3,9 +3,9 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
 PRIMARY = "claude-opus-4-6"
 SECONDARY = "gemini-3.1-flash-lite"
@@ -62,15 +62,15 @@ def grade(messages, provider, send):
         if data["model"] != PRIMARY or data["stop_reason"] != "end_turn":
             raise ValueError("Unexpected primary model or unfinished decision")
         text = "".join(x["text"] for x in data["content"] if x["type"] == "text")
-        decision = dict(
-            model=PRIMARY,
-            version=data["model"],
-            api_version=API_VERSION,
-            settings=CLAUDE_SETTINGS,
-            response=text,
-            input_tokens=data["usage"]["input_tokens"],
-            output_tokens=data["usage"]["output_tokens"],
-        )
+        decision = {
+            "model": PRIMARY,
+            "version": data["model"],
+            "api_version": API_VERSION,
+            "settings": CLAUDE_SETTINGS,
+            "response": text,
+            "input_tokens": data["usage"]["input_tokens"],
+            "output_tokens": data["usage"]["output_tokens"],
+        }
     elif provider == "secondary":
         payload = {
             "systemInstruction": {"parts": [{"text": system}]},
@@ -85,14 +85,14 @@ def grade(messages, provider, send):
             p["text"] for p in candidate["content"]["parts"] if not p.get("thought")
         )
         usage = data["usageMetadata"]
-        decision = dict(
-            model=SECONDARY,
-            version=data["modelVersion"],
-            settings=GEMINI_SETTINGS,
-            response=text,
-            input_tokens=usage["promptTokenCount"],
-            output_tokens=usage["totalTokenCount"] - usage["promptTokenCount"],
-        )
+        decision = {
+            "model": SECONDARY,
+            "version": data["modelVersion"],
+            "settings": GEMINI_SETTINGS,
+            "response": text,
+            "input_tokens": usage["promptTokenCount"],
+            "output_tokens": usage["totalTokenCount"] - usage["promptTokenCount"],
+        }
     else:
         raise ValueError("Unknown provider")
     if text.strip().lower() not in LABELS:

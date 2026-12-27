@@ -9,16 +9,17 @@ import json
 import statistics
 from pathlib import Path
 from urllib.parse import urlsplit
-from serve import MODEL, REVISION
-from prepare import REV
+
 from judge import (
-    PRIMARY,
-    SECONDARY,
+    API_VERSION,
     CLAUDE_SETTINGS,
     GEMINI_SETTINGS,
     LABELS,
-    API_VERSION,
+    PRIMARY,
+    SECONDARY,
 )
+from prepare import REV
+from serve import MODEL, REVISION
 
 ROOT = Path(__file__).resolve().parent
 PORTS = {8082: "Shopping", 8083: "Admin", 8080: "Forum", 9001: "GitLab", 9003: "Map"}
@@ -69,19 +70,19 @@ def sensitivity(episodes):
     ]
     exact = sum(a == b for _, (a, b) in called)
     secondary = sum(e["rule_factor"] * int(b == "correct") for e, (_, b) in called)
-    return dict(
-        eligible=len(eligible),
-        called=len(called),
-        no_page_evidence=[e["task_id"] for e, pair in pairs if not pair],
-        exact_agreements=exact,
-        binary_agreements=len(called) - len(changes),
-        exact_disagreement_ids=[e["task_id"] for e, (a, b) in called if a != b],
-        binary_disagreement_ids=changes,
-        primary_successes=sum(e["score"] for e in eligible),
-        secondary_successes=secondary,
-        combined_secondary_successes=secondary
+    return {
+        "eligible": len(eligible),
+        "called": len(called),
+        "no_page_evidence": [e["task_id"] for e, pair in pairs if not pair],
+        "exact_agreements": exact,
+        "binary_agreements": len(called) - len(changes),
+        "exact_disagreement_ids": [e["task_id"] for e, (a, b) in called if a != b],
+        "binary_disagreement_ids": changes,
+        "primary_successes": sum(e["score"] for e in eligible),
+        "secondary_successes": secondary,
+        "combined_secondary_successes": secondary
         + sum(e["score"] for e in episodes if e["group"] == "rules"),
-    )
+    }
 
 
 def metrics(episodes):
@@ -95,26 +96,26 @@ def metrics(episodes):
     limits = sum(e["stop"].startswith("Reach max steps") for e in episodes)
     invalid = sum(s["parse_error"] is not None for s in steps)
     generated = sum(s["usage"]["completion_tokens"] for s in steps)
-    return dict(
-        n=n,
-        successes=successes,
-        success_pct=round(successes * 100 / n, 2),
-        steps=total,
-        steps_per_episode=round(total / n, 2),
-        exit_pct=round(exits * 100 / n, 2),
-        limit_pct=round(limits * 100 / n, 2),
-        other_stops=n - exits - limits,
-        invalid=invalid,
-        invalid_pct=round(invalid * 100 / total, 2),
-        execution_errors=sum(bool(s.get("execution_error")) for s in steps),
-        total_generated=generated,
-        generated_per_step=round(generated / total, 2),
-        prompt_per_step=round(
+    return {
+        "n": n,
+        "successes": successes,
+        "success_pct": round(successes * 100 / n, 2),
+        "steps": total,
+        "steps_per_episode": round(total / n, 2),
+        "exit_pct": round(exits * 100 / n, 2),
+        "limit_pct": round(limits * 100 / n, 2),
+        "other_stops": n - exits - limits,
+        "invalid": invalid,
+        "invalid_pct": round(invalid * 100 / total, 2),
+        "execution_errors": sum(bool(s.get("execution_error")) for s in steps),
+        "total_generated": generated,
+        "generated_per_step": round(generated / total, 2),
+        "prompt_per_step": round(
             statistics.mean(s["usage"]["prompt_tokens"] for s in steps), 2
         ),
-        mean_request_s=round(statistics.mean(s["request_s"] for s in steps), 2),
-        median_request_s=round(statistics.median(s["request_s"] for s in steps), 2),
-    )
+        "mean_request_s": round(statistics.mean(s["request_s"] for s in steps), 2),
+        "median_request_s": round(statistics.median(s["request_s"] for s in steps), 2),
+    }
 
 
 def check_reset(e):
