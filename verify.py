@@ -24,6 +24,7 @@ from place_metrics import place_outputs
 from prepare import REV
 from protocol import params
 from serve import MODEL, REVISION
+from show_step import transition
 
 ROOT = Path(__file__).resolve().parent
 DESIGN = json.loads((ROOT / "design.json").read_text())
@@ -341,7 +342,44 @@ def paired(primary, variant):
     return {"unpaired_ids": [i for i in planned if i not in variant], "blocks": rows}
 
 
-def outputs(results):
+def failure_sample(primary):
+    failed = [i for i, e in primary.items() if e["score"] == 0]
+    return sorted(
+        failed, key=lambda i: hashlib.sha256(f"failure-v1-{i}".encode()).digest()
+    )[:30]
+
+
+def review_table(primary, notes):
+    expected = failure_sample(primary)
+    if sorted(note["task_id"] for note in notes) != sorted(expected):
+        raise ValueError("Failure review must cover each selected ID once")
+    groups = collections.defaultdict(list)
+    for note in notes:
+        i = note["task_id"]
+        step = transition(primary[i], note["decision"])
+        evidence = {
+            "before": step["before"]["html"],
+            "reply": step["reply"]["content"],
+            "command": step["command"],
+            "execution_error": step["execution_error"],
+            "after": step["after"]["html"] if step["after"] else None,
+        }
+        quote = note["quote"]
+        category = note["category"].strip()
+        if not category or not note["finding"].strip():
+            raise ValueError(f"Incomplete review of task {i}")
+        if not quote.strip() or quote not in (evidence.get(note["field"]) or ""):
+            raise ValueError(f"Review evidence missing from task {i}")
+        groups[category].append(i)
+    output = io.StringIO()
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(["category", "count", "task_ids"])
+    for label, ids in sorted(groups.items()):
+        writer.writerow([label, len(ids), " ".join(map(str, sorted(ids)))])
+    return output.getvalue()
+
+
+def load_runs(results):
     manifest = json.loads((results / "manifest.json").read_text())
     runs = {}
     for run in manifest["runs"]:
@@ -360,6 +398,14 @@ def outputs(results):
         isinstance(v, str) and v.strip() for v in exclusions.values()
     ):
         raise ValueError("Every missing primary task needs a reason")
+    return runs
+
+
+def outputs(results):
+    runs = load_runs(results)
+    if failure_sample(runs["primary"]):
+        notes = json.loads((results / "failure-review.json").read_text())
+        yield "failure-review.csv", review_table(runs["primary"], notes)
     for name, run in runs.items():
         summary, judges = table(run)
         yield name + ".csv", summary
@@ -372,9 +418,14 @@ def outputs(results):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--places-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--places-only", action="store_true")
+    mode.add_argument("--review-ids", action="store_true")
     args = parser.parse_args()
     results = ROOT / "results"
+    if args.review_ids:
+        print(*failure_sample(load_runs(results)["primary"]))
+        raise SystemExit
     generated = place_outputs(results / "environment")
     if not args.places_only:
         generated.update(outputs(results))
