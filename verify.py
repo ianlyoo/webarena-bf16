@@ -23,6 +23,7 @@ from judge import (
 from place_metrics import place_outputs
 from prepare import REV
 from protocol import params
+from replay import replay
 from serve import MODEL, REVISION
 from show_step import transition
 
@@ -204,6 +205,7 @@ def check(e, condition):
     if not 1 <= len(e["steps"]) <= 30:
         raise ValueError("Step count outside protocol")
     check_reset(e)
+    replay(e)
     if (e["steps"][-1]["action"] == "STOP") != (e["stop"] == "exit"):
         raise ValueError("Terminal action mismatch")
     if e["stop"] != stopping_rule(e["steps"]):

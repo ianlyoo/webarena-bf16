@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 import requests
 from prepare import DEST, ROOT, REV
 from protocol import params
+from replay import digest
 from serve import REVISION as WEIGHTS
 
 URLS = {
@@ -207,8 +208,9 @@ def episode(task, endpoint, settings, folder, fixture=False):
             messages = template.construct(
                 trajectory, task["intent"], {"action_history": ["None", *history]}
             )
-            then = time.monotonic()
             body = dict(settings, messages=messages)
+            submitted = digest(body["messages"])
+            then = time.monotonic()
             if endpoint == "stdio":
                 print("REQUEST " + json.dumps(body), flush=True)
                 reply = json.loads(input())
@@ -227,6 +229,7 @@ def episode(task, endpoint, settings, folder, fixture=False):
             history.append(content)
             step = dict(
                 state=state,
+                messages_sha256=submitted,
                 raw=choice["message"],
                 command=command,
                 parse_error=err,

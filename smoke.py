@@ -9,6 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from study import episode, params, tasks, URLS
 from verify import check_reset
+from replay import replay
 
 
 class Fixture(BaseHTTPRequestHandler):
@@ -70,6 +71,7 @@ def smoke(endpoint):
                 task, endpoint or url + "/v1", params(42, False), Path(tmp), True
             )
         check_reset(r)
+        replay(r)
         assert (
             r["score"] == 1
             and r["steps"][0]["action"] == "CLICK"
