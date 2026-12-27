@@ -39,6 +39,20 @@ def check(site):
                 )
                 page.get_by_text("question", exact=True).first.wait_for()
                 print("IDs 9, 25: authenticated tasks page and issue filter accessible")
+                for i, term in ((44, "better"), (45, "homepage")):
+                    rubric = tasks[i]["eval"]
+                    repo, iid = rubric["reference_url"].split("/-/issues/")
+                    project = repo.removeprefix(URLS["GITLAB"] + "/").replace("/", "%2F")
+                    data = ctx.request.get(
+                        f"{URLS['GITLAB']}/api/v4/projects/{project}/issues/{iid}"
+                    )
+                    assert data.ok, (i, data.status)
+                    issue = data.json()
+                    assert term in issue["title"].lower()
+                    reference = rubric["reference_answers"]["fuzzy_match"][0]
+                    assert issue["state"] in ("opened", "closed")
+                    assert ("closed" in reference) == (issue["state"] == "closed")
+                    print(f"ID {i}: issue title and {issue['state']} state match")
             elif site == "shopping_admin":
                 page.goto(URLS["SHOPPING_ADMIN"])
                 page.get_by_text("Dashboard", exact=True).first.wait_for()
