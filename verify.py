@@ -21,9 +21,11 @@ from judge import (
     request_body,
 )
 from prepare import REV
+from protocol import params
 from serve import MODEL, REVISION
 
 ROOT = Path(__file__).resolve().parent
+DESIGN = json.loads((ROOT / "design.json").read_text())
 PORTS = {8082: "Shopping", 8083: "Admin", 8080: "Forum", 9001: "GitLab", 9003: "Map"}
 
 
@@ -148,9 +150,17 @@ def metrics(episodes):
         "success_pct": round(successes * 100 / n, 2),
         "steps": total,
         "steps_per_episode": round(total / n, 2),
+        "exits": exits,
+        "limits": limits,
         "exit_pct": round(exits * 100 / n, 2),
         "limit_pct": round(limits * 100 / n, 2),
         "other_stops": n - exits - limits,
+        "parse_stops": sum(e["stop"].startswith("Failed to parse") for e in episodes),
+        "repeat_stops": sum(e["stop"].startswith("Same action") for e in episodes),
+        "truncated": sum(s["finish"] == "length" for s in steps),
+        "episodes_with_truncation": sum(
+            any(s["finish"] == "length" for s in e["steps"]) for e in episodes
+        ),
         "invalid": invalid,
         "invalid_pct": round(invalid * 100 / total, 2),
         "execution_errors": sum(bool(s.get("execution_error")) for s in steps),
@@ -179,7 +189,7 @@ def check_reset(e):
         raise ValueError("Unexpected browser reset")
 
 
-def check(e):
+def check(e, condition):
     if (e["kind"], e["weights"], e["settings"]["model"], e["harness"]) != (
         "episode",
         REVISION,
@@ -187,13 +197,15 @@ def check(e):
         REV,
     ):
         raise ValueError("Wrong episode provenance")
+    if e["settings"] != params(condition["seed"], condition["thinking"]):
+        raise ValueError("Sampling settings do not match the design")
     if not 1 <= len(e["steps"]) <= 30:
         raise ValueError("Step count outside protocol")
     check_reset(e)
     if (e["steps"][-1]["action"] == "STOP") != (e["stop"] == "exit"):
         raise ValueError("Terminal action mismatch")
-    if e["stop"].startswith("Reach max steps") and len(e["steps"]) != 30:
-        raise ValueError("Unexpected step limit")
+    if e["stop"] != stopping_rule(e["steps"]):
+        raise ValueError("Stop reason differs from the recorded decisions")
     expected = e["rule_factor"]
     pair = labels(e)
     if pair:
@@ -202,9 +214,27 @@ def check(e):
         raise ValueError("Score disagrees with recorded rubric factors")
 
 
-def table(folder, ids):
-    rows = []
-    groups = collections.defaultdict(list)
+def stopping_rule(steps):
+    """Verify the first terminal decision, including the precedence at the limit."""
+    for n, step in enumerate(steps, 1):
+        last = steps[max(0, n - 5) : n]
+        if step["action"] == "STOP":
+            reason = "exit"
+        elif n == 30:
+            reason = "Reach max steps 30"
+        elif n >= 5 and all(s["action"] == "NONE" for s in last):
+            reason = "Failed to parse actions for 5 times"
+        elif n >= 5 and len({s["raw"]["content"] or "" for s in last}) == 1:
+            reason = "Same action for 5 times"
+        else:
+            continue
+        if n != len(steps):
+            raise ValueError("Decisions after termination")
+        return reason
+    raise ValueError("Episode has no terminal decision")
+
+
+def read_run(folder, ids, condition):
     files = {int(p.stem): p for p in folder.glob("[0-9][0-9][0-9].json")}
     if (
         len(set(ids)) != len(ids)
@@ -212,13 +242,27 @@ def table(folder, ids):
         or not set(ids) <= set(range(165))
     ):
         raise ValueError("Unmatched task IDs")
+    episodes = {}
     for i in ids:
         e = json.loads(files[i].read_text())
         if e["task_id"] != i:
             raise ValueError(f"Misnamed episode {i}")
-        check(e)
+        check(e, condition)
+        episodes[i] = e
+    return episodes
+
+
+def table(run):
+    rows = []
+    groups = collections.defaultdict(list)
+    for e in run.values():
         site = PORTS[urlsplit(e["start_url"]).port]
-        for key in ("All", site, "Rules" if e["group"] == "rules" else "Semantic"):
+        keys = ["All", site, "Rules" if e["group"] == "rules" else "Semantic"]
+        if e["group"] in ("answer", "page"):
+            keys.append(e["group"].title())
+        if len(e["sites"]) > 1:
+            keys.append("Multiple sites")
+        for key in keys:
             groups[key].append(e)
     for label, episodes in groups.items():
         rows.append(dict(group=label, **metrics(episodes)))
@@ -231,21 +275,81 @@ def table(folder, ids):
     return out.getvalue(), json.dumps(sensitivity(groups["All"]), indent=2) + "\n"
 
 
+def paired(primary, variant):
+    planned = DESIGN["paired_core"] + DESIGN["paired_extra"]
+    if not variant or not set(variant) <= set(planned) & set(primary):
+        raise ValueError("Unexpected or unmatched comparison IDs")
+    ids = [i for i in planned if i in variant]
+    for i in ids:
+        for key in ("old_task_id", "intent", "group", "start_url", "sites"):
+            if primary[i][key] != variant[i][key]:
+                raise ValueError(f"Pair {i} differs on {key}")
+    rows = []
+    for block, selected in [
+        ("all", ids),
+        ("core", [i for i in ids if i in DESIGN["paired_core"]]),
+        ("extra", [i for i in ids if i in DESIGN["paired_extra"]]),
+    ]:
+        if not selected:
+            continue
+        before = metrics([primary[i] for i in selected])
+        after = metrics([variant[i] for i in selected])
+        gains = [i for i in selected if primary[i]["score"] < variant[i]["score"]]
+        losses = [i for i in selected if primary[i]["score"] > variant[i]["score"]]
+        rows.append(
+            {
+                "block": block,
+                "ids": selected,
+                "primary": before,
+                "variant": after,
+                "gained_ids": gains,
+                "lost_ids": losses,
+                "paired_change_pp": round(
+                    100 * (len(gains) - len(losses)) / len(selected), 2
+                ),
+                "outcome_flips": len(gains) + len(losses),
+            }
+        )
+    return {"unpaired_ids": [i for i in planned if i not in variant], "blocks": rows}
+
+
+def outputs(results):
+    manifest = json.loads((results / "manifest.json").read_text())
+    runs = {}
+    for run in manifest["runs"]:
+        name = run["name"]
+        if name in runs or name not in {"primary", *DESIGN["conditions"]}:
+            raise ValueError("Duplicate or unknown condition")
+        condition = (
+            DESIGN["primary"] if name == "primary" else DESIGN["conditions"][name]
+        )
+        runs[name] = read_run(results / name, run["ids"], condition)
+    if not runs.get("primary"):
+        raise ValueError("Missing primary run")
+    exclusions = manifest.get("excluded", {})
+    missing = set(range(165)) - runs["primary"].keys()
+    if set(exclusions) != {str(i) for i in missing} or not all(
+        isinstance(v, str) and v.strip() for v in exclusions.values()
+    ):
+        raise ValueError("Every missing primary task needs a reason")
+    for name, run in runs.items():
+        summary, judges = table(run)
+        yield name + ".csv", summary
+        yield name + "-judges.json", judges
+        if name != "primary":
+            comparison = paired(runs["primary"], run)
+            yield name + "-paired.json", json.dumps(comparison, indent=2) + "\n"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    manifest = json.loads((ROOT / "results/manifest.json").read_text())
-    if not manifest["runs"]:
-        raise SystemExit("No reported runs")
-    for run in manifest["runs"]:
-        name = run["name"]
-        summary, judges = table(ROOT / "results" / name, run["ids"])
-        for suffix, value in ((".csv", summary), ("-judges.json", judges)):
-            output = ROOT / "tables" / (name + suffix)
-            if args.write:
-                output.parent.mkdir(exist_ok=True)
-                output.write_text(value)
-            if output.read_text() != value:
-                raise SystemExit(f"Metric mismatch in {output.name}")
-            print(output.name, value, sep="\n")
+    for name, value in dict(outputs(ROOT / "results")).items():
+        output = ROOT / "tables" / name
+        if args.write:
+            output.parent.mkdir(exist_ok=True)
+            output.write_text(value)
+        if output.read_text() != value:
+            raise SystemExit(f"Metric mismatch in {output.name}")
+        print("Verified", output.name)

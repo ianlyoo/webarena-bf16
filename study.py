@@ -15,7 +15,8 @@ from urllib.parse import urlsplit
 
 import requests
 from prepare import DEST, ROOT, REV
-from serve import MODEL, REVISION as WEIGHTS
+from protocol import params
+from serve import REVISION as WEIGHTS
 
 URLS = {
     k: "http://localhost:" + p
@@ -257,24 +258,6 @@ def episode(task, endpoint, settings, folder, fixture=False):
                 env.browser.close()
         finally:
             env.close()
-
-
-def params(seed, thinking):
-    return dict(
-        model=MODEL,
-        temperature=1.0,
-        top_p=0.9,
-        top_k=-1,
-        min_p=0.0,
-        repetition_penalty=1.0,
-        presence_penalty=0.0,
-        frequency_penalty=0.0,
-        seed=seed,
-        max_tokens=2048,
-        stream=False,
-        n=1,
-        chat_template_kwargs={"enable_thinking": thinking},
-    )
 
 
 if __name__ == "__main__":
