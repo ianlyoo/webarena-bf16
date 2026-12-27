@@ -27,11 +27,7 @@ PORTS = {8082: "Shopping", 8083: "Admin", 8080: "Forum", 9001: "GitLab", 9003: "
 
 def labels(episode):
     if not episode["judge_messages"]:
-        if (
-            episode.get("judges")
-            or episode["group"] == "answer"
-            or (episode["group"] == "page" and episode["rule_factor"] != 0)
-        ):
+        if episode.get("judges") or episode["group"] != "rules":
             raise ValueError("Missing semantic prompt or spurious verdict")
         return None
     if episode["group"] == "rules" or len(episode["judge_messages"]) != 1:
@@ -63,8 +59,7 @@ def labels(episode):
 
 def sensitivity(episodes):
     eligible = [e for e in episodes if e["group"] != "rules"]
-    pairs = [(e, labels(e)) for e in eligible]
-    called = [(e, pair) for e, pair in pairs if pair]
+    called = [(e, labels(e)) for e in eligible]
     changes = [
         e["task_id"] for e, (a, b) in called if (a == "correct") != (b == "correct")
     ]
@@ -73,7 +68,11 @@ def sensitivity(episodes):
     return {
         "eligible": len(eligible),
         "called": len(called),
-        "no_page_evidence": [e["task_id"] for e, pair in pairs if not pair],
+        "empty_page_ids": [
+            e["task_id"]
+            for e in eligible
+            if e["group"] == "page" and e["page_evidence"] == [""]
+        ],
         "exact_agreements": exact,
         "binary_agreements": len(called) - len(changes),
         "exact_disagreement_ids": [e["task_id"] for e, (a, b) in called if a != b],
