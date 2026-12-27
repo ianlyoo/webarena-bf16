@@ -1,7 +1,7 @@
 """Exercise the three map routing backends through the same UI and network policy as the runner."""
 
 from playwright.sync_api import sync_playwright
-from study import URLS, restrict
+from study import URLS, restrict, tasks
 
 
 def check_routes():
@@ -23,6 +23,18 @@ def check_routes():
             assert data["code"] == "Ok" and data["routes"][0]["legs"][0]["steps"]
             seconds[mode] = data["routes"][0]["duration"]
             page.locator("#sidebar_content table tr").first.wait_for(timeout=12000)
+            if mode == "car":
+                for task_id in (155, 158, 159):
+                    (criterion,) = [
+                        p
+                        for p in tasks[task_id]["eval"]["program_html"]
+                        if "routing_engines" in p["locator"]
+                    ]
+                    selected = page.evaluate(criterion["locator"])
+                    assert (
+                        str(selected) == criterion["required_contents"]["exact_match"]
+                    )
+                    print(f"ID {task_id}: car index {selected} matches the release")
             print(
                 mode, page.locator("#sidebar_content p").first.inner_text(), flush=True
             )
