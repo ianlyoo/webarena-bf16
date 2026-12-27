@@ -27,6 +27,17 @@ else
     docker run -d --name "$name" --memory="$memory" --cpus=4 -p "127.0.0.1:$port:$inside" "${opts[@]}" "${IMAGE:-$ref}"
 fi
 case "$site" in
+    gitlab)
+        # The sign-in page can briefly respond while reconfiguration replaces Puma.
+        for ((attempt=0;attempt<120;attempt++)); do
+            status=$(docker inspect --format '{{.State.Status}} {{.State.Health.Status}}' "$name")
+            case "$status" in
+                "running healthy") break ;;
+                "running starting"|"running unhealthy") sleep 5 ;;
+                *) echo "$status" >&2; exit 1 ;;
+            esac
+        done
+        [[ "$status" == "running healthy" ]] || { echo "$status" >&2; exit 1; } ;;
     shopping|shopping_admin)
         for ((attempt=0;attempt<60;attempt++)); do
             if docker exec "$name" mysqladmin ping --silent 2>/dev/null; then break; fi

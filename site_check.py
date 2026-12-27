@@ -30,9 +30,11 @@ def check(site):
                 assert "samsung" in page.title().lower()
                 print("ID 4: product page resolves")
             elif site == "gitlab":
-                page.goto(tasks[9]["eval"]["reference_url"])
-                assert page.url == tasks[9]["eval"]["reference_url"]
-                page.goto(tasks[25]["eval"]["reference_url"])
+                for i in (9, 25):
+                    url = tasks[i]["eval"]["reference_url"]
+                    response = page.goto(url)
+                    assert response.ok, (i, response.status)
+                    assert page.url == url, (i, "unexpected redirect")
                 assert (
                     "ffmpeg-python" in page.title().lower()
                     and "404" not in page.title()
