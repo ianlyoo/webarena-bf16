@@ -269,6 +269,9 @@ if __name__ == "__main__":
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000/v1")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--thinking", action="store_true")
+    parser.add_argument(
+        "--server-sha256", help="SHA-256 of the validated server record"
+    )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     output = args.out / f"{args.id:03d}.json"
@@ -280,6 +283,8 @@ if __name__ == "__main__":
             tasks[args.id], args.endpoint, params(args.seed, args.thinking), Path(tmp)
         )
     part = output.with_suffix(".partial")
+    if args.server_sha256:
+        result["server_sha256"] = args.server_sha256
     part.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     part.replace(output)
     print(args.id, result["stop"], len(result["steps"]), result["score"])

@@ -27,6 +27,7 @@ from prepare import REV
 from protocol import params
 from replay import replay
 from serve import MODEL, REVISION
+from server_record import validate as validate_server
 from show_step import transition
 
 ROOT = Path(__file__).resolve().parent
@@ -159,6 +160,8 @@ def metrics(episodes):
     limits = sum(e["stop"].startswith("Reach max steps") for e in episodes)
     invalid = sum(s["parse_error"] is not None for s in steps)
     generated = sum(s["usage"]["completion_tokens"] for s in steps)
+    accelerators = {e.get("accelerator") for e in episodes}
+    mixed = len(accelerators) > 1
     return {
         "n": n,
         "successes": successes,
@@ -184,8 +187,13 @@ def metrics(episodes):
         "prompt_per_step": round(
             statistics.mean(s["usage"]["prompt_tokens"] for s in steps), 2
         ),
-        "mean_request_s": round(statistics.mean(s["request_s"] for s in steps), 2),
-        "median_request_s": round(statistics.median(s["request_s"] for s in steps), 2),
+        "accelerator": "Mixed" if mixed else next(iter(accelerators)),
+        "mean_request_s": None
+        if mixed
+        else round(statistics.mean(s["request_s"] for s in steps), 2),
+        "median_request_s": None
+        if mixed
+        else round(statistics.median(s["request_s"] for s in steps), 2),
     }
 
 
@@ -301,6 +309,8 @@ def table(run):
     for e in run.values():
         site = PORTS[urlsplit(e["start_url"].split(" |AND| ")[0]).port]
         keys = ["All", site, "Rules" if e["group"] == "rules" else "Semantic"]
+        if e.get("accelerator"):
+            keys.append(e["accelerator"])
         if e["group"] in ("answer", "page"):
             keys.append(e["group"].title())
         if len(e["sites"]) > 1:
@@ -457,8 +467,32 @@ def load_runs(results):
     return runs
 
 
+def hardware_table(runs, folder):
+    records = {}
+    for path in folder.glob("*.json"):
+        data = path.read_bytes()
+        records[hashlib.sha256(data).hexdigest()] = validate_server(json.loads(data))
+    output = io.StringIO()
+    writer = None
+    for name, run in runs.items():
+        for i, episode in run.items():
+            key = episode.get("server_sha256")
+            if key not in records:
+                raise ValueError(f"Missing or changed server record for {name} ID {i}")
+            row = dict(run=name, task_id=i, server_sha256=key, **records[key])
+            episode["accelerator"] = row["device"]
+            if writer is None:
+                writer = csv.DictWriter(
+                    output, fieldnames=row.keys(), lineterminator="\n"
+                )
+                writer.writeheader()
+            writer.writerow(row)
+    return output.getvalue()
+
+
 def outputs(results):
     runs = load_runs(results)
+    yield "hardware.csv", hardware_table(runs, results / "servers")
     reading = json.loads((results / "blind-votes.json").read_text())
     resolutions = json.loads((results / "resolutions.json").read_text())
     yield "audit.json", json.dumps(audit(runs, reading, resolutions), indent=2) + "\n"

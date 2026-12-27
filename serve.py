@@ -6,6 +6,7 @@ import math
 import os
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 MODEL = "Qwen/Qwen3.5-9B"
@@ -85,6 +86,17 @@ if __name__ == "__main__":
     print(
         json.dumps(
             dict(
+                started_utc=datetime.now(timezone.utc).isoformat(),
+                nvidia_smi=subprocess.check_output(
+                    [
+                        "nvidia-smi",
+                        "-i",
+                        "0",
+                        "--query-gpu=name,driver_version,memory.total",
+                        "--format=csv,noheader,nounits",
+                    ],
+                    text=True,
+                ).strip(),
                 model=MODEL,
                 revision=REVISION,
                 engine=vllm.__version__,
