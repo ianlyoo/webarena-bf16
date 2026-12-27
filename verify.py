@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from blind import sample
+from check_terms import inspect as term_cues
 from judge import (
     API_VERSION,
     CALLS,
@@ -468,6 +469,7 @@ if __name__ == "__main__":
     parser.add_argument("--write", action="store_true")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--places-only", action="store_true")
+    mode.add_argument("--probes-only", action="store_true")
     mode.add_argument("--review-ids", action="store_true")
     args = parser.parse_args()
     results = ROOT / "results"
@@ -476,6 +478,9 @@ if __name__ == "__main__":
         raise SystemExit
     generated = place_outputs(results / "environment")
     if not args.places_only:
+        control = json.loads((results / "environment/term-scroll.json").read_text())
+        generated["term-scroll.json"] = json.dumps(term_cues(control), indent=2) + "\n"
+    if not args.places_only and not args.probes_only:
         generated.update(outputs(results))
     for name, value in generated.items():
         output = ROOT / ("figures" if name.endswith(".svg") else "tables") / name
