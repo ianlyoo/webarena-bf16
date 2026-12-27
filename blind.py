@@ -61,19 +61,14 @@ def packet(e, rubric):
 
 def main():
     from study import tasks, safe
-    from verify import check
+    from verify import DESIGN, read_run
 
     parser = argparse.ArgumentParser()
     parser.add_argument("run", type=Path)
     parser.add_argument("out", type=Path)
     args = parser.parse_args()
-    episodes = {}
-    for path in args.run.glob("[0-9][0-9][0-9].json"):
-        e = json.loads(path.read_text())
-        check(e)
-        if e["task_id"] != int(path.stem):
-            raise ValueError("Task ID mismatch")
-        episodes[e["task_id"]] = e
+    files = args.run.glob("[0-9][0-9][0-9].json")
+    episodes = read_run(args.run, [int(p.stem) for p in files], DESIGN["primary"])
     ids = sample(episodes)
     args.out.mkdir(parents=True, exist_ok=False)
     for i in ids:
