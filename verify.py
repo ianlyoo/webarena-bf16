@@ -11,9 +11,77 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from serve import MODEL, REVISION
 from prepare import REV
+from judge import (
+    PRIMARY,
+    SECONDARY,
+    CLAUDE_SETTINGS,
+    GEMINI_SETTINGS,
+    LABELS,
+    API_VERSION,
+)
 
 ROOT = Path(__file__).resolve().parent
 PORTS = {8082: "Shopping", 8083: "Admin", 8080: "Forum", 9001: "GitLab", 9003: "Map"}
+
+
+def labels(episode):
+    if not episode["judge_messages"]:
+        if (
+            episode.get("judges")
+            or episode["group"] == "answer"
+            or (episode["group"] == "page" and episode["rule_factor"] != 0)
+        ):
+            raise ValueError("Missing semantic prompt or spurious verdict")
+        return None
+    if episode["group"] == "rules" or len(episode["judge_messages"]) != 1:
+        raise ValueError("Unexpected semantic prompt")
+    pair = []
+    for role, name, settings in (
+        ("primary", PRIMARY, CLAUDE_SETTINGS),
+        ("secondary", SECONDARY, GEMINI_SETTINGS),
+    ):
+        decision = episode.get("judges", {}).get(role)
+        if (
+            not decision
+            or decision["model"] != name
+            or decision["settings"] != settings
+        ):
+            raise ValueError("Missing judge or protocol mismatch")
+        if (
+            not decision["version"]
+            or role == "primary"
+            and (decision["version"] != name or decision["api_version"] != API_VERSION)
+        ):
+            raise ValueError("Judge version mismatch")
+        verdict = decision["response"].strip().lower()
+        if verdict not in LABELS:
+            raise ValueError("Unresolved judgement")
+        pair.append(verdict)
+    return tuple(pair)
+
+
+def sensitivity(episodes):
+    eligible = [e for e in episodes if e["group"] != "rules"]
+    pairs = [(e, labels(e)) for e in eligible]
+    called = [(e, pair) for e, pair in pairs if pair]
+    changes = [
+        e["task_id"] for e, (a, b) in called if (a == "correct") != (b == "correct")
+    ]
+    exact = sum(a == b for _, (a, b) in called)
+    secondary = sum(e["rule_factor"] * int(b == "correct") for e, (_, b) in called)
+    return dict(
+        eligible=len(eligible),
+        called=len(called),
+        no_page_evidence=[e["task_id"] for e, pair in pairs if not pair],
+        exact_agreements=exact,
+        binary_agreements=len(called) - len(changes),
+        exact_disagreement_ids=[e["task_id"] for e, (a, b) in called if a != b],
+        binary_disagreement_ids=changes,
+        primary_successes=sum(e["score"] for e in eligible),
+        secondary_successes=secondary,
+        combined_secondary_successes=secondary
+        + sum(e["score"] for e in episodes if e["group"] == "rules"),
+    )
 
 
 def metrics(episodes):
@@ -80,11 +148,9 @@ def check(e):
     if e["stop"].startswith("Reach max steps") and len(e["steps"]) != 30:
         raise ValueError("Unexpected step limit")
     expected = e["rule_factor"]
-    if e["judge_messages"]:
-        verdict = e["judge"]["response"].strip().lower()
-        if verdict not in ("correct", "incorrect", "partially correct"):
-            raise ValueError("Unresolved judgement")
-        expected *= int(verdict == "correct")
+    pair = labels(e)
+    if pair:
+        expected *= int(pair[0] == "correct")
     if e["score"] != expected:
         raise ValueError("Score disagrees with recorded rubric factors")
 
@@ -115,7 +181,7 @@ def table(folder, ids):
     writer = csv.DictWriter(out, fieldnames=rows[0].keys(), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
-    return out.getvalue()
+    return out.getvalue(), json.dumps(sensitivity(groups["All"]), indent=2) + "\n"
 
 
 if __name__ == "__main__":
@@ -127,11 +193,12 @@ if __name__ == "__main__":
         raise SystemExit("No reported runs")
     for run in manifest["runs"]:
         name = run["name"]
-        value = table(ROOT / "results" / name, run["ids"])
-        output = ROOT / "tables" / (name + ".csv")
-        if args.write:
-            output.parent.mkdir(exist_ok=True)
-            output.write_text(value)
-        if output.read_text() != value:
-            raise SystemExit(f"Metric mismatch in {name}")
-        print(name, value, sep="\n")
+        summary, judges = table(ROOT / "results" / name, run["ids"])
+        for suffix, value in ((".csv", summary), ("-judges.json", judges)):
+            output = ROOT / "tables" / (name + suffix)
+            if args.write:
+                output.parent.mkdir(exist_ok=True)
+                output.write_text(value)
+            if output.read_text() != value:
+                raise SystemExit(f"Metric mismatch in {output.name}")
+            print(output.name, value, sep="\n")
