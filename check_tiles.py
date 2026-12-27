@@ -10,6 +10,21 @@ def check():
         context = browser.new_context(viewport={"width": 1280, "height": 720})
         context.route("**/*", restrict)
         page = context.new_page()
+        # The regional archive has a database but no pre-rendered tile cache.
+        # Render the ordinary start page before the runner's first navigation.
+        page.goto(URLS["MAP"], wait_until="domcontentloaded")
+        loaded = page.wait_for_function(
+            """() => {
+                const tiles = [...document.querySelectorAll('#map img.leaflet-tile')];
+                return tiles.every(img => img.src.startsWith(location.origin+'/tile/') &&
+                    img.complete && img.naturalWidth === 256 && img.naturalHeight === 256)
+                    && tiles.length;
+            }""",
+            timeout=180000,
+        )
+        print(
+            "Decoded local tiles on the default view", loaded.json_value(), flush=True
+        )
         page.goto(
             URLS["MAP"] + "/#map=14/40.4446/-79.9432", wait_until="domcontentloaded"
         )
