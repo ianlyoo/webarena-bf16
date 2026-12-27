@@ -14,17 +14,25 @@ case "$site" in
     port=8083; inside=80; memory=3072m; ref=shopping_admin_final_0719:latest ;;
   reddit)
     port=8080; inside=80; memory=1536m; ref=postmill-populated-exposed-withimg:latest ;;
+  wikipedia)
+    port=8087; inside=80; memory=768m
+    ref=ghcr.io/kiwix/kiwix-serve@sha256:aa34c07de00da49e4fb6709195a579b35fba18e0ba81b731c2442307dda3328b
+    archive=wikipedia_en_all_maxi_2022-05.zim
+    zim=${WIKI_DIR:-$PWD/.scratch/images}/$archive
+    test -s "$zim" ;;
   *) echo "Unknown site" >&2; exit 2 ;;
 esac
 if docker container inspect "$name" >/dev/null 2>&1; then
     docker start "$name"
 else
     opts=()
+    args=()
     case "$site" in
         gitlab) opts+=(--shm-size 2g -e WA_ENV_CTRL_EXTERNAL_SITE_URL=http://localhost:9001) ;;
         shopping) opts+=(-e WA_ENV_CTRL_EXTERNAL_SITE_URL=http://localhost:8082) ;;
+        wikipedia) opts+=(-v "$zim:/data/$archive:ro"); args+=("$archive") ;;
     esac
-    docker run -d --name "$name" --memory="$memory" --cpus=4 -p "127.0.0.1:$port:$inside" "${opts[@]}" "${IMAGE:-$ref}"
+    docker run -d --name "$name" --memory="$memory" --cpus=4 -p "127.0.0.1:$port:$inside" "${opts[@]}" "${IMAGE:-$ref}" "${args[@]}"
 fi
 case "$site" in
     reddit)

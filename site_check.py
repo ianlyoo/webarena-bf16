@@ -9,13 +9,41 @@ from study import URLS, tasks, renew_comb, restrict
 
 def check(site):
     with tempfile.TemporaryDirectory() as tmp:
-        renew_comb([site], tmp)
+        state = None
+        if site != "wikipedia":
+            renew_comb([site], tmp)
+            state = Path(tmp) / f"{site}_state.json"
         with sync_playwright() as runner:
             browser = runner.chromium.launch()
-            ctx = browser.new_context(storage_state=Path(tmp) / f"{site}_state.json")
+            ctx = browser.new_context(storage_state=state)
             ctx.route("**/*", restrict)
             page = ctx.new_page()
-            if site == "shopping":
+            if site == "wikipedia":
+                url = URLS["WIKIPEDIA"]
+                response = page.goto(url)
+                assert response.ok, response.status
+                article = url.split("/A/")[0] + "/A/Carnegie_Mellon_University"
+                response = page.goto(article)
+                assert response.ok and "Carnegie Mellon" in page.title()
+                assert "Pittsburgh" in page.locator("body").inner_text()
+                print(
+                    "Archived Wikipedia landing page and university article accessible"
+                )
+                for task_id, title, part in (
+                    (102, "United_Airlines_Flight_93", 0),
+                    (155, "TD_Garden", 1),
+                ):
+                    response = page.goto(url.split("/A/")[0] + "/A/" + title)
+                    assert response.ok, (task_id, response.status)
+                    reference = tasks[task_id]["eval"]["program_html"][part][
+                        "required_contents"
+                    ]
+                    text = page.locator("body").inner_text()
+                    assert all(token in text for token in reference["must_include"]), (
+                        task_id
+                    )
+                    print(f"ID {task_id}: article contains reference location terms")
+            elif site == "shopping":
                 page.goto(URLS["SHOPPING"] + "/sales/order/history/")
                 rows = page.locator("table#my-orders-table tbody tr")
                 rows.first.wait_for()
@@ -118,6 +146,6 @@ def check(site):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "site", choices=["shopping", "gitlab", "shopping_admin", "reddit"]
+        "site", choices=["shopping", "gitlab", "shopping_admin", "reddit", "wikipedia"]
     )
     check(parser.parse_args().site)
