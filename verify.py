@@ -71,6 +71,7 @@ def labels(episode):
 def sensitivity(episodes):
     eligible = [e for e in episodes if e["group"] != "rules"]
     exact_split, binary_split, ties, exact_diff, binary_diff = [], [], [], [], []
+    gains, losses, unchanged = [], [], []
     secondary = 0
     for e in eligible:
         a, b = labels(e)
@@ -85,6 +86,12 @@ def sensitivity(episodes):
             exact_diff.append(task)
         if (a.count("correct") >= 2) != (b == "correct"):
             binary_diff.append(task)
+            if not e["rule_factor"]:
+                unchanged.append(task)
+            elif b == "correct":
+                gains.append(task)
+            else:
+                losses.append(task)
         secondary += e["rule_factor"] * int(b == "correct")
     calls = {
         role: [call for e in eligible for call in e["judges"][role]] for role in CALLS
@@ -131,6 +138,9 @@ def sensitivity(episodes):
         "binary_agreements": n - len(binary_diff),
         "exact_disagreement_ids": exact_diff,
         "binary_disagreement_ids": binary_diff,
+        "secondary_gain_ids": gains,
+        "secondary_loss_ids": losses,
+        "unchanged_due_to_rule_ids": unchanged,
         "primary_successes": sum(e["score"] for e in eligible),
         "secondary_successes": secondary,
         "combined_secondary_successes": secondary
