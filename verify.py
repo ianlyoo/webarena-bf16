@@ -381,7 +381,7 @@ if __name__ == "__main__":
     if not args.places_only:
         generated.update(outputs(results))
     for name, value in generated.items():
-        output = ROOT / "tables" / name
+        output = ROOT / ("figures" if name.endswith(".svg") else "tables") / name
         if args.write:
             output.parent.mkdir(exist_ok=True)
             output.write_text(value)

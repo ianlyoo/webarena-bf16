@@ -88,6 +88,7 @@ def map_observations(record):
     (postcode,) = refs["15"]
     return {
         "place-routes.csv": stream.getvalue(),
+        "route-view.svg": route_figure(rows[2:], boxes),
         "place-checks.json": json.dumps(
             {
                 "id15_first_matches": postcode in record["search_15"][0],
@@ -105,3 +106,65 @@ def map_observations(record):
         )
         + "\n",
     }
+
+
+def route_figure(rows, boxes):
+    """Plot both selected destinations against the actual latitude ranges in the requests."""
+    if any(
+        any(a[k] != b[k] for k in ("destination", "latitude", "longitude", "minutes"))
+        for a, b in ((rows[0], rows[3]), (rows[1], rows[2]))
+    ):
+        raise ValueError("Cannot collapse differing destinations within a view")
+    low = math.floor(min(box[1] for box in boxes))
+    high = math.ceil(max(box[3] for box in boxes))
+
+    def x(lat):
+        return round(183 + (lat - low) * 497 / (high - low), 2)
+
+    svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="311" viewBox="0 0 1100 311" role="img">',
+        "<title>Driving from Pittsburgh to Philadelphia using two map views</title>",
+        "<desc>Bars show the latitude range given to the place search. Dots mark the selected destination. The route time in bold matches the benchmark reference.</desc>",
+        '<rect width="1100" height="311" fill="white"/>',
+        '<g font-family="Arial, Helvetica, sans-serif" fill="#142D42" font-size="21">',
+        '<text x="15" y="34" font-size="27" font-weight="bold">Which Philadelphia did the map select?</text>',
+        '<rect x="15" y="59" width="40" height="14" fill="#A9C9DF"/>',
+        '<text x="66" y="73">Visible latitude range</text>',
+        '<circle cx="327" cy="66" r="8" fill="#9E3F09"/>',
+        '<text x="345" y="73">Selected destination</text>',
+        '<path d="M15 94H1085" stroke="#B6C7D1"/>',
+        '<g font-weight="bold"><text x="15" y="126">Map view</text><text x="182" y="126">Latitude (°N)</text><text x="728" y="126">Destination</text><text x="1080" y="126" text-anchor="end">Drive time</text></g>',
+    ]
+    for degree in range(low, high + 1):
+        pos = x(degree)
+        svg.append(
+            f'<path d="M{pos} 144V238" stroke="#D4DEE5"/><text x="{pos}" y="263" text-anchor="middle" font-size="19" fill="#354F63">{degree}</text>'
+        )
+    for row, box, label, y in zip(
+        rows[:2], boxes[:2], ("Default", "Farther south"), (166, 218)
+    ):
+        location = row["destination"]
+        if "Jefferson County, New York" in location:
+            place = "Philadelphia, NY"
+        elif "Philadelphia County" in location:
+            place = "Philadelphia, PA"
+        else:
+            raise ValueError("Review the geographic label")
+        lat = float(row["latitude"])
+        if not box[1] <= lat <= box[3]:
+            raise ValueError("Selected place outside plotted view")
+        weight = "bold" if row["matches_time"] else "normal"
+        svg.extend(
+            [
+                f'<text x="15" y="{y + 7}">{label}</text>',
+                f'<line x1="{x(box[1])}" x2="{x(box[3])}" y1="{y}" y2="{y}" stroke="#A9C9DF" stroke-width="19"/>',
+                f'<circle cx="{x(lat)}" cy="{y}" r="10" fill="#9E3F09" stroke="white" stroke-width="2"/>',
+                f'<text x="728" y="{y + 7}">{place}</text>',
+                f'<text x="1080" y="{y + 7}" text-anchor="end" font-weight="{weight}">{row["display_time"]}</text>',
+            ]
+        )
+    svg.append(
+        '<text x="15" y="300" font-size="19" fill="#354F63">Bold indicates the reference time (h:mm). Map data © OpenStreetMap contributors.</text>'
+    )
+    svg.append("</g></svg>")
+    return "\n".join(svg) + "\n"
