@@ -234,7 +234,33 @@ def stopping_rule(steps):
     raise ValueError("Episode has no terminal decision")
 
 
+def task_index():
+    rows = list(csv.DictReader((ROOT / "task-index.csv").read_text().splitlines()))
+    if [int(r["lite_id"]) for r in rows] != list(range(165)) or len(
+        {int(r["webarena_id"]) for r in rows}
+    ) != len(rows):
+        raise ValueError("Invalid task crosswalk")
+    return rows
+
+
+def check_task(e, row):
+    first = e["start_url"].split(" |AND| ")[0]
+    if (
+        e["task_id"] != int(row["lite_id"])
+        or e["old_task_id"] != int(row["webarena_id"])
+        or PORTS.get(urlsplit(first).port) != row["start_site"]
+        or "+".join(e["sites"]) != row["sites"]
+        or "+".join(e["reset"]["login_attempts"]) != row["login_sites"]
+        or e["reset"]["pages"] != int(row["pages"])
+        or e["group"] != row["group"]
+    ):
+        raise ValueError(
+            f"Episode disagrees with the released configuration for ID {row['lite_id']}"
+        )
+
+
 def read_run(folder, ids, condition):
+    index = task_index()
     files = {int(p.stem): p for p in folder.glob("[0-9][0-9][0-9].json")}
     if (
         len(set(ids)) != len(ids)
@@ -247,6 +273,7 @@ def read_run(folder, ids, condition):
         e = json.loads(files[i].read_text())
         if e["task_id"] != i:
             raise ValueError(f"Misnamed episode {i}")
+        check_task(e, index[i])
         check(e, condition)
         episodes[i] = e
     return episodes
@@ -256,7 +283,7 @@ def table(run):
     rows = []
     groups = collections.defaultdict(list)
     for e in run.values():
-        site = PORTS[urlsplit(e["start_url"]).port]
+        site = PORTS[urlsplit(e["start_url"].split(" |AND| ")[0]).port]
         keys = ["All", site, "Rules" if e["group"] == "rules" else "Semantic"]
         if e["group"] in ("answer", "page"):
             keys.append(e["group"].title())
