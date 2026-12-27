@@ -38,7 +38,11 @@ def postcode(browser):
         context.close()
 
 
-def route(browser, start, end, mode, view):
+class EmptyLookup(Exception):
+    """The geocoder produced no candidate for a typed query."""
+
+
+def route(browser, start, end, mode, view, *, capture=None):
     context = context_for(browser)
     try:
         page = context.new_page()
@@ -61,9 +65,14 @@ def route(browser, start, end, mode, view):
                 ) as geo:
                     field.press("Tab")
                 response = geo.value
-                first = response.json()[0]
+                candidates = response.json()
                 args = parse_qs(urlsplit(response.url).query)
                 assert args["q"] == [query]
+                if capture is not None:
+                    capture.lookup(key, query, args["viewbox"][0], candidates)
+                if not candidates:
+                    raise EmptyLookup(key)
+                first = candidates[0]
                 page.wait_for_function(
                     "x => document.querySelector(x[0]).value === x[1]",
                     arg=[selector, first["display_name"]],
@@ -81,6 +90,8 @@ def route(browser, start, end, mode, view):
         assert result["code"] == "Ok" and result["routes"][0]["legs"][0]["steps"]
         page.locator("#sidebar_content table tr").first.wait_for()
         summary = page.locator("#sidebar_content p").first.inner_text()
+        if capture is not None:
+            capture.observe(page)
         print(view or "default", mode, fields[1]["label"], summary, flush=True)
         return {
             "fragment": view,

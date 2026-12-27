@@ -168,3 +168,125 @@ def route_figure(rows, boxes):
     )
     svg.append("</g></svg>")
     return "\n".join(svg) + "\n"
+
+
+def control_table(baseline, attempts):
+    """Check each control against the saved view and the actual post-route text."""
+    from html.parser import HTMLParser
+
+    class Destination(HTMLParser):
+        value = None
+
+        def handle_starttag(self, tag, attrs):
+            fields = dict(attrs)
+            if tag == "input" and fields.get("placeholder") == "To":
+                self.value = fields.get("data-value")
+
+    views = {r["fragment"]: r for r in baseline["routes_69"]}
+    targets = {r["request_path"] for r in views.values()}
+    grouped = {}
+    rows = []
+    for record in attempts:
+        if (
+            record["kind"] != "place_control"
+            or record["harness"] != REV
+            or record["viewport"] != baseline["viewport"]
+            or record["browser"] != baseline["browser"]
+        ):
+            raise ValueError("Control protocol mismatch")
+        view = record["fragment"]
+        original = views[view]
+        query = record["query"]
+        geocoded = bool(record["lookups"])
+        mode = "search" if geocoded else "direct"
+        grouped.setdefault((mode, query), []).append(view)
+        status = record["status"]
+        row = {
+            "method": mode,
+            "query": query,
+            "map_view": "south" if view else "default",
+            "status": status,
+            "osm_type": "",
+            "osm_id": "",
+            "latitude": "",
+            "longitude": "",
+            "destination": "",
+            "time": "",
+            "webrl_to": "",
+            "webrl_time_visible": "",
+        }
+        if geocoded:
+            start, end = record["lookups"]
+            if (
+                start["query"] != "Pittsburgh"
+                or end["query"] != query
+                or start["bounds"] != end["bounds"]
+                or start["bounds"] != original["fields"][0]["bounds"]
+            ):
+                raise ValueError("Geocoder input or map bounds changed")
+            if status == "empty_to":
+                if end["count"] or end["first"] is not None or "route" in record:
+                    raise ValueError("Invalid empty search")
+                rows.append(row)
+                continue
+            place = end["first"]
+            row.update(osm_type=place["osm_type"], osm_id=place["osm_id"])
+        if status != "routed":
+            raise ValueError("Unexpected control status")
+        route = record["route"]
+        a, b = route["fields"]
+        if (
+            route["fragment"] != view
+            or route["mode"] != "car"
+            or any(a[k] != original["fields"][0][k] for k in ("lat", "lon"))
+        ):
+            raise ValueError("Different view, mode or origin")
+        if geocoded:
+            for lookup, field in zip(record["lookups"], route["fields"]):
+                first = lookup["first"]
+                if (
+                    any(field[k] != first[k] for k in ("lat", "lon"))
+                    or field["label"] != first["display_name"]
+                    or lookup["query"] != field["query"]
+                    or field["bounds"] != lookup["bounds"]
+                ):
+                    raise ValueError("Resolved place mismatch")
+        elif (
+            route["request_path"] not in targets
+            or query != a["query"] + ";" + b["query"]
+            or query != ";".join(f"{p['lat']},{p['lon']}" for p in (a, b))
+        ):
+            raise ValueError("Direct route does not use original coordinates")
+        route_data = route_row(69, len(rows) + 1, route, None)
+        parser = Destination()
+        parser.feed(record["webrl"])
+        row.update(
+            latitude=b["lat"],
+            longitude=b["lon"],
+            destination=b["label"],
+            time=route_data["display_time"],
+            webrl_to=parser.value or "",
+            webrl_time_visible=int(route["display"] in record["webrl"]),
+        )
+        rows.append(row)
+    if not rows or any(
+        len(pair) != len(views) or set(pair) != set(views) for pair in grouped.values()
+    ):
+        raise ValueError("Each query needs one attempt per view")
+    dest = io.StringIO()
+    writer = csv.DictWriter(dest, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return dest.getvalue()
+
+
+def place_outputs(folder):
+    baseline = json.loads((folder / "places.json").read_text())
+    trials = [
+        json.loads(line)
+        for line in (folder / "place-controls.jsonl").read_text().splitlines()
+    ]
+    return {
+        **map_observations(baseline),
+        "place-controls.csv": control_table(baseline, trials),
+    }

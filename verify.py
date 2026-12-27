@@ -20,7 +20,7 @@ from judge import (
     prompt_digest,
     request_body,
 )
-from place_metrics import map_observations
+from place_metrics import place_outputs
 from prepare import REV
 from protocol import params
 from serve import MODEL, REVISION
@@ -375,9 +375,7 @@ if __name__ == "__main__":
     parser.add_argument("--places-only", action="store_true")
     args = parser.parse_args()
     results = ROOT / "results"
-    generated = map_observations(
-        json.loads((results / "environment/places.json").read_text())
-    )
+    generated = place_outputs(results / "environment")
     if not args.places_only:
         generated.update(outputs(results))
     for name, value in generated.items():
