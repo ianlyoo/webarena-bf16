@@ -27,6 +27,13 @@ else
     docker run -d --name "$name" --memory="$memory" --cpus=4 -p "127.0.0.1:$port:$inside" "${opts[@]}" "${IMAGE:-$ref}"
 fi
 case "$site" in
+    reddit)
+        # The web process starts before the archived PostgreSQL state has recovered.
+        for ((attempt=0;attempt<100;attempt++)); do
+            if docker exec -u postgres "$name" pg_isready -q; then break; fi
+            sleep 3
+        done
+        docker exec -u postgres "$name" pg_isready ;;
     gitlab)
         # The sign-in page can briefly respond while reconfiguration replaces Puma.
         for ((attempt=0;attempt<120;attempt++)); do

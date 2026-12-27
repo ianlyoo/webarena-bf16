@@ -62,9 +62,16 @@ def check(site):
                 page.get_by_text("Dashboard", exact=True).first.wait_for()
                 print("Admin dashboard accessible")
             elif site == "reddit":
-                page.goto(URLS["REDDIT"] + "/f/books")
+                response = page.goto(URLS["REDDIT"] + "/f/books")
+                assert response.ok, (14, response.status)
                 assert "books" in page.title().lower()
                 print("ID 14: books forum accessible")
+                permalink = tasks[98]["eval"]["program_html"][0]["url"]
+                response = page.goto(permalink)
+                assert response.ok and page.url == permalink, (98, response.status)
+                assert "adults reading" in page.title().lower()
+                print("ID 98: reference thread matches the archived permalink")
+            ctx.close()
             browser.close()
 
 
