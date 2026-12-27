@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -46,6 +47,26 @@ ARGS = [
     "8000",
 ]
 
+
+def checkpoint_dtypes(snapshot):
+    # Inspect the shard headers without materializing another copy of the weights.
+    totals = {}
+    index = json.loads((snapshot / "model.safetensors.index.json").read_text())
+    for filename in sorted(set(index["weight_map"].values())):
+        with (snapshot / filename).open("rb") as f:
+            length = int.from_bytes(f.read(8), "little")
+            header = json.loads(f.read(length))
+        header.pop("__metadata__", None)
+        for tensor in header.values():
+            dtype = tensor["dtype"]
+            if dtype not in {"BF16", "F32"}:
+                raise ValueError(f"Unexpected stored precision {dtype}")
+            totals[dtype] = totals.get(dtype, 0) + math.prod(tensor["shape"])
+    if totals != {"BF16": 9653100528, "F32": 3840}:
+        raise ValueError(f"Checkpoint does not match the published inventory: {totals}")
+    return totals
+
+
 if __name__ == "__main__":
     import torch, vllm
     from huggingface_hub import snapshot_download
@@ -56,6 +77,8 @@ if __name__ == "__main__":
         raise RuntimeError("The pinned engine and native BF16 are required")
     subprocess.run(["nvidia-smi"], check=True)
     snapshot = Path(snapshot_download(MODEL, revision=REVISION))
+    if snapshot.name != REVISION:
+        raise RuntimeError("Unexpected snapshot revision")
     config = json.loads((snapshot / "config.json").read_text())
     if config["text_config"]["dtype"] != "bfloat16" or "quantization_config" in config:
         raise RuntimeError("Unexpected checkpoint precision")
@@ -68,6 +91,7 @@ if __name__ == "__main__":
                 torch=torch.__version__,
                 cuda=torch.version.cuda,
                 device=torch.cuda.get_device_name(0),
+                stored_parameters=checkpoint_dtypes(snapshot),
                 dtype="bfloat16",
                 template_sha256=hashlib.sha256(
                     (snapshot / "chat_template.jinja").read_bytes()
