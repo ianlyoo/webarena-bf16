@@ -42,7 +42,9 @@ def check(site):
                 for i, term in ((44, "better"), (45, "homepage")):
                     rubric = tasks[i]["eval"]
                     repo, iid = rubric["reference_url"].split("/-/issues/")
-                    project = repo.removeprefix(URLS["GITLAB"] + "/").replace("/", "%2F")
+                    project = repo.removeprefix(URLS["GITLAB"] + "/").replace(
+                        "/", "%2F"
+                    )
                     data = ctx.request.get(
                         f"{URLS['GITLAB']}/api/v4/projects/{project}/issues/{iid}"
                     )
