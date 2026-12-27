@@ -7,16 +7,18 @@ import hashlib
 import io
 import json
 import statistics
+from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from judge import (
     API_VERSION,
-    CLAUDE_SETTINGS,
-    GEMINI_SETTINGS,
-    LABELS,
+    CALLS,
     PRIMARY,
     SECONDARY,
+    failure,
+    prompt_digest,
+    request_body,
 )
 from prepare import REV
 from serve import MODEL, REVISION
@@ -32,51 +34,96 @@ def labels(episode):
         return None
     if episode["group"] == "rules" or len(episode["judge_messages"]) != 1:
         raise ValueError("Unexpected semantic prompt")
-    pair = []
-    for role, name, settings in (
-        ("primary", PRIMARY, CLAUDE_SETTINGS),
-        ("secondary", SECONDARY, GEMINI_SETTINGS),
-    ):
-        decision = episode.get("judges", {}).get(role)
-        if (
-            not decision
-            or decision["model"] != name
-            or decision["settings"] != settings
-        ):
-            raise ValueError("Missing judge or protocol mismatch")
-        if (
-            not decision["version"]
-            or role == "primary"
-            and (decision["version"] != name or decision["api_version"] != API_VERSION)
-        ):
-            raise ValueError("Judge version mismatch")
-        verdict = decision["response"].strip().lower()
-        if verdict not in LABELS:
-            raise ValueError("Unresolved judgement")
-        pair.append(verdict)
-    return tuple(pair)
+    (messages,) = episode["judge_messages"]
+    verdicts = {}
+    for role, name in (("primary", PRIMARY), ("secondary", SECONDARY)):
+        valid = []
+        for call in episode.get("judges", {}).get(role, []):
+            if (
+                call["request"] != request_body(messages, role)
+                or call["request_model"] != name
+                or call["api_version"]
+                != (API_VERSION if role == "primary" else "v1beta")
+                or call["prompt_sha256"] != prompt_digest(messages)
+                or datetime.fromisoformat(call["started_utc"]).utcoffset()
+                != timedelta(0)
+            ):
+                raise ValueError("Judge request or date mismatch")
+            if failure(call, role) != call["failure"] or len(valid) >= CALLS[role]:
+                raise ValueError("Inconsistent decision record")
+            if not call["failure"]:
+                if not call["usage"] or not call["model"]:
+                    raise ValueError("Missing model or usage metadata")
+                valid.append(call["response"].strip().lower())
+        if len(valid) != CALLS[role]:
+            raise ValueError("Missing valid judgements")
+        verdicts[role] = valid
+    return tuple(verdicts["primary"]), verdicts["secondary"][0]
 
 
 def sensitivity(episodes):
     eligible = [e for e in episodes if e["group"] != "rules"]
-    called = [(e, labels(e)) for e in eligible]
-    changes = [
-        e["task_id"] for e, (a, b) in called if (a == "correct") != (b == "correct")
-    ]
-    exact = sum(a == b for _, (a, b) in called)
-    secondary = sum(e["rule_factor"] * int(b == "correct") for e, (_, b) in called)
+    exact_split, binary_split, ties, exact_diff, binary_diff = [], [], [], [], []
+    secondary = 0
+    for e in eligible:
+        a, b = labels(e)
+        task = e["task_id"]
+        if len(set(a)) > 1:
+            exact_split.append(task)
+        if 0 < a.count("correct") < 3:
+            binary_split.append(task)
+        if len(set(a)) == 3:
+            ties.append(task)
+        elif a.count(b) < 2:
+            exact_diff.append(task)
+        if (a.count("correct") >= 2) != (b == "correct"):
+            binary_diff.append(task)
+        secondary += e["rule_factor"] * int(b == "correct")
+    calls = {
+        role: [call for e in eligible for call in e["judges"][role]] for role in CALLS
+    }
+    n = len(eligible)
     return {
-        "eligible": len(eligible),
-        "called": len(called),
+        "eligible": n,
+        "called": n,
+        "call_counts": {r: len(log) for r, log in calls.items()},
+        "failed_calls": {
+            r: sum(bool(c["failure"]) for c in log) for r, log in calls.items()
+        },
+        "call_dates_utc": {
+            r: sorted({c["started_utc"][:10] for c in log}) for r, log in calls.items()
+        },
+        "request_settings": {
+            r: (
+                {
+                    k: v
+                    for k, v in log[0]["request"].items()
+                    if k not in ("system", "messages", "systemInstruction", "contents")
+                }
+                if log
+                else {}
+            )
+            for r, log in calls.items()
+        },
+        "response_models": {
+            r: sorted({c["model"] for c in log if c["model"]})
+            for r, log in calls.items()
+        },
         "empty_page_ids": [
             e["task_id"]
             for e in eligible
             if e["group"] == "page" and e["page_evidence"] == [""]
         ],
-        "exact_agreements": exact,
-        "binary_agreements": len(called) - len(changes),
-        "exact_disagreement_ids": [e["task_id"] for e, (a, b) in called if a != b],
-        "binary_disagreement_ids": changes,
+        "primary_exact_unanimous": n - len(exact_split),
+        "primary_binary_unanimous": n - len(binary_split),
+        "primary_exact_split_ids": exact_split,
+        "primary_binary_split_ids": binary_split,
+        "no_exact_majority_ids": ties,
+        "exact_comparable": n - len(ties),
+        "exact_agreements": n - len(ties) - len(exact_diff),
+        "binary_agreements": n - len(binary_diff),
+        "exact_disagreement_ids": exact_diff,
+        "binary_disagreement_ids": binary_diff,
         "primary_successes": sum(e["score"] for e in eligible),
         "secondary_successes": secondary,
         "combined_secondary_successes": secondary
@@ -150,7 +197,7 @@ def check(e):
     expected = e["rule_factor"]
     pair = labels(e)
     if pair:
-        expected *= int(pair[0] == "correct")
+        expected *= int(pair[0].count("correct") >= 2)
     if e["score"] != expected:
         raise ValueError("Score disagrees with recorded rubric factors")
 

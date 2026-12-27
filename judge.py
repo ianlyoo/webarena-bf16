@@ -1,29 +1,25 @@
-"""Apply two independent providers to the exact saved semantic grading prompts."""
+"""Grade recorded prompts independently, saving each request and returned verdict."""
 
 import argparse
+import hashlib
 import json
 import os
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
-PRIMARY = "claude-opus-4-6"
+PRIMARY = "claude-opus-5-6"
 SECONDARY = "gemini-3.1-flash-lite"
 API_VERSION = "2023-06-01"
+CALLS = {"primary": 3, "secondary": 1}
 CLAUDE_SETTINGS = {
-    "temperature": 0,
-    "max_tokens": 768,
-    "thinking": {"type": "disabled"},
+    "max_tokens": 4096,
+    "thinking": {"type": "adaptive"},
+    "output_config": {"effort": "low"},
 }
 GEMINI_SETTINGS = {"temperature": 0.0, "topP": 1.0, "maxOutputTokens": 768}
 LABELS = {"correct", "incorrect", "partially correct"}
-
-
-def validate(messages):
-    if [m["role"] for m in messages] != ["system", "user"]:
-        raise ValueError("Expected the original grading messages")
-    if not all(isinstance(m["content"], str) for m in messages):
-        raise ValueError("Non-text grading prompt")
 
 
 def api_transport(provider, key):
@@ -48,87 +44,150 @@ def api_transport(provider, key):
     return send
 
 
-def grade(messages, provider, send):
-    validate(messages)
+def prompt_digest(messages):
+    canonical = json.dumps(
+        messages, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    )
+    return hashlib.sha256(canonical.encode()).hexdigest()
+
+
+def request_body(messages, provider):
+    if [m["role"] for m in messages] != ["system", "user"]:
+        raise ValueError("Expected the original grading messages")
     system, question = [m["content"] for m in messages]
+    if not isinstance(system, str) or not isinstance(question, str):
+        raise TypeError("Non-text grading prompt")
     if provider == "primary":
-        payload = {
+        return {
             "model": PRIMARY,
             "system": system,
             "messages": [{"role": "user", "content": question}],
             **CLAUDE_SETTINGS,
         }
-        data = send(payload)
-        if data["model"] != PRIMARY or data["stop_reason"] != "end_turn":
-            raise ValueError("Unexpected primary model or unfinished decision")
-        text = "".join(x["text"] for x in data["content"] if x["type"] == "text")
-        decision = {
-            "model": PRIMARY,
-            "version": data["model"],
-            "api_version": API_VERSION,
-            "settings": CLAUDE_SETTINGS,
-            "response": text,
-            "input_tokens": data["usage"]["input_tokens"],
-            "output_tokens": data["usage"]["output_tokens"],
-        }
-    elif provider == "secondary":
-        payload = {
+    if provider == "secondary":
+        return {
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": question}]}],
             "generationConfig": GEMINI_SETTINGS,
         }
-        data = send(payload)
-        candidate = data["candidates"][0]
-        if candidate["finishReason"] != "STOP":
-            raise ValueError("Unfinished secondary decision")
-        text = "".join(
-            p["text"] for p in candidate["content"]["parts"] if not p.get("thought")
+    raise ValueError("Unknown provider")
+
+
+def failure(call, provider):
+    if call.get("http_status"):
+        return "http_error"
+    if provider == "primary" and call["model"] != PRIMARY:
+        return "model_mismatch"
+    if call["stop_reason"] != ("end_turn" if provider == "primary" else "STOP"):
+        return str(call["stop_reason"] or "no_completion")
+    if call["response"].strip().lower() not in LABELS:
+        return "unparsable"
+    return None
+
+
+def grade(messages, provider, send):
+    body = request_body(messages, provider)
+    call = {
+        "started_utc": datetime.now(UTC).isoformat(),
+        "request": body,
+        "request_model": PRIMARY if provider == "primary" else SECONDARY,
+        "api_version": API_VERSION if provider == "primary" else "v1beta",
+        "prompt_sha256": prompt_digest(messages),
+    }
+    try:
+        data = send(body)
+    except Exception as exc:
+        status = getattr(exc, "status", None) or getattr(
+            getattr(exc, "response", None), "status_code", None
         )
-        usage = data["usageMetadata"]
-        decision = {
-            "model": SECONDARY,
-            "version": data["modelVersion"],
-            "settings": GEMINI_SETTINGS,
-            "response": text,
-            "input_tokens": usage["promptTokenCount"],
-            "output_tokens": usage["totalTokenCount"] - usage["promptTokenCount"],
-        }
+        if not isinstance(status, int):
+            raise
+        call.update(
+            http_status=status, model=None, stop_reason=None, usage=None, response=""
+        )
     else:
-        raise ValueError("Unknown provider")
-    if text.strip().lower() not in LABELS:
-        raise ValueError(f"Unresolved judgement: {text!r}")
-    return decision
+        if provider == "primary":
+            call.update(
+                model=data.get("model"),
+                stop_reason=data.get("stop_reason"),
+                usage=data.get("usage"),
+                response="".join(
+                    x["text"] for x in data.get("content", []) if x["type"] == "text"
+                ),
+            )
+        else:
+            candidate = next(iter(data.get("candidates", [])), {})
+            call.update(
+                model=data.get("modelVersion"),
+                stop_reason=candidate.get("finishReason"),
+                usage=data.get("usageMetadata"),
+                response="".join(
+                    p.get("text", "")
+                    for p in candidate.get("content", {}).get("parts", [])
+                    if not p.get("thought")
+                ),
+            )
+    call["failure"] = failure(call, provider)
+    return call
+
+
+def votes(log):
+    return [x["response"].strip().lower() for x in log if x["failure"] is None]
 
 
 def record(episode, provider, decision):
-    if provider in episode.get("judges", {}):
+    log = episode.setdefault("judges", {}).setdefault(provider, [])
+    if len(votes(log)) >= CALLS[provider]:
         raise ValueError("Verdict already stored")
-    episode.setdefault("judges", {})[provider] = decision
-    if provider == "primary":
-        episode["score"] = episode["rule_factor"] * int(
-            decision["response"].strip().lower() == "correct"
-        )
+    log.append(decision)
+    valid = votes(log)
+    if provider == "primary" and len(valid) == CALLS[provider]:
+        episode["score"] = episode["rule_factor"] * int(valid.count("correct") >= 2)
 
 
 def grade_folder(folder, provider, send):
     for path in sorted(folder.glob("[0-9][0-9][0-9].json")):
         episode = json.loads(path.read_text())
-        if not episode["judge_messages"] or provider in episode.get("judges", {}):
+        if not episode["judge_messages"]:
             continue
         (messages,) = episode["judge_messages"]
-        decision = grade(messages, provider, send)
-        record(episode, provider, decision)
-        part = path.with_suffix(".partial")
-        part.write_text(json.dumps(episode, ensure_ascii=False, indent=2) + "\n")
-        part.replace(path)
-        print(path.name, decision["version"], decision["response"].strip(), flush=True)
-        time.sleep(15 if provider == "secondary" else 2)
+        existing = episode.get("judges", {}).get(provider, [])
+        if len(votes(existing)) > CALLS[provider] or any(
+            v["prompt_sha256"] != prompt_digest(messages)
+            or v["request"] != request_body(messages, provider)
+            for v in existing
+        ):
+            raise ValueError("Inconsistent saved calls")
+        failures = 0
+        while len(votes(episode.get("judges", {}).get(provider, []))) < CALLS[provider]:
+            call = grade(messages, provider, send)
+            record(episode, provider, call)
+            part = path.with_suffix(".partial")
+            part.write_text(json.dumps(episode, ensure_ascii=False, indent=2) + "\n")
+            part.replace(path)
+            print(
+                path.name,
+                call["model"],
+                call["failure"] or call["response"].strip(),
+                flush=True,
+            )
+            if call["failure"]:
+                failures += 1
+                if (
+                    failures >= 3
+                    or call.get("http_status") in (400, 401, 403, 404, 429)
+                    or call["failure"] == "model_mismatch"
+                ):
+                    raise RuntimeError(
+                        f"Unresolved call on {path.name}. Inspect the saved log and resume."
+                    )
+            time.sleep(15 if provider == "secondary" else 2)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
-    parser.add_argument("--judge", choices=["primary", "secondary"], required=True)
+    parser.add_argument("--judge", choices=list(CALLS), required=True)
     args = parser.parse_args()
     name = "ANTHROPIC_API_KEY" if args.judge == "primary" else "GEMINI_API_KEY"
     key = os.environ.get(name) or (
