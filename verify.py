@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from blind import sample
 from judge import (
     API_VERSION,
     CALLS,
@@ -344,6 +345,48 @@ def paired(primary, variant):
     return {"unpaired_ids": [i for i in planned if i not in variant], "blocks": rows}
 
 
+def audit(runs, reading, resolutions):
+    primary = runs["primary"]
+    selected = sample(primary)
+    votes = reading["votes"]
+    if not reading["reader"].strip() or sorted(v["task_id"] for v in votes) != sorted(
+        selected
+    ):
+        raise ValueError("Unexpected blind sample or missing reader")
+    for v in votes + resolutions:
+        if v["score"] not in (0, 1) or not v["reason"].strip():
+            raise ValueError("Review needs a binary verdict and a reason")
+    by_id = {v["task_id"]: v["score"] for v in votes}
+    differences = sorted(i for i in selected if primary[i]["score"] != by_id[i])
+    required = {("primary", i) for i in differences}
+    for name, run in runs.items():
+        for i, episode in run.items():
+            pair = labels(episode)
+            if pair and len(set((*pair[0], pair[1]))) > 1:
+                required.add((name, i))
+    settled = {(r["run"], r["task_id"]): r["score"] for r in resolutions}
+    if len(settled) != len(resolutions) or settled.keys() != required:
+        raise ValueError(
+            f"Expected one resolution per disagreement: {sorted(required)}"
+        )
+    return {
+        "reader": reading["reader"],
+        "ids": selected,
+        "n": len(selected),
+        "agreements": len(selected) - len(differences),
+        "disagreement_ids": differences,
+        "sample_successes": sum(primary[i]["score"] for i in selected),
+        "reader_successes": sum(by_id.values()),
+        "resolved_sample_successes": sum(
+            settled.get(("primary", i), primary[i]["score"]) for i in selected
+        ),
+        "resolution_ids": {
+            name: sorted(i for condition, i in required if condition == name)
+            for name in runs
+        },
+    }
+
+
 def failure_sample(primary):
     failed = [i for i, e in primary.items() if e["score"] == 0]
     return sorted(
@@ -405,6 +448,9 @@ def load_runs(results):
 
 def outputs(results):
     runs = load_runs(results)
+    reading = json.loads((results / "blind-votes.json").read_text())
+    resolutions = json.loads((results / "resolutions.json").read_text())
+    yield "audit.json", json.dumps(audit(runs, reading, resolutions), indent=2) + "\n"
     if failure_sample(runs["primary"]):
         notes = json.loads((results / "failure-review.json").read_text())
         yield "failure-review.csv", review_table(runs["primary"], notes)
