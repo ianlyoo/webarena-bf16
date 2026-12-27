@@ -61,6 +61,46 @@ def check(site):
                 page.goto(URLS["SHOPPING_ADMIN"])
                 page.get_by_text("Dashboard", exact=True).first.wait_for()
                 print("Admin dashboard accessible")
+                top = page.locator("#topSearchGrid_table tbody tr td:first-child")
+                dashboard = top.all_inner_texts()[:3]
+                report = page.locator(
+                    'a[href*="/search/term/report/"]'
+                ).first.get_attribute("href")
+                invoice = page.locator(
+                    'a[href*="/sales/invoice/"]'
+                ).first.get_attribute("href")
+                page.goto(report)
+                rows = (
+                    page.locator("table")
+                    .first.locator("tbody tr")
+                    .evaluate_all(
+                        "rows=>rows.map(row=>[...row.cells].map(c=>c.innerText.trim()))"
+                    )
+                )
+                ranked = sorted(
+                    [
+                        (r[1], int(r[-1]), int(r[-2]))
+                        for r in rows
+                        if len(r) == 5 and r[0].isdigit()
+                    ],
+                    key=lambda row: -row[1],
+                )
+                expected = tasks[8]["eval"]["reference_answers"]["must_include"]
+                assert [r[0] for r in ranked[:3]] == expected, ranked
+                assert dashboard == [r[0] for r in ranked if r[2] > 0][:3], dashboard
+                print("ID 8: report (term, hits, results)", ranked[:4])
+                print("ID 8: dashboard top three", dashboard)
+                page.goto(invoice)
+                row = page.locator("table tbody tr[data-repeat-index]").filter(
+                    has=page.get_by_text("000000002", exact=True)
+                )
+                row.first.wait_for()
+                assert row.count() == 1
+                assert all(
+                    value in row.inner_text()
+                    for value in tasks[21]["eval"]["reference_answers"]["must_include"]
+                )
+                print("ID 21: invoice 000000002 matches the reference total")
             elif site == "reddit":
                 response = page.goto(URLS["REDDIT"] + "/f/books")
                 assert response.ok, (14, response.status)
