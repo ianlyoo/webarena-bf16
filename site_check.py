@@ -1,0 +1,58 @@
+"""Read-only checks on the live sandbox, independent of the model trajectory."""
+
+import argparse
+import tempfile
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from study import URLS, tasks, renew_comb, restrict
+
+
+def check(site):
+    with tempfile.TemporaryDirectory() as tmp:
+        renew_comb([site], tmp)
+        with sync_playwright() as runner:
+            browser = runner.chromium.launch()
+            ctx = browser.new_context(storage_state=Path(tmp) / f"{site}_state.json")
+            ctx.route("**/*", restrict)
+            page = ctx.new_page()
+            if site == "shopping":
+                page.goto(URLS["SHOPPING"] + "/sales/order/history/")
+                rows = page.locator("table#my-orders-table tbody tr")
+                rows.first.wait_for()
+                orders = [r.inner_text() for r in rows.all()]
+                complete = next(r for r in orders if "Complete" in r)
+                assert all(
+                    x in complete
+                    for x in tasks[46]["eval"]["reference_answers"]["must_include"]
+                )
+                print("ID 46: most recent complete order matches total")
+                page.goto(tasks[4]["start_url"])
+                assert "samsung" in page.title().lower()
+                print("ID 4: product page resolves")
+            elif site == "gitlab":
+                page.goto(tasks[9]["eval"]["reference_url"])
+                assert page.url == tasks[9]["eval"]["reference_url"]
+                page.goto(tasks[25]["eval"]["reference_url"])
+                assert (
+                    "ffmpeg-python" in page.title().lower()
+                    and "404" not in page.title()
+                )
+                page.get_by_text("question", exact=True).first.wait_for()
+                print("IDs 9, 25: authenticated tasks page and issue filter accessible")
+            elif site == "shopping_admin":
+                page.goto(URLS["SHOPPING_ADMIN"])
+                page.get_by_text("Dashboard", exact=True).first.wait_for()
+                print("Admin dashboard accessible")
+            elif site == "reddit":
+                page.goto(URLS["REDDIT"] + "/f/books")
+                assert "books" in page.title().lower()
+                print("ID 14: books forum accessible")
+            browser.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "site", choices=["shopping", "gitlab", "shopping_admin", "reddit"]
+    )
+    check(parser.parse_args().site)
