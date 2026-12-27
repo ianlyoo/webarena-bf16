@@ -6,7 +6,7 @@ import math
 import os
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 MODEL = "Qwen/Qwen3.5-9B"
@@ -69,7 +69,8 @@ def checkpoint_dtypes(snapshot):
 
 
 if __name__ == "__main__":
-    import torch, vllm
+    import torch
+    import vllm
     from huggingface_hub import snapshot_download
 
     if vllm.__version__.split("+")[0] != ENGINE or not torch.cuda.is_bf16_supported(
@@ -85,9 +86,9 @@ if __name__ == "__main__":
         raise RuntimeError("Unexpected checkpoint precision")
     print(
         json.dumps(
-            dict(
-                started_utc=datetime.now(timezone.utc).isoformat(),
-                nvidia_smi=subprocess.check_output(
+            {
+                "started_utc": datetime.now(UTC).isoformat(),
+                "nvidia_smi": subprocess.check_output(
                     [
                         "nvidia-smi",
                         "-i",
@@ -97,19 +98,19 @@ if __name__ == "__main__":
                     ],
                     text=True,
                 ).strip(),
-                model=MODEL,
-                revision=REVISION,
-                engine=vllm.__version__,
-                torch=torch.__version__,
-                cuda=torch.version.cuda,
-                device=torch.cuda.get_device_name(0),
-                stored_parameters=checkpoint_dtypes(snapshot),
-                dtype="bfloat16",
-                template_sha256=hashlib.sha256(
+                "model": MODEL,
+                "revision": REVISION,
+                "engine": vllm.__version__,
+                "torch": torch.__version__,
+                "cuda": torch.version.cuda,
+                "device": torch.cuda.get_device_name(0),
+                "stored_parameters": checkpoint_dtypes(snapshot),
+                "dtype": "bfloat16",
+                "template_sha256": hashlib.sha256(
                     (snapshot / "chat_template.jinja").read_bytes()
                 ).hexdigest(),
-                args=ARGS,
-            )
+                "args": ARGS,
+            }
         ),
         flush=True,
     )

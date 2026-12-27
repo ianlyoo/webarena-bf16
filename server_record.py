@@ -1,12 +1,12 @@
 """Keep the launcher, device query, engine settings and admitted model length together."""
 
 import argparse
-from datetime import datetime, timedelta
 import json
-from pathlib import Path
 import re
+from datetime import datetime, timedelta
+from pathlib import Path
 
-from serve import MODEL, REVISION, ENGINE, ARGS
+from serve import ARGS, ENGINE, MODEL, REVISION
 
 TEMPLATE = "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
 LENGTH = int(ARGS[ARGS.index("--max-model-len") + 1])
@@ -46,15 +46,15 @@ def validate(record):
         and datetime.fromisoformat(start["started_utc"]).utcoffset() == timedelta(0)
     ):
         raise ValueError("Missing hardware or startup evidence")
-    return dict(
-        device=name,
-        driver=driver,
-        memory_mib=int(memory),
-        torch=start["torch"],
-        cuda=start["cuda"],
-        engine=start["engine"],
-        started_utc=start["started_utc"],
-    )
+    return {
+        "device": name,
+        "driver": driver,
+        "memory_mib": int(memory),
+        "torch": start["torch"],
+        "cuda": start["cuda"],
+        "engine": start["engine"],
+        "started_utc": start["started_utc"],
+    }
 
 
 def extract(log, boot):
@@ -75,11 +75,11 @@ def extract(log, boot):
         json.loads(s[7:]) for s in boot.splitlines() if s.startswith("MODELS ")
     )
     model = models["data"][0]
-    record = dict(
-        launcher=start,
-        resolved_fields=fields,
-        served_model={k: model.get(k) for k in ("id", "max_model_len")},
-    )
+    record = {
+        "launcher": start,
+        "resolved_fields": fields,
+        "served_model": {k: model.get(k) for k in ("id", "max_model_len")},
+    }
     validate(record)
     return record
 
