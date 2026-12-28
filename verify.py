@@ -587,6 +587,7 @@ def hardware_table(runs, folder):
 def outputs(results):
     from answer_replay import answer_replay, parser_report, semantic_answers
     from browser_scope import comparison, navigation_report
+    from order_state import order_case
     from study import URLS
 
     runs = load_runs(results)
@@ -599,6 +600,11 @@ def outputs(results):
         outcome = comparison(runs["primary"], runs["originals"], URLS.values(), change)
         yield "isolation.json", json.dumps(outcome, indent=2) + "\n"
     yield "hardware.csv", hardware_table(runs, results / "servers")
+    if {110, 115} <= runs["primary"].keys():
+        yield (
+            "order-state.json",
+            json.dumps(order_case(runs["primary"]), indent=2) + "\n",
+        )
     reading = json.loads((results / "blind-votes.json").read_text())
     resolutions = json.loads((results / "resolutions.json").read_text())
     yield "audit.json", json.dumps(audit(runs, reading, resolutions), indent=2) + "\n"
