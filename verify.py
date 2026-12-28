@@ -978,9 +978,15 @@ if __name__ == "__main__":
         control = json.loads((results / "environment/term-scroll.json").read_text())
         generated["term-scroll.json"] = json.dumps(term_cues(control), indent=2) + "\n"
     if not args.places_only and not args.probes_only:
+        from study_section import section
+
         generated.update(outputs(results))
+        generated["section.md"] = section(generated, results)
     for name, value in generated.items():
-        output = ROOT / ("figures" if name.endswith(".svg") else "tables") / name
+        if name == "section.md":
+            output = ROOT / name
+        else:
+            output = ROOT / ("figures" if name.endswith(".svg") else "tables") / name
         if args.write:
             output.parent.mkdir(exist_ok=True)
             output.write_text(value)
