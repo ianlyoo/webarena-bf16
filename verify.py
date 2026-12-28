@@ -609,6 +609,56 @@ def hardware_table(runs, folder):
     return output.getvalue()
 
 
+def episode_table(runs):
+    """Keep the acquisition phase separate from the set used for analysis."""
+    from sequence import plan
+
+    planned = [(phase, i) for phase, i, _ in plan() if phase != "pilot"]
+    rows = []
+    for folder, episodes in runs.items():
+        for i, e in episodes.items():
+            phase = folder
+            if folder == "originals":
+                phase = "primary"
+            elif folder == "primary" and i in runs.get("originals", {}):
+                phase = "isolated"
+            m = metrics([e])
+            port = urlsplit(e["start_url"].split(" |AND| ")[0]).port
+            rows.append(
+                dict(
+                    planned_position=planned.index((phase, i)) + 1,
+                    reset_utc=e["reset"]["at_utc"],
+                    phase=phase,
+                    result_set=folder,
+                    lite_id=i,
+                    webarena_id=e["old_task_id"],
+                    start_site=PORTS[port],
+                    rubric=e["group"],
+                    score=e["score"],
+                    stop=e["stop"],
+                    decisions=m["steps"],
+                    invalid=m["invalid"],
+                    execution_errors=m["execution_errors"],
+                    length_stops=m["truncated"],
+                    prompt_tokens=sum(s["usage"]["prompt_tokens"] for s in e["steps"]),
+                    completion_tokens=m["total_generated"],
+                    accelerator=e["accelerator"],
+                    mean_request_s=m["mean_request_s"],
+                    runner_commit=e["runner_commit"],
+                    record=f"{folder}/{i:03d}.json",
+                )
+            )
+    rows.sort(key=lambda r: datetime.fromisoformat(r["reset_utc"]))
+    positions = [r["planned_position"] for r in rows]
+    if positions != sorted(set(positions)):
+        raise ValueError("Reset times disagree with the declared sequence")
+    out = io.StringIO()
+    writer = csv.DictWriter(out, fieldnames=rows[0].keys(), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return out.getvalue()
+
+
 def interrupted_attempt(record, episode, original_commit):
     """Compare dispatch receipts without attributing an outcome to a failed run."""
     check = record["check"]
@@ -687,6 +737,7 @@ def outputs(results):
         outcome = comparison(runs["primary"], runs["originals"], URLS.values(), change)
         yield "isolation.json", json.dumps(outcome, indent=2) + "\n"
     yield "hardware.csv", hardware_table(runs, results / "servers")
+    yield "episodes.csv", episode_table(runs)
     if 123 in runs["primary"]:
         yield (
             "draft-state.json",
