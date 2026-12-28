@@ -57,12 +57,13 @@ assert {r["instance"] for r in expected} == {r["Id"] for r in json.load(sys.stdi
             sleep 3
         done
         test "$(docker inspect -f '{{.State.Health.Status}}' "$prefix-gitlab")" = healthy
-        ports=(9001 8080 8082)
+        endpoints=(9001/ 8080/ 8082/)
     else
-        ports=(9003 8083 8087)
+        # The task site is the administrator application. Storefront content can change.
+        endpoints=(9003/ 8083/admin 8087/)
     fi
-    for port in "${ports[@]}"; do
-        curl --retry 45 --retry-delay 2 --retry-connrefused -fsS -o /dev/null "http://localhost:$port/"
+    for endpoint in "${endpoints[@]}"; do
+        curl --retry 45 --retry-delay 2 --retry-connrefused -fsS -o /dev/null "http://localhost:$endpoint"
     done
 else
     if [[ $block = map ]]; then

@@ -1,0 +1,190 @@
+{
+  "run": "suite44",
+  "block": "map",
+  "services": [
+    {
+      "service": "lite-suite44-db-1",
+      "image": "sha256:48770abdb2b8a122da82c10f0ea001a3d911de0f4e0c7d9a29c5b3941691ab93",
+      "instance": "41ae3c0d26aa92be67835b9e3772fea8be27d22e466dd51d5d02d689a4703af5",
+      "created": "2026-12-28T18:18:48.410481859Z",
+      "started": "2026-12-28T18:18:49.794313065Z",
+      "memory": 536870912,
+      "mounts": [
+        {
+          "target": "/var/lib/postgresql/data",
+          "writable": true,
+          "kind": "volume",
+          "source_sha256": "5cf334a0cd6b65a3000724ee25fe74d0e0da27125faa4858cb1ce08d554d8d25"
+        }
+      ]
+    },
+    {
+      "service": "lite-suite44-web-1",
+      "image": "sha256:9f6ab39476be4df5f358aa16ddc22c3db0d03bbc8762148dc80c3fe74bd89bbd",
+      "instance": "ba96b195b1fd0a52d4fcc1828dc1a3b3323618a6be79e996464070c0a9a3a1e0",
+      "created": "2026-12-28T18:18:48.770861217Z",
+      "started": "2026-12-28T18:18:54.47602099Z",
+      "memory": 2415919104,
+      "mounts": [
+        {
+          "target": "/app/tmp",
+          "writable": true,
+          "kind": "volume",
+          "source_sha256": "82cde90e5e3d43078dfa8a2c09cf15930a280f79cb5432f55d6f051df1915a24"
+        },
+        {
+          "target": "/app/storage",
+          "writable": true,
+          "kind": "volume",
+          "source_sha256": "d6081d4738fb9957481f456c981a7c7a3510387dddd5096c484c40b55af8e770"
+        },
+        {
+          "target": "/app",
+          "writable": true,
+          "kind": "bind",
+          "source_sha256": "a4b9dfdf644ebcc3b1eb61f61e30b9f1c1f974bf7c91338f89c9a84b3ddcd308"
+        },
+        {
+          "target": "/app/node_modules",
+          "writable": true,
+          "kind": "volume",
+          "source_sha256": "34321f4cdc529f3f6e237ee06d371c117e760bd6bfd2bb4a9c2cf39560851b36"
+        }
+      ]
+    },
+    {
+      "service": "lite-suite44-entry-1",
+      "image": "sha256:83aba57d7357e59844144aae161aacb939e42bfafd10f62e91a2f8021415f7a9",
+      "instance": "5622a7d723f8a897827fb8c02b41ad5ef3f2afe2f2079868ad59aff23ba01feb",
+      "created": "2026-12-28T18:18:49.696750641Z",
+      "started": "2026-12-28T18:18:54.685533721Z",
+      "memory": 134217728,
+      "mounts": [
+        {
+          "target": "/etc/nginx/conf.d/default.conf",
+          "writable": false,
+          "kind": "bind",
+          "source_sha256": "cf7cec26282fc11900d91b302fcb00ddec6f9560acba09daeacdc3ce35318256"
+        }
+      ]
+    },
+    {
+      "service": "lite-geocoder",
+      "image": "sha256:d81f66b153801f3384227a4f8c792b549c76454896df15fd821f5412f5e41199",
+      "instance": "3911e706dd35ee7867eb74714a4b8c389c2c8099b33af2e5bd3fbd3196f84c91",
+      "created": "2026-12-27T04:25:39.441121538Z",
+      "started": "2026-12-28T18:18:47.288410079Z",
+      "memory": 5368709120,
+      "mounts": [
+        {
+          "target": "/data",
+          "writable": false,
+          "kind": "bind",
+          "source_sha256": "6d218bfc2d45d4e853bc134c34b735112435a3c235f539ec16f6f3ddb56b3e4e"
+        }
+      ]
+    },
+    {
+      "service": "lite-tiles",
+      "image": "sha256:88c99f33078202c0d14fa95c2f4f7ca6095328f3d63ebedbfb9e8df68394ba9a",
+      "instance": "2727ecd2712ad5a0db3e9879aacada6b7df70ac31997578b6fdea7f8d5cfea37",
+      "created": "2026-12-27T06:02:24.81964802Z",
+      "started": "2026-12-28T18:18:47.476880295Z",
+      "memory": 2147483648,
+      "mounts": [
+        {
+          "target": "/data/database",
+          "writable": true,
+          "kind": "bind",
+          "source_sha256": "9160bbffcd07262bfbd89a066124b89ca6489d7708b3bda43ba2a0d7dd70e35c"
+        },
+        {
+          "target": "/data/tiles",
+          "writable": true,
+          "kind": "bind",
+          "source_sha256": "851fa56cd65e4edd4e370cf3de20c24869e0d0884effd7c59961ed5f8eb14b13"
+        }
+      ]
+    },
+    {
+      "service": "lite-car",
+      "image": "sha256:fbe3b57369d9944e8b8471e761395f3fbef7d974470db4f6f3dd3d7425951672",
+      "instance": "19ad7fb0d4e4ed0ca3ba5c43fe1e8a870398baa2ffb80ab9673fd550bc751822",
+      "created": "2026-12-27T04:50:51.094293844Z",
+      "started": "2026-12-28T18:18:47.652807919Z",
+      "memory": 1006632960,
+      "mounts": [
+        {
+          "target": "/data",
+          "writable": false,
+          "kind": "bind",
+          "source_sha256": "4e908d9c14108de74e41c4bcb01c68a35f00bbbaf8f3785db59efc9412fb4ee5"
+        }
+      ]
+    },
+    {
+      "service": "lite-foot",
+      "image": "sha256:fbe3b57369d9944e8b8471e761395f3fbef7d974470db4f6f3dd3d7425951672",
+      "instance": "e74d5f2754b73dd8bd6ddc11f220e5907e3c734c3aa6698139153e275f43b35a",
+      "created": "2026-12-27T04:50:53.134587863Z",
+      "started": "2026-12-28T18:18:47.816122994Z",
+      "memory": 1006632960,
+      "mounts": [
+        {
+          "target": "/data",
+          "writable": false,
+          "kind": "bind",
+          "source_sha256": "0bc50ac1adc256e8a8d0845bb04cc54e94d043be128b7e31f7fa894320d31382"
+        }
+      ]
+    },
+    {
+      "service": "lite-bike",
+      "image": "sha256:fbe3b57369d9944e8b8471e761395f3fbef7d974470db4f6f3dd3d7425951672",
+      "instance": "d8775d1687ba2e46623ca8e9a7c387dfcf22457f590ef6b1d54b4a36cafb2364",
+      "created": "2026-12-27T04:50:52.532214184Z",
+      "started": "2026-12-28T18:18:48.030793563Z",
+      "memory": 1006632960,
+      "mounts": [
+        {
+          "target": "/data",
+          "writable": false,
+          "kind": "bind",
+          "source_sha256": "acc5057d3e053a40eb6c0a1c71be506b35f862c02a4c528bc6e69dbfe85d0fb0"
+        }
+      ]
+    },
+    {
+      "service": "lite-suite44-shopping_admin",
+      "image": "sha256:993d1ee9c1355ad56b7e5282cb0308efbe09d74a517213d3f072f28b9409a591",
+      "instance": "7a8e14f549606c05744ebf4f046a9fb316295382a24fb9b5332b5bf8fc92874a",
+      "created": "2026-12-28T18:19:04.482573586Z",
+      "started": "2026-12-28T18:19:04.605364275Z",
+      "memory": 3221225472,
+      "mounts": []
+    },
+    {
+      "service": "lite-suite44-wikipedia",
+      "image": "sha256:7d47d3f38f3202c8634ff0c0452647774b54037c34bc2ecebc3a86ab88de72e3",
+      "instance": "da3b909f5209ccdcdbdcf3c36b7ad1fae5a18ba27de9110f8bac881a0f6944fc",
+      "created": "2026-12-28T18:19:33.304274632Z",
+      "started": "2026-12-28T18:19:33.418846602Z",
+      "memory": 805306368,
+      "mounts": [
+        {
+          "target": "/data/wikipedia_en_all_maxi_2022-05.zim",
+          "writable": false,
+          "kind": "bind",
+          "source_sha256": "d67b9d4998a5c3163d8fe4dcdc9a14ab990fede3a86a9295fef6640139bd9690"
+        },
+        {
+          "target": "/data",
+          "writable": true,
+          "kind": "volume",
+          "source_sha256": "c363940ed9707a4a2b6ae1f861b4c75f8bd2c9f752d9708cdb81b17c16db4de0"
+        }
+      ]
+    }
+  ],
+  "ready_utc": "2026-12-28T18:20:02.506093+00:00"
+}
