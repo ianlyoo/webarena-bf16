@@ -592,6 +592,53 @@ def hardware_table(runs, folder):
     return output.getvalue()
 
 
+def interrupted_attempt(record, episode, original_commit):
+    """Compare dispatch receipts without attributing an outcome to a failed run."""
+    check = record["check"]
+    times = [
+        datetime.fromisoformat(t)
+        for t in [
+            check["start_utc"],
+            record["start"],
+            record["end"],
+            check["end_utc"],
+            episode["reset"]["at_utc"],
+        ]
+    ]
+    if (
+        times != sorted(times)
+        or record["task_id"] != episode["task_id"]
+        or record["condition"] != "primary"
+        or record["runner_commit"] != original_commit
+        or record["retry_commit"] != episode["runner_commit"]
+        or record["server"] != episode["server_sha256"]
+        or not record["dispatches"]
+    ):
+        raise ValueError("Inconsistent interrupted attempt")
+    original, retry = record["dispatches"], episode["steps"]
+    return {
+        "task_id": record["task_id"],
+        "unscored_decisions": len(original),
+        "retry_decisions": len(retry),
+        "matching_digest_count": sum(
+            a["messages_sha256"] == b["messages_sha256"]
+            for a, b in zip(original, retry)
+        ),
+        "same_input_sequence": [s["messages_sha256"] for s in original]
+        == [s["messages_sha256"] for s in retry],
+        "same_usage_sequence": [s["usage"] for s in original]
+        == [s["usage"] for s in retry],
+        "unscored_prompt_tokens": sum(s["usage"]["prompt_tokens"] for s in original),
+        "unscored_completion_tokens": sum(
+            s["usage"]["completion_tokens"] for s in original
+        ),
+        "notes_created": check["notes_created"],
+        "graphql_post_count": len(check["graphql_writes"]),
+        "graphql_write_count": sum(check["graphql_writes"]),
+        "retry_score": episode["score"],
+    }
+
+
 def outputs(results):
     from answer_replay import (
         action_examples,
@@ -607,7 +654,15 @@ def outputs(results):
     runs = load_runs(results)
     scope_path = results / "browser-change.json"
     change = json.loads(scope_path.read_text()) if scope_path.exists() else None
+    revisions = {}
     if change:
+        if 96 in runs["primary"]:
+            record = json.loads((results / "interrupted-096.json").read_text())
+            report = interrupted_attempt(
+                record, runs["primary"][96], change["runner_commit"]
+            )
+            revisions[("primary", 96)] = record["retry_commit"]
+            yield "interrupted-096.json", json.dumps(report, indent=2) + "\n"
         runs["originals"] = read_run(
             results / "originals", change["replacement_ids"], DESIGN["primary"]
         )
@@ -638,7 +693,7 @@ def outputs(results):
                     else "filter_and_browser"
                 )
                 if (e["runner_commit"], e["navigation_policy"]) != (
-                    change["runner_commit"],
+                    revisions.get((name, i), change["runner_commit"]),
                     key,
                 ):
                     raise ValueError(f"Runner provenance mismatch in {name} ID {i}")
