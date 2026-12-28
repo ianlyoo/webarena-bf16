@@ -999,6 +999,11 @@ if __name__ == "__main__":
     if not args.places_only and not args.probes_only:
         from study_section import section
 
+        generated["raw-files.sha256"] = "".join(
+            f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(ROOT).as_posix()}\n"
+            for path in sorted(results.rglob("*"))
+            if path.is_file()
+        )
         generated.update(outputs(results))
         if (results / "replication").is_dir():
             from repeated_runs import outputs as repeat_outputs
