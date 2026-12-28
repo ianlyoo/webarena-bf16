@@ -757,7 +757,9 @@ def outputs(results):
     yield "hardware.csv", hardware_table(runs, results / "servers")
     yield "episodes.csv", episode_table(runs)
     forum = [
-        forum_case(runs["primary"][i]) for i in (139, 140, 141) if i in runs["primary"]
+        forum_case(runs["primary"][i])
+        for i in (133, 137, 139, 140, 141)
+        if i in runs["primary"]
     ]
     if forum:
         yield "forum-state.json", json.dumps(forum, indent=2, ensure_ascii=False) + "\n"
