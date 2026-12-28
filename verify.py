@@ -593,7 +593,12 @@ def hardware_table(runs, folder):
 
 
 def outputs(results):
-    from answer_replay import answer_replay, parser_report, semantic_answers
+    from answer_replay import (
+        answer_replay,
+        parser_report,
+        semantic_answers,
+        state_replay,
+    )
     from browser_scope import comparison, navigation_report
     from order_state import order_case
     from study import URLS
@@ -638,6 +643,7 @@ def outputs(results):
                     raise ValueError(f"Runner provenance mismatch in {name} ID {i}")
         yield name + "-navigation.json", json.dumps(navigation, indent=2) + "\n"
         yield name + "-parser.json", json.dumps(parser_report(run), indent=2) + "\n"
+        yield name + "-state.json", json.dumps(state_replay(run), indent=2) + "\n"
         if 69 in run:
             yield (
                 name + "-route-069.json",
