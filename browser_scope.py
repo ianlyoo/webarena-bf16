@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 def navigation_report(run, sites, change=None):
     """Check observed document URLs only. These do not cover background requests."""
     origins = {urlsplit(site).netloc for site in sites}
-    before, outside, internal = [], [], []
+    before, outside, internal, terminal, blank = [], [], [], [], []
     if change:
         first, second = change["observations"]
         activation = datetime.fromisoformat(change["activation_utc"])
@@ -28,6 +28,16 @@ def navigation_report(run, sites, change=None):
             before.append(i)
         for n, step in enumerate(episode["steps"], 1):
             url = urlsplit(step["state"]["url"])
+            if step["state"].get("html") == "":
+                blank.append(
+                    dict(
+                        task_id=i,
+                        decision=n,
+                        scheme=url.scheme,
+                        action=step["action"],
+                        execution_error=bool(step.get("execution_error")),
+                    )
+                )
             if url.netloc not in origins:
                 target = (
                     internal if url.scheme in ("chrome-error", "about") else outside
@@ -41,12 +51,30 @@ def navigation_report(run, sites, change=None):
                         action=step["action"],
                     )
                 )
-    affected = sorted({r["task_id"] for r in outside})
+        # A forced stop can leave a last document that never became a policy input.
+        if "final_state" in episode:
+            url = urlsplit(episode["final_state"]["url"])
+            if url.netloc not in origins:
+                terminal.append(
+                    dict(
+                        task_id=i,
+                        scheme=url.scheme,
+                        origin=url.netloc,
+                        external=url.scheme not in ("chrome-error", "about"),
+                    )
+                )
+    affected = sorted(
+        {r["task_id"] for r in outside}
+        | {r["task_id"] for r in terminal if r["external"]}
+    )
     retained = [e for i, e in run.items() if i not in affected]
     successes = sum(e["score"] for e in retained)
     return dict(
         started_before_change=sorted(before) if change else None,
-        non_site_ids=sorted({r["task_id"] for r in outside + internal}),
+        non_site_ids=sorted({r["task_id"] for r in outside + internal + terminal}),
+        terminal_non_site=terminal,
+        empty_html_steps=blank,
+        empty_html_ids=sorted({r["task_id"] for r in blank}),
         browser_internal_steps=internal,
         external_steps=outside,
         external_ids=affected,
@@ -68,7 +96,7 @@ def comparison(primary, originals, sites, change):
     source = navigation_report(ordered, sites, change)
     if source["external_ids"] != replacement_ids:
         raise ValueError("External document scan differs from the replacement set")
-    if navigation_report(primary, sites, change)["external_steps"]:
+    if navigation_report(primary, sites, change)["external_ids"]:
         raise ValueError("Unresolved outside visit")
     before = set(source["started_before_change"])
     if sorted(before.intersection(source["non_site_ids"])) != replacement_ids:
