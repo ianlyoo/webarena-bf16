@@ -568,6 +568,8 @@ def hardware_table(runs, folder):
 
 
 def outputs(results):
+    from answer_replay import answer_replay
+
     runs = load_runs(results)
     yield "hardware.csv", hardware_table(runs, results / "servers")
     reading = json.loads((results / "blind-votes.json").read_text())
@@ -578,6 +580,7 @@ def outputs(results):
         yield "failure-review.csv", review_table(runs["primary"], notes)
     for name, run in runs.items():
         summary, judges = table(run)
+        yield name + "-answers.json", json.dumps(answer_replay(run), indent=2) + "\n"
         yield name + ".csv", summary
         yield name + "-judges.json", judges
         yield name + "-judge-calls.csv", primary_call_table(run.values())
