@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from blind import sample
+from blind import check_packets, sample
 from check_terms import inspect as term_cues
 from judge import (
     API_VERSION,
@@ -847,7 +847,11 @@ def outputs(results):
         )
     reading = json.loads((results / "blind-votes.json").read_text())
     resolutions = json.loads((results / "resolutions.json").read_text())
-    yield "audit.json", json.dumps(audit(runs, reading, resolutions), indent=2) + "\n"
+    reviewed = audit(runs, reading, resolutions)
+    reviewed["decisions"] = check_packets(
+        runs["primary"], json.loads((results / "blind-inputs.json").read_text())
+    )
+    yield "audit.json", json.dumps(reviewed, indent=2) + "\n"
     if failure_sample(runs["primary"]):
         notes = json.loads((results / "failure-review.json").read_text())
         yield "failure-review.csv", review_table(runs["primary"], notes)

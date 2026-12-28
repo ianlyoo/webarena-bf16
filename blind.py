@@ -59,8 +59,31 @@ def packet(e, rubric):
     )
 
 
-def main():
+def packet_bytes(episode):
     from study import tasks, safe
+
+    rubric = tasks[episode["task_id"]]["eval"]
+    sanitized = json.loads(safe(json.dumps(rubric, ensure_ascii=False)))
+    payload = packet(episode, sanitized)
+    return (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def check_packets(episodes, receipts):
+    """Rebuild exactly the files given to the reader before the comparison."""
+    expected = [
+        dict(
+            task_id=i,
+            digest=hashlib.sha256(packet_bytes(episodes[i])).hexdigest(),
+            steps=len(episodes[i]["steps"]),
+        )
+        for i in sample(episodes)
+    ]
+    if expected != receipts:
+        raise ValueError("Blind packet mismatch")
+    return sum(row["steps"] for row in receipts)
+
+
+def main():
     from verify import DESIGN, read_run
 
     parser = argparse.ArgumentParser()
@@ -72,11 +95,7 @@ def main():
     ids = sample(episodes)
     args.out.mkdir(parents=True, exist_ok=False)
     for i in ids:
-        rubric = json.loads(safe(json.dumps(tasks[i]["eval"], ensure_ascii=False)))
-        payload = packet(episodes[i], rubric)
-        (args.out / f"{i:03d}.json").write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
-        )
+        (args.out / f"{i:03d}.json").write_bytes(packet_bytes(episodes[i]))
     print("Review IDs", *ids)
 
 
