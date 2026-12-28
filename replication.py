@@ -6,7 +6,8 @@ from pathlib import Path
 
 
 def conditions():
-    return {f"suite{s}": dict(seed=s, thinking=False) for s in (42, 43, 44)}
+    baseline = {f"suite{s}": dict(seed=s, thinking=False) for s in (42, 43, 44)}
+    return {**baseline, "thinking42": dict(seed=42, thinking=True)}
 
 
 def phases():
