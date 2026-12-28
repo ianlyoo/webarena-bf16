@@ -988,6 +988,10 @@ if __name__ == "__main__":
         from study_section import section
 
         generated.update(outputs(results))
+        if (results / "replication").is_dir():
+            from repeated_runs import outputs as repeat_outputs
+
+            generated.update(repeat_outputs(results / "replication"))
         generated["section.md"] = section(generated, results)
     for name, value in generated.items():
         if name == "section.md":
