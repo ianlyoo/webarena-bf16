@@ -888,6 +888,8 @@ def outputs(results):
     from grader_audit import audit as grader_audit
 
     yield from grader_audit(runs["primary"], results / "reader").items()
+    from order_views import historical_outputs
+    yield from historical_outputs(runs["primary"])
     reading = json.loads((results / "blind-votes.json").read_text())
     resolutions = json.loads((results / "resolutions.json").read_text())
     reviewed = audit(runs, reading, resolutions)
