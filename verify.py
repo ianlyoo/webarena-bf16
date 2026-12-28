@@ -1009,6 +1009,10 @@ if __name__ == "__main__":
             if path.is_file()
         )
         generated.update(outputs(results))
+        from order_records import outputs as order_outputs
+
+        pairs = json.loads(generated["fixture.json"])["pairs"]
+        generated.update(order_outputs(results / "order-trials", pairs))
         generated["section.md"] = section(generated, results)
     for name, value in generated.items():
         if name == "section.md":
