@@ -586,8 +586,12 @@ def hardware_table(runs, folder):
 
 def outputs(results):
     from answer_replay import answer_replay, parser_report, semantic_answers
+    from browser_scope import navigation_report
+    from study import URLS
 
     runs = load_runs(results)
+    scope_path = results / "browser-change.json"
+    change = json.loads(scope_path.read_text()) if scope_path.exists() else None
     yield "hardware.csv", hardware_table(runs, results / "servers")
     reading = json.loads((results / "blind-votes.json").read_text())
     resolutions = json.loads((results / "resolutions.json").read_text())
@@ -597,6 +601,14 @@ def outputs(results):
         yield "failure-review.csv", review_table(runs["primary"], notes)
     for name, run in runs.items():
         summary, judges = table(run)
+        navigation = navigation_report(run, URLS.values(), change)
+        if name == "primary" and change:
+            last, first = (r["task"] for r in change["observations"])
+            order = sorted(run, key=lambda i: run[i]["reset"]["at_utc"])
+            k = len(navigation["started_before_change"])
+            if order[k - 1 : k + 1] != [last, first]:
+                raise ValueError("Browser change disagrees with episode order")
+        yield name + "-navigation.json", json.dumps(navigation, indent=2) + "\n"
         yield name + "-parser.json", json.dumps(parser_report(run), indent=2) + "\n"
         if 69 in run:
             yield (
