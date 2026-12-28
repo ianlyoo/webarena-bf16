@@ -212,7 +212,7 @@ def check_reset(e):
         raise ValueError("Unexpected browser reset")
 
 
-def check(e, condition):
+def check_trace(e, condition):
     if (e["kind"], e["weights"], e["settings"]["model"], e["harness"]) != (
         "episode",
         REVISION,
@@ -230,6 +230,14 @@ def check(e, condition):
         raise ValueError("Terminal action mismatch")
     if e["stop"] != stopping_rule(e["steps"]):
         raise ValueError("Stop reason differs from the recorded decisions")
+    if e["rule_factor"] not in (0, 1) or len(e["judge_messages"]) != int(
+        e["group"] != "rules"
+    ):
+        raise ValueError("Missing or unexpected grading input")
+
+
+def check(e, condition):
+    check_trace(e, condition)
     expected = e["rule_factor"]
     pair = labels(e)
     if pair:
