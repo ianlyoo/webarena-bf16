@@ -25,6 +25,13 @@ case "$site" in
     test -s "$zim" ;;
   *) echo "Unknown site" >&2; exit 2 ;;
 esac
+if [[ -n "${INSTANCE:-}" ]]; then
+    name=lite-$INSTANCE-$site
+    if docker container inspect "$name" >/dev/null 2>&1; then
+        echo "Instance already exists" >&2
+        exit 1
+    fi
+fi
 if docker container inspect "$name" >/dev/null 2>&1; then
     docker start "$name"
 else

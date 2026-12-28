@@ -3,10 +3,10 @@
 from serve import MODEL
 
 
-def params(seed, thinking):
+def params(seed, thinking, greedy=False):
     return {
         "model": MODEL,
-        "temperature": 1.0,
+        "temperature": 0.0 if greedy else 1.0,
         "top_p": 0.9,
         "top_k": -1,
         "min_p": 0.0,

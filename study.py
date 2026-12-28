@@ -292,6 +292,7 @@ if __name__ == "__main__":
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000/v1")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--thinking", action="store_true")
+    parser.add_argument("--greedy", action="store_true")
     parser.add_argument(
         "--server-sha256", help="SHA-256 of the validated server record"
     )
@@ -306,7 +307,7 @@ if __name__ == "__main__":
         result = episode(
             tasks[args.id],
             args.endpoint,
-            params(args.seed, args.thinking),
+            params(args.seed, args.thinking, args.greedy),
             Path(tmp),
             checkpoint=part,
         )

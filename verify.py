@@ -276,7 +276,9 @@ def check_trace(e, condition):
         REV,
     ):
         raise ValueError("Wrong episode provenance")
-    if e["settings"] != params(condition["seed"], condition["thinking"]):
+    if e["settings"] != params(
+        condition["seed"], condition["thinking"], condition.get("greedy", False)
+    ):
         raise ValueError("Sampling settings do not match the design")
     if not 1 <= len(e["steps"]) <= 30:
         raise ValueError("Step count outside protocol")

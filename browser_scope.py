@@ -234,5 +234,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("source", type=Path)
     parser.add_argument("target", type=Path)
+    parser.add_argument(
+        "--split", action="store_true", help="One launcher per task scope"
+    )
     args = parser.parse_args()
-    install(args.source, args.target, study.URLS.values())
+    if args.split:
+        scopes = {tuple(sorted(t["sites"])) for t in study.tasks.values()}
+        for sites in sorted(scopes):
+            install(
+                args.source,
+                args.target / "+".join(sites),
+                [study.URLS[s.upper()] for s in sites],
+            )
+    else:
+        install(args.source, args.target, study.URLS.values())
