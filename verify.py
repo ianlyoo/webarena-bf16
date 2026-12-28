@@ -648,7 +648,7 @@ def outputs(results):
         state_replay,
     )
     from browser_scope import comparison, navigation_report
-    from order_state import order_case
+    from order_state import cart_case, order_case
     from study import URLS
 
     runs = load_runs(results)
@@ -669,6 +669,12 @@ def outputs(results):
         outcome = comparison(runs["primary"], runs["originals"], URLS.values(), change)
         yield "isolation.json", json.dumps(outcome, indent=2) + "\n"
     yield "hardware.csv", hardware_table(runs, results / "servers")
+    if 103 in runs["primary"]:
+        observed_cart = cart_case(runs["primary"][103], runs["primary"].get(104))
+        yield (
+            "cart-state.json",
+            json.dumps(observed_cart, indent=2) + "\n",
+        )
     if {110, 115} <= runs["primary"].keys():
         yield (
             "order-state.json",
