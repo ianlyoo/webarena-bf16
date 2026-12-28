@@ -27,7 +27,7 @@ from prepare import REV
 from protocol import params
 from replay import replay
 from serve import MODEL, REVISION
-from server_record import validate as validate_server
+from server_record import LENGTH, validate as validate_server
 from show_step import transition
 
 ROOT = Path(__file__).resolve().parent
@@ -200,6 +200,10 @@ def metrics(episodes):
         "invalid_pct": round(invalid * 100 / total, 2),
         "execution_errors": sum(bool(s.get("execution_error")) for s in steps),
         "total_generated": generated,
+        "max_prompt_tokens": max(s["usage"]["prompt_tokens"] for s in steps),
+        "max_total_tokens": max(
+            s["usage"]["prompt_tokens"] + s["usage"]["completion_tokens"] for s in steps
+        ),
         "generated_per_step": round(generated / total, 2),
         "prompt_per_step": round(
             statistics.mean(s["usage"]["prompt_tokens"] for s in steps), 2
@@ -229,6 +233,17 @@ def check_reset(e):
         raise ValueError("Unexpected browser reset")
 
 
+def check_usage(usage, max_tokens):
+    prompt, generated = usage["prompt_tokens"], usage["completion_tokens"]
+    if (
+        not 0 < prompt <= LENGTH
+        or not 0 <= generated <= max_tokens
+        or prompt + generated > LENGTH
+        or usage["total_tokens"] != prompt + generated
+    ):
+        raise ValueError("Token accounting disagrees with serving limits")
+
+
 def check_trace(e, condition):
     if (e["kind"], e["weights"], e["settings"]["model"], e["harness"]) != (
         "episode",
@@ -241,6 +256,8 @@ def check_trace(e, condition):
         raise ValueError("Sampling settings do not match the design")
     if not 1 <= len(e["steps"]) <= 30:
         raise ValueError("Step count outside protocol")
+    for step in e["steps"]:
+        check_usage(step["usage"], e["settings"]["max_tokens"])
     check_reset(e)
     replay(e)
     if (e["steps"][-1]["action"] == "STOP") != (e["stop"] == "exit"):
@@ -648,7 +665,7 @@ def outputs(results):
         state_replay,
     )
     from browser_scope import comparison, navigation_report
-    from order_state import cart_case, order_case
+    from order_state import cart_case, draft_case, order_case
     from release_pages import check_pages
     from study import URLS
 
@@ -670,6 +687,11 @@ def outputs(results):
         outcome = comparison(runs["primary"], runs["originals"], URLS.values(), change)
         yield "isolation.json", json.dumps(outcome, indent=2) + "\n"
     yield "hardware.csv", hardware_table(runs, results / "servers")
+    if 123 in runs["primary"]:
+        yield (
+            "draft-state.json",
+            json.dumps(draft_case(runs["primary"][123]), indent=2) + "\n",
+        )
     if 103 in runs["primary"]:
         observed_cart = cart_case(runs["primary"][103], runs["primary"].get(104))
         yield (
