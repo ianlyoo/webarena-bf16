@@ -585,7 +585,7 @@ def hardware_table(runs, folder):
 
 
 def outputs(results):
-    from answer_replay import answer_replay, semantic_answers
+    from answer_replay import answer_replay, parser_report, semantic_answers
 
     runs = load_runs(results)
     yield "hardware.csv", hardware_table(runs, results / "servers")
@@ -597,6 +597,7 @@ def outputs(results):
         yield "failure-review.csv", review_table(runs["primary"], notes)
     for name, run in runs.items():
         summary, judges = table(run)
+        yield name + "-parser.json", json.dumps(parser_report(run), indent=2) + "\n"
         if 69 in run:
             yield (
                 name + "-route-069.json",
