@@ -746,6 +746,36 @@ def interrupted_attempt(record, episode, original_commit):
     }
 
 
+def replay_coverage(run, state, answers, semantic):
+    """Check every required grading input, including cases with two checks."""
+    index = task_index()
+    expected = {
+        "state": {
+            i
+            for i in run
+            if {"program_html", "url_match"} & set(index[i]["evaluator"].split("+"))
+        },
+        "answer_local": {
+            i
+            for i in run
+            if index[i]["group"] == "rules" and index[i]["evaluator"] == "string_match"
+        },
+        "answer_semantic": {i for i in run if index[i]["group"] == "answer"},
+    }
+    for key, report in zip(expected, [state, answers, semantic]):
+        seen = sorted(t["task_id"] for t in report["tasks"])
+        if seen != sorted(expected[key]) or len(seen) != report["eligible"]:
+            raise ValueError(f"Replay coverage mismatch for {key}")
+    covered = set().union(*expected.values())
+    if covered != set(run):
+        raise ValueError("Task without a replayed rubric")
+    return {
+        **{k: len(v) for k, v in expected.items()},
+        "both": sorted(expected["state"] & expected["answer_semantic"]),
+        "unique": len(covered),
+    }
+
+
 def outputs(results):
     from answer_replay import (
         action_examples,
@@ -838,17 +868,24 @@ def outputs(results):
         yield name + "-navigation.json", json.dumps(navigation, indent=2) + "\n"
         yield name + "-parser.json", json.dumps(parser_report(run), indent=2) + "\n"
         yield name + "-action-examples.csv", action_examples(run)
-        yield name + "-state.json", json.dumps(state_replay(run), indent=2) + "\n"
+        state, answers, semantic = (
+            state_replay(run),
+            answer_replay(run),
+            semantic_answers(run),
+        )
+        coverage = replay_coverage(run, state, answers, semantic)
+        yield name + "-coverage.json", json.dumps(coverage, indent=2) + "\n"
+        yield name + "-state.json", json.dumps(state, indent=2) + "\n"
         if 69 in run:
             yield (
                 name + "-route-069.json",
                 json.dumps(policy_route(run[69], results / "environment"), indent=2)
                 + "\n",
             )
-        yield name + "-answers.json", json.dumps(answer_replay(run), indent=2) + "\n"
+        yield name + "-answers.json", json.dumps(answers, indent=2) + "\n"
         yield (
             name + "-answer-sources.json",
-            json.dumps(semantic_answers(run), indent=2) + "\n",
+            json.dumps(semantic, indent=2) + "\n",
         )
         yield name + ".csv", summary
         yield name + "-judges.json", judges
