@@ -887,7 +887,15 @@ def outputs(results):
         )
     from grader_audit import audit as grader_audit
 
-    yield from grader_audit(runs["primary"], results / "reader").items()
+    readers = grader_audit(runs["primary"], results / "reader")
+    yield from readers.items()
+    from exit_probe import plan as exit_plan, outputs as probe_outputs
+
+    yield "exit-plan.csv", exit_plan(runs["primary"])
+    if (results / "exit-probe").is_dir():
+        yield from probe_outputs(
+            results / "exit-probe", runs["primary"], readers["reader-audit.csv"]
+        )
     from order_views import historical_outputs
     yield from historical_outputs(runs["primary"])
     from fixture_evidence import outputs as fixture_outputs

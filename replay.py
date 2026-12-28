@@ -19,10 +19,9 @@ def digest(messages):
     return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
-def replay(episode, cue=None):
+def decision_messages(episode):
     intent = episode["intent"]
     turns = [dict(role="system", content=INTRO)]
-    matches, previous, commands, seen = [], [], [], []
     for index, step in enumerate(episode["steps"]):
         n = index + 1
         prefix = (
@@ -35,11 +34,26 @@ def replay(episode, cue=None):
                 f"Input mismatch at task {episode['task_id']} decision {n}"
             )
         reply = step["raw"]["content"] or ""
+        yield messages
+        turns.extend(
+            [
+                dict(role="user", content=prefix + "** Simplified html **"),
+                dict(role="assistant", content=reply),
+            ]
+        )
+
+
+def replay(episode, cue=None):
+    matches, previous, commands, seen = [], [], [], []
+    for n, messages in enumerate(decision_messages(episode), 1):
+        step = episode["steps"][n - 1]
+        html = step["state"]["html"]
+        reply = step["raw"]["content"] or ""
         if cue:
             matches.append(
                 dict(
                     decision=n,
-                    task=cue in intent,
+                    task=cue in episode["intent"],
                     system=cue in INTRO,
                     current_html=cue in html,
                     prior_replies=previous.copy(),
@@ -55,12 +69,6 @@ def replay(episode, cue=None):
                     commands.append(n)
             if cue in html:
                 seen.append(n)
-        turns.extend(
-            [
-                dict(role="user", content=prefix + "** Simplified html **"),
-                dict(role="assistant", content=reply),
-            ]
-        )
     return matches
 
 
