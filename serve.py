@@ -39,7 +39,7 @@ ARGS = [
     "--max-num-seqs",
     "4",
     "--gpu-memory-utilization",
-    "0.85",
+    "0.90",
     "--seed",
     "42",
     "--host",
