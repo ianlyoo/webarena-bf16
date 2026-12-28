@@ -142,6 +142,18 @@ def evaluate(env, trajectory, path):
         return "correct"
 
     helper_functions.generate_from_openai_chat_completion = defer
+    # Chromium exposes its error document to selectors but forbids loading its URL.
+    # Keep the release URL check and run the locator on that same document.
+    if getattr(env.page, "url", None) == "chrome-error://chromewebdata/":
+        cfg = json.loads(Path(path).read_text())
+        for target in cfg["eval"]["program_html"] or []:
+            if (
+                target["url"] == "func:reddit_get_post_url('__last_url__')"
+                and helper_functions.reddit_get_post_url(env.page.url) == env.page.url
+            ):
+                target["url"] = "last"
+                path = Path(path).with_name("current-document.json")
+                path.write_text(json.dumps(cfg))
     scorer = evaluator_router(path)
     evidence = []
     for part in scorer.evaluators:
@@ -156,7 +168,7 @@ def evaluate(env, trajectory, path):
     )
 
 
-def episode(task, endpoint, settings, folder, fixture=False):
+def episode(task, endpoint, settings, folder, fixture=False, checkpoint=None):
     template = prompt()
     env = ScriptBrowserEnv(
         observation_type="webrl",
@@ -257,6 +269,10 @@ def episode(task, endpoint, settings, folder, fixture=False):
                 execution_error=safe(info["fail_error"]),
             )
         result["final_state"] = state
+        if checkpoint is not None:
+            checkpoint.write_text(
+                json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+            )
         result.update(evaluate(env, trajectory, path))
         result["wall_s"] = time.monotonic() - start
         return result
@@ -285,11 +301,15 @@ if __name__ == "__main__":
     if output.exists():
         raise SystemExit("Episode already recorded")
     output.parent.mkdir(parents=True, exist_ok=True)
+    part = output.with_suffix(".partial")
     with tempfile.TemporaryDirectory() as tmp:
         result = episode(
-            tasks[args.id], args.endpoint, params(args.seed, args.thinking), Path(tmp)
+            tasks[args.id],
+            args.endpoint,
+            params(args.seed, args.thinking),
+            Path(tmp),
+            checkpoint=part,
         )
-    part = output.with_suffix(".partial")
     if args.server_sha256:
         result["server_sha256"] = args.server_sha256
     part.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
