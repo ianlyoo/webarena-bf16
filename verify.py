@@ -585,7 +585,7 @@ def hardware_table(runs, folder):
 
 
 def outputs(results):
-    from answer_replay import answer_replay
+    from answer_replay import answer_replay, semantic_answers
 
     runs = load_runs(results)
     yield "hardware.csv", hardware_table(runs, results / "servers")
@@ -598,6 +598,10 @@ def outputs(results):
     for name, run in runs.items():
         summary, judges = table(run)
         yield name + "-answers.json", json.dumps(answer_replay(run), indent=2) + "\n"
+        yield (
+            name + "-answer-sources.json",
+            json.dumps(semantic_answers(run), indent=2) + "\n",
+        )
         yield name + ".csv", summary
         yield name + "-judges.json", judges
         yield name + "-judge-calls.csv", primary_call_table(run.values())
