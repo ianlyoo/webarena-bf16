@@ -662,6 +662,19 @@ def episode_table(runs):
 def interrupted_attempt(record, episode, original_commit):
     """Compare dispatch receipts without attributing an outcome to a failed run."""
     check = record["check"]
+    if record["task_id"] == 96:
+        writes = {
+            "notes_created": check["notes_created"],
+            "graphql_post_count": len(check["graphql_writes"]),
+            "graphql_write_count": sum(check["graphql_writes"]),
+        }
+    elif record["task_id"] == 135:
+        writes = {
+            "submissions_created": check["submissions_created"],
+            "comments_created": check["comments_created"],
+        }
+    else:
+        raise ValueError("Unknown interrupted attempt")
     times = [
         datetime.fromisoformat(t)
         for t in [
@@ -669,6 +682,7 @@ def interrupted_attempt(record, episode, original_commit):
             record["start"],
             record["end"],
             check["end_utc"],
+            check.get("observed_utc", check["end_utc"]),
             episode["reset"]["at_utc"],
         ]
     ]
@@ -680,6 +694,7 @@ def interrupted_attempt(record, episode, original_commit):
         or record["retry_commit"] != episode["runner_commit"]
         or record["server"] != episode["server_sha256"]
         or not record["dispatches"]
+        or any(n != 0 for k, n in writes.items() if k != "graphql_post_count")
     ):
         raise ValueError("Inconsistent interrupted attempt")
     original, retry = record["dispatches"], episode["steps"]
@@ -699,9 +714,7 @@ def interrupted_attempt(record, episode, original_commit):
         "unscored_completion_tokens": sum(
             s["usage"]["completion_tokens"] for s in original
         ),
-        "notes_created": check["notes_created"],
-        "graphql_post_count": len(check["graphql_writes"]),
-        "graphql_write_count": sum(check["graphql_writes"]),
+        **writes,
         "retry_score": episode["score"],
     }
 
@@ -724,13 +737,17 @@ def outputs(results):
     change = json.loads(scope_path.read_text()) if scope_path.exists() else None
     revisions = {}
     if change:
-        if 96 in runs["primary"]:
-            record = json.loads((results / "interrupted-096.json").read_text())
+        for task_id, affected in [(96, [96]), (135, range(135, 141))]:
+            if task_id not in runs["primary"]:
+                continue
+            filename = f"interrupted-{task_id:03d}.json"
+            record = json.loads((results / filename).read_text())
             report = interrupted_attempt(
-                record, runs["primary"][96], change["runner_commit"]
+                record, runs["primary"][task_id], change["runner_commit"]
             )
-            revisions[("primary", 96)] = record["retry_commit"]
-            yield "interrupted-096.json", json.dumps(report, indent=2) + "\n"
+            for task in affected:
+                revisions[("primary", task)] = record["retry_commit"]
+            yield filename, json.dumps(report, indent=2) + "\n"
         runs["originals"] = read_run(
             results / "originals", change["replacement_ids"], DESIGN["primary"]
         )
