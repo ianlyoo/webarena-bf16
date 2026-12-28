@@ -728,6 +728,7 @@ def outputs(results):
         state_replay,
     )
     from browser_scope import comparison, navigation_report
+    from forum_state import forum_case
     from order_state import cart_case, draft_case, order_case
     from release_pages import check_pages
     from study import URLS
@@ -755,6 +756,11 @@ def outputs(results):
         yield "isolation.json", json.dumps(outcome, indent=2) + "\n"
     yield "hardware.csv", hardware_table(runs, results / "servers")
     yield "episodes.csv", episode_table(runs)
+    forum = [
+        forum_case(runs["primary"][i]) for i in (139, 140, 141) if i in runs["primary"]
+    ]
+    if forum:
+        yield "forum-state.json", json.dumps(forum, indent=2, ensure_ascii=False) + "\n"
     if 123 in runs["primary"]:
         yield (
             "draft-state.json",
