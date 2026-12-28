@@ -586,12 +586,18 @@ def hardware_table(runs, folder):
 
 def outputs(results):
     from answer_replay import answer_replay, parser_report, semantic_answers
-    from browser_scope import navigation_report
+    from browser_scope import comparison, navigation_report
     from study import URLS
 
     runs = load_runs(results)
     scope_path = results / "browser-change.json"
     change = json.loads(scope_path.read_text()) if scope_path.exists() else None
+    if change:
+        runs["originals"] = read_run(
+            results / "originals", change["replacement_ids"], DESIGN["primary"]
+        )
+        outcome = comparison(runs["primary"], runs["originals"], URLS.values(), change)
+        yield "isolation.json", json.dumps(outcome, indent=2) + "\n"
     yield "hardware.csv", hardware_table(runs, results / "servers")
     reading = json.loads((results / "blind-votes.json").read_text())
     resolutions = json.loads((results / "resolutions.json").read_text())
@@ -602,12 +608,20 @@ def outputs(results):
     for name, run in runs.items():
         summary, judges = table(run)
         navigation = navigation_report(run, URLS.values(), change)
-        if name == "primary" and change:
-            last, first = (r["task"] for r in change["observations"])
-            order = sorted(run, key=lambda i: run[i]["reset"]["at_utc"])
-            k = len(navigation["started_before_change"])
-            if order[k - 1 : k + 1] != [last, first]:
-                raise ValueError("Browser change disagrees with episode order")
+        if name != "originals" and navigation["external_ids"]:
+            raise ValueError(f"Check outside documents in {name}")
+        if change:
+            for i, e in run.items():
+                key = (
+                    "filter"
+                    if i in navigation["started_before_change"]
+                    else "filter_and_browser"
+                )
+                if (e["runner_commit"], e["navigation_policy"]) != (
+                    change["runner_commit"],
+                    key,
+                ):
+                    raise ValueError(f"Runner provenance mismatch in {name} ID {i}")
         yield name + "-navigation.json", json.dumps(navigation, indent=2) + "\n"
         yield name + "-parser.json", json.dumps(parser_report(run), indent=2) + "\n"
         if 69 in run:
@@ -624,7 +638,7 @@ def outputs(results):
         yield name + ".csv", summary
         yield name + "-judges.json", judges
         yield name + "-judge-calls.csv", primary_call_table(run.values())
-        if name != "primary":
+        if name in DESIGN["conditions"]:
             comparison = paired(runs["primary"], run)
             yield name + "-paired.json", json.dumps(comparison, indent=2) + "\n"
 

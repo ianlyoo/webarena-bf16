@@ -3,6 +3,9 @@
 set -euo pipefail
 site=${1:?site name}
 name=lite-$site
+if [[ "$site" == shopping_admin && "${FRESH_ADMIN:-0}" == 1 ]]; then
+    name=lite-shopping_admin-isolated
+fi
 case "$site" in
   shopping)
     port=8082; inside=80; memory=3072m

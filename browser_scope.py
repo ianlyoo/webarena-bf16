@@ -59,6 +59,57 @@ def navigation_report(run, sites, change=None):
     )
 
 
+def comparison(primary, originals, sites, change):
+    """Blind to scores when determining which runs can enter each estimate."""
+    replacement_ids = change["replacement_ids"]
+    if sorted(originals) != replacement_ids or not originals.keys() <= primary.keys():
+        raise ValueError("Missing original or replacement episodes")
+    ordered = {**primary, **originals}
+    source = navigation_report(ordered, sites, change)
+    if source["external_ids"] != replacement_ids:
+        raise ValueError("External document scan differs from the replacement set")
+    if navigation_report(primary, sites, change)["external_steps"]:
+        raise ValueError("Unresolved outside visit")
+    before = set(source["started_before_change"])
+    if sorted(before.intersection(source["non_site_ids"])) != replacement_ids:
+        raise ValueError("Unaccounted non-site address before isolation")
+    last, first = (r["task"] for r in change["observations"])
+    order = sorted(ordered, key=lambda i: ordered[i]["reset"]["at_utc"])
+    if order[len(before) - 1 : len(before) + 1] != [last, first]:
+        raise ValueError("Browser change disagrees with episode order")
+    if min(primary[i]["reset"]["at_utc"] for i in originals) <= max(
+        e["reset"]["at_utc"] for e in ordered.values()
+    ):
+        raise ValueError("The replacement block must follow the primary pass")
+    omitted = {i: e for i, e in primary.items() if i not in originals}
+    rows = []
+    for label, run in (
+        ("isolation", primary),
+        ("as_run", ordered),
+        ("omitted", omitted),
+    ):
+        n = len(run)
+        hits = sum(e["score"] for e in run.values())
+        rows.append(
+            dict(
+                estimate=label,
+                successes=hits,
+                n=n,
+                success_pct=round(hits * 100 / n, 2),
+            )
+        )
+    return dict(
+        estimates=rows,
+        as_run_navigation=source,
+        replacements=[
+            dict(
+                task_id=i, original=originals[i]["score"], isolated=primary[i]["score"]
+            )
+            for i in replacement_ids
+        ],
+    )
+
+
 def browser_flags(sites):
     ports = set()
     for url in sites:
