@@ -427,15 +427,23 @@ def paired(primary, variant):
     if not variant or not set(variant) <= set(planned) & set(primary):
         raise ValueError("Unexpected or unmatched comparison IDs")
     ids = [i for i in planned if i in variant]
+    equal, different = [], []
     for i in ids:
         for key in ("old_task_id", "intent", "group", "start_url", "sites"):
             if primary[i][key] != variant[i][key]:
                 raise ValueError(f"Pair {i} differs on {key}")
+        first = primary[i]["steps"][0]["messages_sha256"]
+        if first == variant[i]["steps"][0]["messages_sha256"]:
+            equal.append(i)
+        else:
+            different.append(i)
     rows = []
     for block, selected in [
         ("all", ids),
         ("core", [i for i in ids if i in DESIGN["paired_core"]]),
         ("extra", [i for i in ids if i in DESIGN["paired_extra"]]),
+        ("initial_messages_equal", equal),
+        ("initial_messages_different", different),
     ]:
         if not selected:
             continue
