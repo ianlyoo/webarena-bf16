@@ -730,6 +730,7 @@ def outputs(results):
     from browser_scope import comparison, navigation_report
     from forum_state import forum_case
     from order_state import cart_case, draft_case, order_case
+    from outcome_figure import outcomes
     from release_pages import check_pages
     from study import URLS
 
@@ -756,6 +757,9 @@ def outputs(results):
         yield "isolation.json", json.dumps(outcome, indent=2) + "\n"
     yield "hardware.csv", hardware_table(runs, results / "servers")
     yield "episodes.csv", episode_table(runs)
+    counts, figure = outcomes(runs["primary"])
+    yield "outcomes.csv", counts
+    yield "outcomes.svg", figure
     forum = [
         forum_case(runs["primary"][i])
         for i in (133, 137, 139, 140, 141)
