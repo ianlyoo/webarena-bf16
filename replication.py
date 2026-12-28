@@ -6,10 +6,17 @@ from pathlib import Path
 
 
 def conditions():
-    return {
-        **{f"base{s}": dict(seed=s, thinking=False) for s in (42, 101, 202)},
-        "greedy": dict(seed=42, thinking=False, greedy=True),
-    }
+    return {f"suite{s}": dict(seed=s, thinking=False) for s in (42, 43, 44)}
+
+
+def phases():
+    groups = schedule()
+    for block in ("store", "map"):
+        yield block, {site: ids for site, ids in groups[block].items() if site != "joint"}
+    ordered = sorted((i, key) for key, group in groups.items() for i in group["joint"])
+    from itertools import groupby
+    for key, series in groupby(ordered, key=lambda row: row[1]):
+        yield key, {"joint": [i for i, _ in series]}
 
 
 def schedule():

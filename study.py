@@ -269,6 +269,8 @@ def episode(task, endpoint, settings, folder, fixture=False, checkpoint=None):
                 execution_error=safe(info["fail_error"]),
             )
         result["final_state"] = state
+        result["model_answer"] = safe(action["answer"]) if result["stop"] == "exit" else ""
+        result["runner_notice"] = "" if result["stop"] == "exit" else "Early stop: " + reason
         if checkpoint is not None:
             checkpoint.write_text(
                 json.dumps(result, ensure_ascii=False, indent=2) + "\n"

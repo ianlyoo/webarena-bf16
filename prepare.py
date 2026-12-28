@@ -60,6 +60,15 @@ def build(source=SOURCE):
                     'path="debug_info/marked.png"', ""
                 )
                 code = code.replace("    save_debug_info(packet)", "")
+                # A page with no root has no observable elements. Avoid a
+                # second navigation or repeating the action that produced it.
+                code = code.replace("document.documentElement.outerHTML",
+                                    "document.documentElement?.outerHTML")
+                code = code.replace("    page.evaluate(prepare_script)",
+                    '    if packet["raw_html"] is None:\n        return None\n    page.evaluate(prepare_script)')
+                code = code.replace('    raw_html = packet["modified_html"]',
+                    '    if packet is None or packet["modified_html"] is None:\n        return {"html": ""}\n    raw_html = packet["modified_html"]')
+
                 code = code.replace(
                     '    if not os.path.exists("debug_info"):\n        os.makedirs("debug_info")',
                     "",
