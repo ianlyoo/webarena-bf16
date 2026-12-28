@@ -885,6 +885,9 @@ def outputs(results):
             "order-state.json",
             json.dumps(order_case(runs["primary"]), indent=2) + "\n",
         )
+    from grader_audit import audit as grader_audit
+
+    yield from grader_audit(runs["primary"], results / "reader").items()
     reading = json.loads((results / "blind-votes.json").read_text())
     resolutions = json.loads((results / "resolutions.json").read_text())
     reviewed = audit(runs, reading, resolutions)
