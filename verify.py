@@ -177,6 +177,13 @@ def metrics(episodes):
     limits = sum(e["stop"].startswith("Reach max steps") for e in episodes)
     invalid = sum(s["parse_error"] is not None for s in steps)
     generated = sum(s["usage"]["completion_tokens"] for s in steps)
+    reported = [
+        (s["usage"].get("completion_tokens_details") or {}).get("reasoning_tokens")
+        for s in steps
+    ]
+    covered = sum(value is not None for value in reported)
+    browser = [s for s in steps if s.get("action") != "STOP"]
+    measured = [s["browser_s"] for s in browser if "browser_s" in s]
     accelerators = {e.get("accelerator") for e in episodes}
     mixed = len(accelerators) > 1
     return {
@@ -200,6 +207,11 @@ def metrics(episodes):
         "invalid_pct": round(invalid * 100 / total, 2),
         "execution_errors": sum(bool(s.get("execution_error")) for s in steps),
         "total_generated": generated,
+        "reasoning_usage_steps": covered,
+        "reported_reasoning_tokens": sum(reported) if covered == total else None,
+        "empty_replies": sum(not (s["raw"]["content"] or "").strip() for s in steps)
+        if all("raw" in s for s in steps)
+        else None,
         "max_prompt_tokens": max(s["usage"]["prompt_tokens"] for s in steps),
         "max_total_tokens": max(
             s["usage"]["prompt_tokens"] + s["usage"]["completion_tokens"] for s in steps
@@ -215,6 +227,15 @@ def metrics(episodes):
         "median_request_s": None
         if mixed
         else round(statistics.median(s["request_s"] for s in steps), 2),
+        "browser_actions": len(browser),
+        "mean_browser_s": round(statistics.mean(measured), 2)
+        if measured and len(measured) == len(browser) and not mixed
+        else None,
+        "mean_request_and_browser_s": round(
+            (sum(s["request_s"] for s in steps) + sum(measured)) / total, 2
+        )
+        if len(measured) == len(browser) and not mixed
+        else None,
     }
 
 
@@ -235,11 +256,14 @@ def check_reset(e):
 
 def check_usage(usage, max_tokens):
     prompt, generated = usage["prompt_tokens"], usage["completion_tokens"]
+    reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
     if (
         not 0 < prompt <= LENGTH
         or not 0 <= generated <= max_tokens
         or prompt + generated > LENGTH
         or usage["total_tokens"] != prompt + generated
+        or reasoning is not None
+        and (type(reasoning) is not int or not 0 <= reasoning <= generated)
     ):
         raise ValueError("Token accounting disagrees with serving limits")
 
@@ -642,8 +666,11 @@ def episode_table(runs):
                     length_stops=m["truncated"],
                     prompt_tokens=sum(s["usage"]["prompt_tokens"] for s in e["steps"]),
                     completion_tokens=m["total_generated"],
+                    reported_reasoning_tokens=m["reported_reasoning_tokens"],
+                    empty_replies=m["empty_replies"],
                     accelerator=e["accelerator"],
                     mean_request_s=m["mean_request_s"],
+                    mean_request_and_browser_s=m["mean_request_and_browser_s"],
                     runner_commit=e["runner_commit"],
                     record=f"{folder}/{i:03d}.json",
                 )
