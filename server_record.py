@@ -66,6 +66,14 @@ def extract(log, boot):
     engine = next(
         (s for s in lines if "kv_cache_dtype=" in s and "max_seq_len=" in s), ""
     )
+    # In offline mode vLLM resolves the repository to the local HF snapshot.
+    # Match the full repository and revision before discarding the cache prefix.
+    snapshot = f"models--{MODEL.replace('/', '--')}/snapshots/{REVISION}"
+    engine = re.sub(
+        r"(?<!\w)model='/[^'\n]*/" + re.escape(snapshot) + r"'(?=,|$)",
+        lambda _: EXPECTED[0],
+        engine,
+    )
     fields = [
         field
         for field in EXPECTED
