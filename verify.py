@@ -816,7 +816,13 @@ def outputs(results):
     )
     from browser_scope import admin_reset, comparison, navigation_report
     from forum_state import forum_case
-    from order_state import cart_case, draft_case, order_case
+    from order_state import (
+        cart_case,
+        draft_case,
+        order_case,
+        order_filter,
+        review_counts,
+    )
     from outcome_figure import outcomes
     from release_pages import check_pages
     from study import URLS
@@ -934,6 +940,10 @@ def outputs(results):
             yield name + "-paired.json", json.dumps(comparison, indent=2) + "\n"
     if {"native", "repeat"} <= runs.keys():
         yield "matched.csv", matched_table(runs)
+        if all(17 in runs[k] for k in ("primary", "native", "repeat")):
+            yield "review-counts.json", json.dumps(review_counts(runs), indent=2) + "\n"
+        if 48 in runs["native"]:
+            yield "order-filter.json", json.dumps(order_filter(runs), indent=2) + "\n"
 
 
 if __name__ == "__main__":
