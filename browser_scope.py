@@ -1,7 +1,7 @@
 """Build a private Chromium launcher for the local WebArena ports on Linux."""
 
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 import shlex
 import socket
@@ -136,6 +136,60 @@ def comparison(primary, originals, sites, change):
             for i in replacement_ids
         ],
     )
+
+
+def admin_reset(receipt, primary, originals):
+    """Connect the two container snapshots to the recorded browser sessions."""
+    old, new = receipt["original"], receipt["fresh"]
+    if (
+        old["image"] != new["image"]
+        or old["running"]
+        or not new["running"]
+        or old["mounts"] != 0
+        or new["mounts"] != 0
+    ):
+        raise ValueError("Expected a separate administrator instance of the same image")
+
+    def reset(e):
+        return datetime.fromisoformat(e["reset"]["at_utc"])
+
+    original = {**primary, **originals}
+    end = max(
+        reset(e) + timedelta(seconds=e["wall_s"] - e["reset_s"])
+        for e in original.values()
+    )
+    if not (
+        datetime.fromisoformat(old["started_utc"])
+        < min(reset(e) for e in originals.values())
+        <= max(reset(e) for e in originals.values())
+        < datetime.fromisoformat(old["finished_utc"])
+        < datetime.fromisoformat(new["created_utc"])
+        <= datetime.fromisoformat(new["started_utc"])
+        < min(reset(primary[i]) for i in originals)
+        and end < datetime.fromisoformat(new["created_utc"])
+    ):
+        raise ValueError("Administrator lifecycle inconsistent with episode order")
+
+    def first_view(e):
+        first = e["steps"][0]
+        return {
+            "messages_sha256": first["messages_sha256"],
+            "sync_warning": "Failed to synchronize data" in first["state"]["html"],
+        }
+
+    return {
+        "image": new["image"],
+        "created_utc": new["created_utc"],
+        "task_ids": sorted(originals, key=lambda i: reset(primary[i])),
+        "initial_views": [
+            {
+                "task_id": i,
+                "original": first_view(originals[i]),
+                "replacement": first_view(primary[i]),
+            }
+            for i in sorted(originals)
+        ],
+    }
 
 
 def browser_flags(sites):

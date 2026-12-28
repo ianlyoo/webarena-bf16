@@ -784,7 +784,7 @@ def outputs(results):
         semantic_answers,
         state_replay,
     )
-    from browser_scope import comparison, navigation_report
+    from browser_scope import admin_reset, comparison, navigation_report
     from forum_state import forum_case
     from order_state import cart_case, draft_case, order_case
     from outcome_figure import outcomes
@@ -811,6 +811,11 @@ def outputs(results):
             results / "originals", change["replacement_ids"], DESIGN["primary"]
         )
         outcome = comparison(runs["primary"], runs["originals"], URLS.values(), change)
+        outcome["admin_reset"] = admin_reset(
+            json.loads((results / "admin-reset.json").read_text()),
+            runs["primary"],
+            runs["originals"],
+        )
         yield "isolation.json", json.dumps(outcome, indent=2) + "\n"
     yield "hardware.csv", hardware_table(runs, results / "servers")
     yield "episodes.csv", episode_table(runs)
