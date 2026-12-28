@@ -35,6 +35,24 @@ DESIGN = json.loads((ROOT / "design.json").read_text())
 PORTS = {8082: "Shopping", 8083: "Admin", 8080: "Forum", 9001: "GitLab", 9003: "Map"}
 
 
+def call_date(call):
+    if call["started_utc"] is None:
+        if not call.get("transport_error"):
+            raise ValueError("Only a failed transport may have an unknown start")
+        start, end = map(datetime.fromisoformat, call["start_window_utc"])
+        if (
+            end.utcoffset() != timedelta(0)
+            or end <= start
+            or end.date() != start.date()
+        ):
+            raise ValueError("Ambiguous call date")
+    else:
+        start = datetime.fromisoformat(call["started_utc"])
+    if start.utcoffset() != timedelta(0):
+        raise ValueError("Judge timestamp must be in UTC")
+    return start.date().isoformat()
+
+
 def labels(episode):
     if not episode["judge_messages"]:
         if episode.get("judges") or episode["group"] != "rules":
@@ -47,14 +65,13 @@ def labels(episode):
     for role, name in (("primary", PRIMARY), ("secondary", SECONDARY)):
         valid = []
         for call in episode.get("judges", {}).get(role, []):
+            call_date(call)
             if (
                 call["request"] != request_body(messages, role)
                 or call["request_model"] != name
                 or call["api_version"]
                 != (API_VERSION if role == "primary" else "v1beta")
                 or call["prompt_sha256"] != prompt_digest(messages)
-                or datetime.fromisoformat(call["started_utc"]).utcoffset()
-                != timedelta(0)
             ):
                 raise ValueError("Judge request or date mismatch")
             if failure(call, role) != call["failure"] or len(valid) >= CALLS[role]:
@@ -106,7 +123,7 @@ def sensitivity(episodes):
             r: sum(bool(c["failure"]) for c in log) for r, log in calls.items()
         },
         "call_dates_utc": {
-            r: sorted({c["started_utc"][:10] for c in log}) for r, log in calls.items()
+            r: sorted({call_date(c) for c in log}) for r, log in calls.items()
         },
         "request_settings": {
             r: (

@@ -35,9 +35,14 @@ def api_transport(provider, key):
         raise ValueError("Unknown provider")
 
     def send(payload):
-        response = requests.post(
-            url, headers=headers, json=payload, timeout=90, allow_redirects=False
-        )
+        try:
+            response = requests.post(
+                url, headers=headers, json=payload, timeout=90, allow_redirects=False
+            )
+        except requests.Timeout as exc:
+            raise TimeoutError from exc
+        except requests.ConnectionError as exc:
+            raise ConnectionError from exc
         response.raise_for_status()
         return response.json()
 
@@ -74,6 +79,13 @@ def request_body(messages, provider):
 
 
 def failure(call, provider):
+    if call.get("transport_error"):
+        if call["transport_error"] not in ("timeout", "connection_error") or any(
+            call.get(k)
+            for k in ("http_status", "model", "stop_reason", "response", "usage")
+        ):
+            raise ValueError("Inconsistent transport failure")
+        return call["transport_error"]
     if call.get("http_status"):
         return "http_error"
     if provider == "primary" and call["model"] != PRIMARY:
@@ -96,6 +108,16 @@ def grade(messages, provider, send):
     }
     try:
         data = send(body)
+    except (TimeoutError, ConnectionError) as exc:
+        call.update(
+            transport_error="timeout"
+            if isinstance(exc, TimeoutError)
+            else "connection_error",
+            model=None,
+            stop_reason=None,
+            usage=None,
+            response="",
+        )
     except Exception as exc:
         status = getattr(exc, "status", None) or getattr(
             getattr(exc, "response", None), "status_code", None
