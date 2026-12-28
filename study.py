@@ -53,6 +53,13 @@ for name, url in URLS.items():
     raw = raw.replace(f"__{name}__", url)
 tasks = {t["task_id"]: t for t in json.loads(raw)}
 
+# The released page evaluator requires a list, even for a single literal.
+for task in tasks.values():
+    for target in task["eval"]["program_html"] or []:
+        required = target["required_contents"]
+        if isinstance(required.get("must_include"), str):
+            required["must_include"] = [required["must_include"]]
+
 
 def group(task):
     spec = task["eval"]
