@@ -890,6 +890,8 @@ def outputs(results):
     yield from grader_audit(runs["primary"], results / "reader").items()
     from order_views import historical_outputs
     yield from historical_outputs(runs["primary"])
+    from fixture_evidence import outputs as fixture_outputs
+    yield from fixture_outputs(results/"fixture",runs["primary"][115])
     reading = json.loads((results / "blind-votes.json").read_text())
     resolutions = json.loads((results / "resolutions.json").read_text())
     reviewed = audit(runs, reading, resolutions)

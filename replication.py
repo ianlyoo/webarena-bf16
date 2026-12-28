@@ -12,9 +12,13 @@ def conditions():
 def phases():
     groups = schedule()
     for block in ("store", "map"):
-        yield block, {site: ids for site, ids in groups[block].items() if site != "joint"}
+        yield (
+            block,
+            {site: ids for site, ids in groups[block].items() if site != "joint"},
+        )
     ordered = sorted((i, key) for key, group in groups.items() for i in group["joint"])
     from itertools import groupby
+
     for key, series in groupby(ordered, key=lambda row: row[1]):
         yield key, {"joint": [i for i, _ in series]}
 
@@ -35,7 +39,7 @@ def schedule():
 
 
 if __name__ == "__main__":
-    print(json.dumps(dict(conditions=conditions(), blocks=schedule()), indent=2))
+    print(json.dumps(dict(conditions=conditions(), phases=list(phases())), indent=2))
 
 
 def verify_resets(receipts):
@@ -115,5 +119,8 @@ def check_order(episodes, queues, ready):
             earliest = start + timedelta(seconds=e["wall_s"])
         return earliest
 
-    barrier = max(end(ids, ready) for site, ids in queues.items() if site != "joint")
-    return end(queues["joint"], barrier)
+    barrier = max(
+        (end(ids, ready) for site, ids in queues.items() if site != "joint"),
+        default=ready,
+    )
+    return end(queues.get("joint", []), barrier)

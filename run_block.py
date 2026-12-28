@@ -10,7 +10,7 @@ import subprocess
 import sys
 from threading import Lock
 
-from replication import conditions, schedule, verify_resets
+from replication import conditions, phases, verify_resets
 from protocol import params
 from server_record import validate
 
@@ -40,9 +40,16 @@ def run(args):
     import requests
     from verify import task_index
 
-    receipt = Path(".scratch/instances") / args.run / args.block / "reset.json"
+    layout = list(phases())
+    block_id, queues = layout[args.phase]
+    activations = sum(
+        key == block_id and (j == 0 or layout[j - 1][0] != key)
+        for j, (key, _) in enumerate(layout[: args.phase + 1])
+    )
+    fname = "reset.json" if activations == 1 else f"resume-{activations - 1}.json"
+    receipt = Path(".scratch/instances") / args.run / block_id / fname
     block = json.loads(receipt.read_text())
-    if (args.run, args.block) not in verify_resets([block]):
+    if (args.run, block_id) not in verify_resets([block]):
         raise ValueError("Wrong reset")
     data = args.server.read_bytes()
     validate(json.loads(data))
@@ -51,7 +58,13 @@ def run(args):
     expected = params(**condition)
     output = args.out / args.run
     output.mkdir(parents=True, exist_ok=True)
-    queues = schedule()[args.block]
+    for _, prior in layout[: args.phase]:
+        if any(
+            not (output / f"{i:03d}.json").exists()
+            for ids in prior.values()
+            for i in ids
+        ):
+            raise ValueError("Missing an earlier phase")
     if any(
         (output / f"{i:03d}{suffix}").exists()
         for ids in queues.values()
@@ -59,7 +72,10 @@ def run(args):
         for suffix in (".json", ".partial")
     ):
         raise ValueError("Preserve the previous block and reset before repeating it")
-    (output / (args.block + ".json")).write_bytes(receipt.read_bytes())
+    path = output / (block_id + ".json" if activations == 1 else f"{block_id}-{fname}")
+    if path.exists() and path.read_bytes() != receipt.read_bytes():
+        raise ValueError("Changed application receipt")
+    path.write_bytes(receipt.read_bytes())
     index = task_index()
     lock = Lock()
 
@@ -98,14 +114,13 @@ def run(args):
                     )
 
     with ThreadPoolExecutor(max_workers=3) as threads:
-        list(threads.map(lane, [ids for k, ids in queues.items() if k != "joint"]))
-    lane(queues["joint"])
+        list(threads.map(lane, queues.values()))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("run", choices=conditions())
-    p.add_argument("block", choices=schedule())
+    p.add_argument("phase", type=int, choices=range(len(list(phases()))))
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--server", type=Path, required=True)
     p.add_argument("--endpoint", default="http://127.0.0.1:8000/v1")

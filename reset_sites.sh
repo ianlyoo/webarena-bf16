@@ -23,9 +23,18 @@ if [[ $operation = stop ]]; then
     docker stop -t 90 "${services[@]}"
     exit
 fi
-[[ $operation = start ]]
-mkdir -p "$root"
-mkdir "$root/$block"
+receipt=$root/$block/reset.json
+if [[ $operation = start ]]; then
+    mkdir -p "$root"
+    mkdir "$root/$block"
+elif [[ $operation = resume ]]; then
+    test -s "$receipt"
+    shopt -s nullglob
+    prior=("$root/$block"/resume-*.json)
+    receipt=$root/$block/resume-$((1+${#prior[@]})).json
+else
+    exit 2
+fi
 # Fail before adding a second stack on a shared port or exceeding the host cap.
 test -z "$(docker ps --format '{{.Names}}' | grep '^lite-' || true)"
 test $((mib*1048576)) -le 18000000000
@@ -34,17 +43,40 @@ launch() {
     IMAGE=${!key:-} bash sites.sh "$1"
     python site_check.py "$1"
 }
-if [[ $block = map ]]; then
-    archive=${MAP_ARCHIVE:-.scratch/images/openstreetmap-website.tar.gz}
-    echo "2f4423c7d4982246825fec3bd03ce9de  $archive" | md5sum -c -
-    tar xzf "$archive" -C "$root" --no-same-owner
-    python map_front.py
-    test -z "$(docker volume ls --filter "label=com.docker.compose.project=$prefix" -q)"
-    docker start "${static[@]}"
-    "${compose[@]}" up --pull never -d
-    "${compose[@]}" exec -T web bin/rails db:migrate
+if [[ $operation = resume ]]; then
+    # Joint tasks run on the same writable layers after the other group's turn.
+    docker inspect "${services[@]}" | python -c '
+import json,sys
+expected = json.load(open(sys.argv[1]))["services"]
+assert {r["instance"] for r in expected} == {r["Id"] for r in json.load(sys.stdin)}
+' "$root/$block/reset.json"
+    docker start "${services[@]}"
+    if [[ $block = store ]]; then
+        for ((n=0;n<160;n++)); do
+            if [[ $(docker inspect -f '{{.State.Health.Status}}' "$prefix-gitlab") == healthy ]]; then break; fi
+            sleep 3
+        done
+        test "$(docker inspect -f '{{.State.Health.Status}}' "$prefix-gitlab")" = healthy
+        ports=(9001 8080 8082)
+    else
+        ports=(9003 8083 8087)
+    fi
+    for port in "${ports[@]}"; do
+        curl --retry 45 --retry-delay 2 --retry-connrefused -fsS -o /dev/null "http://localhost:$port/"
+    done
+else
+    if [[ $block = map ]]; then
+        archive=${MAP_ARCHIVE:-.scratch/images/openstreetmap-website.tar.gz}
+        echo "2f4423c7d4982246825fec3bd03ce9de  $archive" | md5sum -c -
+        tar xzf "$archive" -C "$root" --no-same-owner
+        python map_front.py
+        test -z "$(docker volume ls --filter "label=com.docker.compose.project=$prefix" -q)"
+        docker start "${static[@]}"
+        "${compose[@]}" up --pull never -d
+        "${compose[@]}" exec -T web bin/rails db:migrate
+    fi
+    for site in "${sites[@]}"; do launch "$site"; done
 fi
-for site in "${sites[@]}"; do launch "$site"; done
 if [[ $block = map ]]; then
     python check_tiles.py
     python check_routes.py
@@ -68,5 +100,5 @@ for item in rows:
         source_sha256=hashlib.sha256(m["Source"].encode()).hexdigest()) for m in item["Mounts"]]))
 assert sum(r["memory"] for r in info)<=18000000000
 print(json.dumps(dict(run=sys.argv[1],block=sys.argv[2],services=info,ready_utc=datetime.datetime.now(datetime.timezone.utc).isoformat()),indent=2))
-' "$INSTANCE" "$block" > "$root/$block/reset.json"
+' "$INSTANCE" "$block" > "$receipt"
 echo "READY $INSTANCE $block"
