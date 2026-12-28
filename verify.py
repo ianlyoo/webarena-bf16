@@ -944,6 +944,14 @@ def outputs(results):
             yield "review-counts.json", json.dumps(review_counts(runs), indent=2) + "\n"
         if 48 in runs["native"]:
             yield "order-filter.json", json.dumps(order_filter(runs), indent=2) + "\n"
+        if {73, 87} <= runs["native"].keys():
+            from comparison_cases import gain_cases
+
+            gains = gain_cases(runs["primary"], runs["native"])
+            yield (
+                "thinking-gains.json",
+                json.dumps(gains, indent=2, ensure_ascii=False) + "\n",
+            )
 
 
 if __name__ == "__main__":
