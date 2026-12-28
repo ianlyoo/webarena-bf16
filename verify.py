@@ -594,6 +594,7 @@ def hardware_table(runs, folder):
 
 def outputs(results):
     from answer_replay import (
+        action_examples,
         answer_replay,
         parser_report,
         semantic_answers,
@@ -643,6 +644,7 @@ def outputs(results):
                     raise ValueError(f"Runner provenance mismatch in {name} ID {i}")
         yield name + "-navigation.json", json.dumps(navigation, indent=2) + "\n"
         yield name + "-parser.json", json.dumps(parser_report(run), indent=2) + "\n"
+        yield name + "-action-examples.csv", action_examples(run)
         yield name + "-state.json", json.dumps(state_replay(run), indent=2) + "\n"
         if 69 in run:
             yield (
