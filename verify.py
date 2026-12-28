@@ -509,6 +509,36 @@ def paired(primary, variant):
     return {"unpaired_ids": [i for i in planned if i not in variant], "blocks": rows}
 
 
+def matched_table(runs):
+    """Compare all conditions on the same IDs, retaining page differences."""
+    names = ("primary", "native", "repeat")
+    shared = set.intersection(*(set(runs[name]) for name in names))
+    output = io.StringIO()
+    fields = ["lite_id", "same_initial_messages"]
+    for name in names:
+        fields.extend(
+            f"{name}_{k}" for k in ("first_digest", "score", "decisions", "tokens")
+        )
+    writer = csv.DictWriter(output, fieldnames=fields, lineterminator="\n")
+    writer.writeheader()
+    for i in DESIGN["paired_core"] + DESIGN["paired_extra"]:
+        if i not in shared:
+            continue
+        row = dict(lite_id=i)
+        for name in names:
+            episode = runs[name][i]
+            steps = episode["steps"]
+            row[name + "_first_digest"] = steps[0]["messages_sha256"]
+            row[name + "_score"] = episode["score"]
+            row[name + "_decisions"] = len(steps)
+            row[name + "_tokens"] = sum(s["usage"]["completion_tokens"] for s in steps)
+        row["same_initial_messages"] = int(
+            len({row[name + "_first_digest"] for name in names}) == 1
+        )
+        writer.writerow(row)
+    return output.getvalue()
+
+
 def audit(runs, reading, resolutions):
     primary = runs["primary"]
     selected = sample(primary)
@@ -902,6 +932,8 @@ def outputs(results):
         if name in DESIGN["conditions"]:
             comparison = paired(runs["primary"], run)
             yield name + "-paired.json", json.dumps(comparison, indent=2) + "\n"
+    if {"native", "repeat"} <= runs.keys():
+        yield "matched.csv", matched_table(runs)
 
 
 if __name__ == "__main__":
