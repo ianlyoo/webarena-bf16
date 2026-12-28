@@ -649,6 +649,7 @@ def outputs(results):
     )
     from browser_scope import comparison, navigation_report
     from order_state import cart_case, order_case
+    from release_pages import check_pages
     from study import URLS
 
     runs = load_runs(results)
@@ -687,6 +688,8 @@ def outputs(results):
         notes = json.loads((results / "failure-review.json").read_text())
         yield "failure-review.csv", review_table(runs["primary"], notes)
     for name, run in runs.items():
+        for episode in run.values():
+            check_pages(episode)
         summary, judges = table(run)
         navigation = navigation_report(run, URLS.values(), change)
         if name != "originals" and navigation["external_ids"]:
