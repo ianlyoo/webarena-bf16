@@ -22,7 +22,7 @@ from judge import (
     prompt_digest,
     request_body,
 )
-from place_metrics import place_outputs
+from place_metrics import place_outputs, policy_route
 from prepare import REV
 from protocol import params
 from replay import replay
@@ -597,6 +597,12 @@ def outputs(results):
         yield "failure-review.csv", review_table(runs["primary"], notes)
     for name, run in runs.items():
         summary, judges = table(run)
+        if 69 in run:
+            yield (
+                name + "-route-069.json",
+                json.dumps(policy_route(run[69], results / "environment"), indent=2)
+                + "\n",
+            )
         yield name + "-answers.json", json.dumps(answer_replay(run), indent=2) + "\n"
         yield (
             name + "-answer-sources.json",

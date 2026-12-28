@@ -5,6 +5,8 @@ import io
 import json
 import math
 import re
+from html.parser import HTMLParser
+from urllib.parse import parse_qs, urlsplit
 
 from prepare import REV
 
@@ -170,18 +172,19 @@ def route_figure(rows, boxes):
     return "\n".join(svg) + "\n"
 
 
+class RouteFields(HTMLParser):
+    origin = destination = None
+
+    def handle_starttag(self, tag, attrs):
+        fields = dict(attrs)
+        if tag == "input" and fields.get("placeholder") == "From":
+            self.origin = fields.get("data-value")
+        if tag == "input" and fields.get("placeholder") == "To":
+            self.destination = fields.get("data-value")
+
+
 def control_table(baseline, attempts):
     """Check each control against the saved view and the actual post-route text."""
-    from html.parser import HTMLParser
-
-    class Destination(HTMLParser):
-        value = None
-
-        def handle_starttag(self, tag, attrs):
-            fields = dict(attrs)
-            if tag == "input" and fields.get("placeholder") == "To":
-                self.value = fields.get("data-value")
-
     views = {r["fragment"]: r for r in baseline["routes_69"]}
     targets = {r["request_path"] for r in views.values()}
     grouped = {}
@@ -260,7 +263,7 @@ def control_table(baseline, attempts):
         ):
             raise ValueError("Direct route does not use original coordinates")
         route_data = route_row(69, len(rows) + 1, route, None)
-        parser = Destination()
+        parser = RouteFields()
         parser.feed(record["webrl"])
         row.update(
             latitude=b["lat"],
@@ -269,7 +272,7 @@ def control_table(baseline, attempts):
             distance_m=route_data["distance_m"],
             duration_s=route_data["duration_s"],
             time=route_data["display_time"],
-            webrl_to=parser.value or "",
+            webrl_to=parser.destination or "",
             webrl_time_visible=int(route["display"] in record["webrl"]),
         )
         rows.append(row)
@@ -282,6 +285,76 @@ def control_table(baseline, attempts):
     writer.writeheader()
     writer.writerows(rows)
     return dest.getvalue()
+
+
+def route_state(state, controls):
+    """Use the submitted HTML for visible cues. The URL is separate browser evidence."""
+    html = state["html"]
+    parsed = RouteFields()
+    parsed.feed(html)
+    url = parse_qs(urlsplit(state["url"]).query)
+    matches = []
+    for control in controls:
+        if control["query"] != "Philadelphia" or control["status"] != "routed":
+            continue
+        route = control["route"]
+        start, end = route["fields"]
+        coords = ";".join(
+            f"{float(p['lat']):.3f},{float(p['lon']):.3f}" for p in (start, end)
+        )
+        if (
+            (parsed.origin, parsed.destination) == (start["label"], end["label"])
+            and route["display"] in html
+            and url.get("route") == [coords]
+            and url.get("engine") == ["fossgis_osrm_car"]
+        ):
+            matches.append(control["fragment"] or "default")
+    return dict(
+        origin=parsed.origin,
+        destination=parsed.destination,
+        display=re.findall(r'Distance: [^"<>]{1,30}?\. Time: \d+:\d\d\.', html)[:1],
+        browser_route=url.get("route", []),
+        matching_unqualified_controls=matches,
+    )
+
+
+def policy_route(episode, folder):
+    from replay import replay
+
+    if episode["task_id"] != 69:
+        raise ValueError("Expected the Pittsburgh to Philadelphia task")
+    replay(episode)
+    controls = [
+        json.loads(line)
+        for line in (folder / "place-controls.jsonl").read_text().splitlines()
+    ]
+    rows = []
+    steps = episode["steps"]
+    for n, step in enumerate(steps, 1):
+        rows.append(
+            dict(
+                decision=n,
+                messages_sha256=step["messages_sha256"],
+                observed=route_state(step["state"], controls),
+                raw_reply=step["raw"]["content"],
+                command=step["command"],
+                action=step["action"],
+                element=step["element"],
+                parse_error=step["parse_error"],
+                execution_error=step.get("execution_error"),
+                next_decision=n + 1 if n < len(steps) else None,
+                same_html_on_next_input=step["state"]["html"]
+                == steps[n]["state"]["html"]
+                if n < len(steps)
+                else None,
+            )
+        )
+    return dict(
+        task_id=episode["task_id"],
+        intent=episode["intent"],
+        stop=episode["stop"],
+        decisions=rows,
+    )
 
 
 def shared_time_example(table):
