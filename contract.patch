@@ -1,0 +1,88 @@
+--- a/.cache/eval/browser_env/actions.py
++++ b/.cache/eval/browser_env/actions.py
+@@ -331,2 +331,4 @@
+     SELECT_DROPDOWN_OPTION = 20
++    RIGHT_CLICK = 21
++    WAIT = 22
+
+@@ -342,3 +344,3 @@
+     match (a["action_type"]):
+-        case ActionTypes.NONE:
++        case ActionTypes.NONE | ActionTypes.WAIT:
+             return True
+@@ -354,3 +356,3 @@
+             return a["text"] == b["text"]
+-        case ActionTypes.CLICK | ActionTypes.HOVER | ActionTypes.TYPE:  # TODO: can be further optimized
++        case ActionTypes.CLICK | ActionTypes.RIGHT_CLICK | ActionTypes.HOVER | ActionTypes.TYPE:  # TODO: can be further optimized
+             if a["element_id"] and b["element_id"]:
+@@ -1299,2 +1301,12 @@
+     match action_type:
++        case ActionTypes.WAIT:
++            # Use the same post-action observation delay as every other step.
++            pass
++        case ActionTypes.PAGE_FOCUS:
++            page = browser_ctx.pages[action["page_number"]]
++            page.bring_to_front()
++        case ActionTypes.RIGHT_CLICK:
++            x, y = obseration_processor.get_element_center(action["element_id"], page)
++            size = page.viewport_size
++            page.mouse.click(x * size["width"], y * size["height"], button="right")
+         case ActionTypes.NONE:
+@@ -1922,3 +1934,10 @@
+     def parse_function_call(expression):
+-        expression = remove_comments(expression)
++        if not re.match(r"(?:do|exit|go_backward|go_forward)\s*\(", expression):
++            expression = remove_comments(expression)
++        # Accept exactly one literal answer with just the final parenthesis omitted.
++        if re.fullmatch(r"exit\s*\(.*['\"]", expression, re.S):
++            call = ast.parse(expression + ")", mode="eval").body
++            if (isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
++                    and call.func.id == "exit" and len(call.args) + len(call.keywords) == 1):
++                expression += ")"
+         # 将字符串解析为 AST
+@@ -1937,4 +1956,10 @@
+         # 提取参数
+-        args = func_call.args
+-        kwargs = func_call.keywords
++        names = {"do": ("action", "argument", "element"), "exit": ("message",),
++                 "go_backward": (), "go_forward": ()}[func_name]
++        if len(func_call.args) > len(names):
++            raise ValueError("Too many arguments")
++        kwargs = [ast.keyword(arg=k, value=v) for k, v in zip(names, func_call.args)]
++        kwargs.extend(func_call.keywords)
++        if len({k.arg for k in kwargs}) != len(kwargs) or any(k.arg not in names for k in kwargs):
++            raise ValueError("Unknown or duplicate argument")
+         for kw in kwargs:
+@@ -1973,2 +1998,12 @@
+             match action_type:
++                case "wait":
++                    return {**create_none_action(), "action_type": ActionTypes.WAIT}
++                case "right click":
++                    element = action["kwargs"]["element"]
++                    return {**create_click_action(element_id=element), "action_type": ActionTypes.RIGHT_CLICK}
++                case "switch tab" | "switch page":
++                    index = str(action["kwargs"]["argument"])
++                    if not index.isdecimal():
++                        raise ActionParsingError("Expected a zero-based tab index")
++                    return create_page_focus_action(page_number=int(index))
+                 case "press enter":
+@@ -2001,5 +2036,9 @@
+                     return create_search_action(text=text, element_id=element_id)
+-        case "exit": # stop answer
+-            answer = action['kwargs']['message']
+-            return create_stop_action(answer)
++        case "go_backward":
++            return create_go_back_action()
++        case "go_forward":
++            return create_go_forward_action()
++        case "exit":
++            answer = action.get("kwargs", {}).get("message")
++            return create_stop_action("" if answer is None else answer)
+
+--- a/protocol.py
++++ b/protocol.py
+@@ -16,3 +16,3 @@
+         "seed": seed,
+-        "max_tokens": 2048,
++        "max_tokens": None,
+         "stream": False,
