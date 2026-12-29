@@ -25,7 +25,7 @@ from judge import (
 from place_metrics import place_outputs, policy_route
 from prepare import REV
 from protocol import params
-from replay import replay
+from replay import CONTEXT_STOP, check_context, replay
 from serve import MODEL, REVISION
 from server_record import LENGTH, validate as validate_server
 from show_step import transition
@@ -288,7 +288,7 @@ def check_trace(e, condition):
     replay(e)
     if (e["steps"][-1]["action"] == "STOP") != (e["stop"] == "exit"):
         raise ValueError("Terminal action mismatch")
-    if e["stop"] != stopping_rule(e["steps"]):
+    if e["stop"] != stopping_rule(e["steps"], context=check_context(e)):
         raise ValueError("Stop reason differs from the recorded decisions")
     if e["rule_factor"] not in (0, 1) or len(e["judge_messages"]) != int(
         e["group"] != "rules"
@@ -306,7 +306,7 @@ def check(e, condition):
         raise ValueError("Score disagrees with recorded rubric factors")
 
 
-def stopping_rule(steps):
+def stopping_rule(steps, *, context=False):
     """Verify the first terminal decision, including the precedence at the limit."""
     for n, step in enumerate(steps, 1):
         last = steps[max(0, n - 5) : n]
@@ -323,6 +323,8 @@ def stopping_rule(steps):
         if n != len(steps):
             raise ValueError("Decisions after termination")
         return reason
+    if context:
+        return CONTEXT_STOP
     raise ValueError("Episode has no terminal decision")
 
 

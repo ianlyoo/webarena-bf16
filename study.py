@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 import requests
 from prepare import DEST, ROOT, REV
 from protocol import params
-from replay import digest
+from replay import CONTEXT_STOP, context_error, digest
 from serve import REVISION as WEIGHTS
 
 URLS = {
@@ -237,8 +237,19 @@ def episode(task, endpoint, settings, folder, fixture=False, checkpoint=None):
                 response = requests.post(
                     endpoint + "/chat/completions", json=body, timeout=180
                 )
-                response.raise_for_status()
+                if response.status_code != 400:
+                    response.raise_for_status()
                 reply = response.json()
+                if response.status_code == 400:
+                    reply = {"http_status": 400, "error": reply["error"]}
+            if "http_status" in reply:
+                result["context_error"] = context_error(
+                    reply["http_status"], reply["error"]["message"], submitted
+                )
+                reason = CONTEXT_STOP
+                trajectory.append(create_stop_action("Early stop: " + reason))
+                result["stop"] = reason
+                break
             latency = time.monotonic() - then
             choice = reply["choices"][0]
             content = choice["message"]["content"] or ""

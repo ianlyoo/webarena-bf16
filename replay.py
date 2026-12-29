@@ -3,9 +3,44 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 INTRO = Path(__file__).with_name("webrl-intro.txt").read_text()
+
+CONTEXT_STOP = "Input exceeds context"
+
+
+def context_error(status, message, submitted):
+    """Record only an explicit server refusal for an oversized input."""
+    if (
+        status != 400
+        or not isinstance(message, str)
+        or "context" not in message.lower()
+        or "token" not in message.lower()
+    ):
+        raise ValueError("Unexpected server error")
+    counts = [int(n) for n in re.findall(r"\b\d+\b", message)]
+    if len(counts) < 2 or counts[0] != 32768 or counts[1] < counts[0]:
+        raise ValueError("Missing evidence of an oversized input")
+    return dict(status=status, limit=counts[0], reported_tokens=counts[1],
+                messages_sha256=submitted, message=message)
+
+
+def check_context(episode):
+    record = episode.get("context_error")
+    if record is None:
+        return False
+    if (episode["stop"] != CONTEXT_STOP or episode["model_answer"]
+            or episode["runner_notice"] != "Early stop: " + CONTEXT_STOP
+            or record != context_error(record["status"], record["message"],
+                                        record["messages_sha256"])):
+        raise ValueError("Context error disagrees with terminal record")
+    last = dict(state=episode["final_state"], messages_sha256=record["messages_sha256"],
+                raw={"content": None})
+    # Verify the unserved observation separately. It produced no action or usage.
+    list(decision_messages(dict(episode, steps=[*episode["steps"], last])))
+    return True
 
 
 def digest(messages):
