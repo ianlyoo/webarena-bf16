@@ -41,7 +41,7 @@ def assignments(group, n):
     ]
 
 
-def run_trial(root, out, spec, key, endpoint):
+def run_trial(root, out, spec, key, endpoint, *, read_fields=None):
     trial = spec["trial"]
     out.mkdir(parents=True)
     write(out / "design.json", spec)
@@ -51,7 +51,7 @@ def run_trial(root, out, spec, key, endpoint):
                 e = episode(
                     tasks[spec["task_id"]],
                     endpoint,
-                    params(spec["seed"], False),
+                    params(spec["seed"], spec.get("thinking", False)),
                     Path(tmp),
                     checkpoint=out / "pregrade.json",
                 )
@@ -59,6 +59,8 @@ def run_trial(root, out, spec, key, endpoint):
                 write(out / "episode.json", e)
         finally:
             write(out / "after.json", dict(at=now(), state=db(name)))
+            if read_fields is not None:
+                write(out / "fields.json", read_fields(name))
 
 
 if __name__ == "__main__":
