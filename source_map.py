@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RUNNER_FILES = (
+    "address_fields.php",
     "allocation.csv",
     "backends.lock",
     "blind.py",
@@ -20,6 +21,8 @@ RUNNER_FILES = (
     "check_routes.py",
     "check_terms.py",
     "check_tiles.py",
+    "confirmation.py",
+    "context_grade.py",
     "control_places.py",
     "design.json",
     "exit_probe.py",

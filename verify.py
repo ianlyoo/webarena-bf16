@@ -1016,6 +1016,10 @@ if __name__ == "__main__":
 
         pairs = json.loads(generated["fixture.json"])["pairs"]
         generated.update(order_outputs(results / "order-trials", pairs))
+        if (results / "confirmation").is_dir():
+            from confirmation_records import outputs as confirmation_outputs
+
+            generated.update(confirmation_outputs(results))
         generated["section.md"] = section(generated, results)
         # Keep the study headline identical in both reading paths.
         readme = (ROOT / "README.md").read_text().split("\n\n", 2)
