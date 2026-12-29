@@ -669,8 +669,9 @@ def episode_table(runs):
     """Keep the acquisition phase separate from the set used for analysis."""
     from sequence import plan
 
-    with (ROOT / "commit-map.csv").open() as crosswalk:
-        published = {r["as_run"]: r["published"] for r in csv.DictReader(crosswalk)}
+    from source_map import published
+
+    revisions = published()
     planned = [(phase, i) for phase, i, _ in plan() if phase != "pilot"]
     rows = []
     for folder, episodes in runs.items():
@@ -705,7 +706,7 @@ def episode_table(runs):
                     accelerator=e["accelerator"],
                     mean_request_s=m["mean_request_s"],
                     mean_request_and_browser_s=m["mean_request_and_browser_s"],
-                    runner_commit=published[e["runner_commit"]],
+                    runner_commit=revisions[e["runner_commit"]],
                     record=f"{folder}/{i:03d}.json",
                 )
             )
