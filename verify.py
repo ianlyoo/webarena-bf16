@@ -1014,8 +1014,12 @@ if __name__ == "__main__":
         pairs = json.loads(generated["fixture.json"])["pairs"]
         generated.update(order_outputs(results / "order-trials", pairs))
         generated["section.md"] = section(generated, results)
+        # Keep the study headline identical in both reading paths.
+        readme = (ROOT / "README.md").read_text().split("\n\n", 2)
+        readme[1] = generated["section.md"].split("\n\n", 2)[1]
+        generated["README.md"] = "\n\n".join(readme)
     for name, value in generated.items():
-        if name == "section.md":
+        if name in {"section.md", "README.md"}:
             output = ROOT / name
         else:
             output = ROOT / ("figures" if name.endswith(".svg") else "tables") / name

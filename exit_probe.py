@@ -295,7 +295,7 @@ def findings(report):
         lines.append(
             "Both questions met the threshold. A live test of checking the page before exit is a next experiment."
             if passed
-            else "The questions did not both meet the threshold. We drop this intervention from the proposed experiments."
+            else "The two questions did not meet the joint threshold."
         )
     if not missing and "format_check" in report:
         check = report["format_check"]
@@ -304,8 +304,7 @@ def findings(report):
         lines.extend([
             "",
             f"**A format mismatch.** {check['starts_with_tag']} responses began with `<answer>`. "
-            f"The first-word rule recognized {raw['yes']} yes and {raw['no']} no votes. "
-            "An unresolved call gives no evidence about the model’s judgment.",
+            f"The first-word rule recognized {raw['yes']} yes and {raw['no']} no votes.",
             "",
             f"In a post hoc check we also accepted a single yes or no enclosed in `<answer>…</answer>`. "
             f"This recovered {recovered} votes from the same responses. The decision above remains fixed.",
@@ -321,7 +320,7 @@ def findings(report):
     lines.extend(
         [
             "",
-            "The comparison uses the original grades, which can disagree with the trace. Asking about an exit offline cannot show whether a live change would improve task success. See the [votes](tables/exit-calls.csv) and [full breakdown](tables/exit-screen.json).",
+            "This offline comparison measures recognition against the original grades. See the [votes](tables/exit-calls.csv) and [full breakdown](tables/exit-screen.json).",
         ]
     )
     return "\n".join(lines)
