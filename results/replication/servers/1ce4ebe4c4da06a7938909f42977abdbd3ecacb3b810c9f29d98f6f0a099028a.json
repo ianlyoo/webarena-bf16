@@ -1,0 +1,66 @@
+{
+  "launcher": {
+    "started_utc": "2026-12-28T21:08:07.643680+00:00",
+    "nvidia_smi": "NVIDIA L4, 580.82.07, 23034",
+    "model": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "engine": "0.36.0",
+    "torch": "2.14.0+cu132",
+    "cuda": "13.2",
+    "device": "NVIDIA L4",
+    "stored_parameters": {
+      "BF16": 9653100528,
+      "F32": 3840
+    },
+    "dtype": "bfloat16",
+    "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "args": [
+      "serve",
+      "Qwen/Qwen3.5-9B",
+      "--revision",
+      "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "--tokenizer-revision",
+      "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "--dtype",
+      "bfloat16",
+      "--kv-cache-dtype",
+      "bfloat16",
+      "--mamba-cache-dtype",
+      "bfloat16",
+      "--mamba-ssm-cache-dtype",
+      "float32",
+      "--language-model-only",
+      "--tensor-parallel-size",
+      "1",
+      "--generation-config",
+      "vllm",
+      "--reasoning-parser",
+      "qwen3",
+      "--max-model-len",
+      "32768",
+      "--max-num-seqs",
+      "4",
+      "--gpu-memory-utilization",
+      "0.90",
+      "--seed",
+      "42",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8000"
+    ]
+  },
+  "resolved_fields": [
+    "model='Qwen/Qwen3.5-9B'",
+    "revision=c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "tokenizer_revision=c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "dtype=torch.bfloat16",
+    "max_seq_len=32768",
+    "quantization=None",
+    "kv_cache_dtype=bfloat16"
+  ],
+  "served_model": {
+    "id": "Qwen/Qwen3.5-9B",
+    "max_model_len": 32768
+  }
+}
