@@ -254,12 +254,28 @@ def check_reset(e):
         raise ValueError("Unexpected browser reset")
 
 
+def expected_request(condition):
+    """Only the repaired thinking condition can use the remaining context."""
+    seed, thinking = condition["seed"], condition["thinking"]
+    greedy = condition.get("greedy", False)
+    repaired = condition.get("repaired", False)
+    if type(repaired) is not bool or repaired and (thinking is not True or greedy):
+        raise ValueError("Invalid repair condition")
+    expected = params(seed, thinking, greedy)
+    if repaired:
+        expected["max_tokens"] = None
+    elif expected["max_tokens"] != 2048:
+        raise ValueError("Unexpected reference generation budget")
+    return expected
+
+
 def check_usage(usage, max_tokens):
     prompt, generated = usage["prompt_tokens"], usage["completion_tokens"]
     reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
     if (
         not 0 < prompt <= LENGTH
-        or not 0 <= generated <= max_tokens
+        or generated < 0
+        or (max_tokens is not None and generated > max_tokens)
         or prompt + generated > LENGTH
         or usage["total_tokens"] != prompt + generated
         or reasoning is not None
@@ -276,9 +292,7 @@ def check_trace(e, condition):
         REV,
     ):
         raise ValueError("Wrong episode provenance")
-    if e["settings"] != params(
-        condition["seed"], condition["thinking"], condition.get("greedy", False)
-    ):
+    if e["settings"] != expected_request(condition):
         raise ValueError("Sampling settings do not match the design")
     if not 1 <= len(e["steps"]) <= 30:
         raise ValueError("Step count outside protocol")

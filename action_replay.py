@@ -4,13 +4,32 @@ from collections import Counter
 from pathlib import Path
 import csv
 import json
+import re
 import sys
 from study import parse, prompt
 
 
-def decisions(root):
+def back_form(command):
+    """Distinguish two exact spellings, without inferring intent from other text."""
+    return {
+        "go_backward()": "direct",
+        'do(action="go_backward")': "wrapped",
+    }.get((command or "").strip(), "")
+
+
+def message_lf(command):
+    """Count literal line feeds inside a simple double-quoted exit argument.
+
+    Leave other spellings, escapes and embedded quotes unclassified. This
+    diagnostic never rewrites a command or determines eligibility.
+    """
+    match = re.fullmatch(r'exit\(message="([^"\\\r]*)" *\)', (command or "").strip())
+    return match[1].count("\n") if match else None
+
+
+def decisions(root, runs=("suite42", "suite43", "suite44", "thinking42"), *, diagnostic=False):
     template = prompt()
-    for run in ("suite42", "suite43", "suite44", "thinking42"):
+    for run in runs:
         for task in range(165):
             episode = json.loads((root / run / f"{task:03d}.json").read_bytes())
             for step, s in enumerate(episode["steps"], 1):
@@ -34,7 +53,7 @@ def decisions(root):
                     cause = "exit"
                 else:
                     cause = repaired.lower()
-                yield dict(
+                row = dict(
                     run=run,
                     lite_id=task,
                     step=step,
@@ -43,6 +62,19 @@ def decisions(root):
                     replay=repaired,
                     error=err or "",
                 )
+                if diagnostic:
+                    usage = s["usage"]
+                    details = usage.get("completion_tokens_details") or {}
+                    row.update(
+                        back_form=back_form(s["command"]),
+                        message_lf=message_lf(s["command"]),
+                        finish=s["finish"],
+                        rejected=int(bool(s["parse_error"])),
+                        completion_tokens=usage["completion_tokens"],
+                        reasoning_tokens=details.get("reasoning_tokens"),
+                        has_content=int(bool((s["raw"]["content"] or "").strip())),
+                    )
+                yield row
 
 
 if __name__ == "__main__":
