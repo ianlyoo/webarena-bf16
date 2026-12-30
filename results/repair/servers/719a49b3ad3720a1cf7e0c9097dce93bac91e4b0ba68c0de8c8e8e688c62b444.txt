@@ -1,0 +1,49 @@
+Wed Dec 30 10:05:01 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-80GB          Off |   00000000:00:05.0 Off |                    0 |
+| N/A   35C    P0             55W /  400W |       6MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+{"started_utc": "2026-12-30T10:05:01.922131+00:00", "nvidia_smi": "NVIDIA A100-SXM4-80GB, 580.82.07, 81920", "model": "Qwen/Qwen3.5-9B", "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a", "engine": "0.36.0", "torch": "2.14.0+cu132", "cuda": "13.2", "device": "NVIDIA A100-SXM4-80GB", "stored_parameters": {"BF16": 9653100528, "F32": 3840}, "dtype": "bfloat16", "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715", "args": ["serve", "Qwen/Qwen3.5-9B", "--revision", "c202236235762e1c871ad0ccb60c8ee5ba337b9a", "--tokenizer-revision", "c202236235762e1c871ad0ccb60c8ee5ba337b9a", "--dtype", "bfloat16", "--kv-cache-dtype", "bfloat16", "--mamba-cache-dtype", "bfloat16", "--mamba-ssm-cache-dtype", "float32", "--language-model-only", "--tensor-parallel-size", "1", "--generation-config", "vllm", "--reasoning-parser", "qwen3", "--max-model-len", "32768", "--max-num-seqs", "4", "--gpu-memory-utilization", "0.90", "--seed", "42", "--host", "127.0.0.1", "--port", "8000"]}
+Resolved fields from the engine configuration
+revision=c202236235762e1c871ad0ccb60c8ee5ba337b9a
+tokenizer_revision=c202236235762e1c871ad0ccb60c8ee5ba337b9a
+dtype=torch.bfloat16
+max_seq_len=32768
+quantization=None
+kv_cache_dtype=bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:21 [utils.py:344] Attempted to load weight layers.0.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:21 [utils.py:344] Attempted to load weight layers.1.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.10.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.12.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.13.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.14.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.16.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.17.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.18.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.2.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.20.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.21.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.22.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.24.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.25.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.26.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.28.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.29.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.30.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.4.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.5.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.6.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.8.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) WARNING 12-30 10:06:22 [utils.py:344] Attempted to load weight layers.9.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=1504) INFO 12-30 10:06:22 [utils.py:486]   attention |     8 | FLASH_ATTN [kv_cache=bfloat16] | language_model.model.layers.[3-31 (8)].self_attn.attn
+(EngineCore pid=1504) INFO 12-30 10:06:22 [utils.py:486]   linear    |   178 | unquantized [w=bfloat16]       | language_model.model.embed_tokens, language_model.model.layers.[0-30 (24)].linear_attn.{conv1d,in_proj_qkvz,in_proj_ba,out_proj}, language_model.model.layers.[0-31].mlp.{gate_up_proj,down_proj}, language_model.model.layers.[3-31 (8)].self_attn.{qkv_proj,o_proj}, language_model.lm_head
+(EngineCore pid=1504) INFO 12-30 10:06:23 [model_runner.py:472] Model loading took 16.71 GiB memory and 8.423920 seconds
+(EngineCore pid=1504) INFO 12-30 10:09:05 [gpu_worker.py:905] Available KV cache memory: 52.05 GiB
+(EngineCore pid=1504) INFO 12-30 10:09:17 [kv_cache_utils.py:1200] GPU KV cache size: 1,453,211 tokens, Maximum concurrency for 32,768 tokens per request: 44.35x

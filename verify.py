@@ -1038,6 +1038,10 @@ if __name__ == "__main__":
             from matched_runs import outputs as matched_outputs
 
             generated.update(matched_outputs(results / "matched"))
+        if (results / "repair").is_dir():
+            from repair_runs import outputs as repair_outputs
+
+            generated.update(repair_outputs(results))
         generated["section.md"] = section(generated, results)
         # Keep the study headline identical in both reading paths.
         readme = (ROOT / "README.md").read_text().split("\n\n", 2)
