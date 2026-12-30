@@ -1,0 +1,987 @@
+{
+  "kind": "episode",
+  "task_id": 20,
+  "old_task_id": 93,
+  "sites": [
+    "map"
+  ],
+  "intent": "Which US states border New Hampshire?",
+  "group": "rules",
+  "start_url": "http://localhost:9003",
+  "harness": "354f5c18d4931941165ca3399b5a64e816b3295f",
+  "weights": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "settings": {
+    "model": "Qwen/Qwen3.5-9B",
+    "temperature": 1.0,
+    "top_p": 0.9,
+    "top_k": -1,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "seed": 43,
+    "max_tokens": 2048,
+    "stream": false,
+    "n": 1,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "steps": [
+    {
+      "state": {
+        "url": "http://localhost:9003/#map=7/42.896/-75.108",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,349\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <a id=\"12\" title=\"Describe the current location using the search engine\" data-text=\"Where is this?\" data-bbox=\"183,69,71,15\"> Where is this? </a> <input id=\"13\" type=\"text\" placeholder=\"Search\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"14\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"15\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> <button id=\"16\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by <a id=\"17\" data-text=\"UCL\" data-bbox=\"204,290,31,18\"> UCL </a> <a id=\"18\" data-text=\"Fastly\" data-bbox=\"244,290,45,18\"> Fastly </a> <a id=\"19\" data-text=\"Bytemark Hosting\" data-bbox=\"16,313,139,18\"> Bytemark Hosting </a> <a id=\"20\" data-text=\"partners\" data-bbox=\"244,313,65,18\"> partners </a> </p> <div data-bbox=\"12,350,326,38\"> <a id=\"21\" data-text=\"Learn More\" data-bbox=\"16,350,155,38\"> Learn More </a> <a id=\"22\" data-text=\"Start Mapping\" data-bbox=\"179,350,155,38\"> Start Mapping </a> </div> </div> </div> </div> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,1280,0\"> <span id=\"23\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"24\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"25\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"26\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"27\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"28\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"29\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"30\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"5,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"5,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"5,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"31\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"32\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"33\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "186f2f29d3461983dda00b54cc927df22990d8c2ffb77c9a7bc25554497607bd",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Search\", argument=\"states that border New Hampshire\", element=\"13\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Search\", argument=\"states that border New Hampshire\", element=\"13\")",
+      "parse_error": null,
+      "action": "SEARCH",
+      "element": "13",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3200,
+        "total_tokens": 3327,
+        "completion_tokens": 127,
+        "completion_tokens_details": {
+          "reasoning_tokens": 100
+        }
+      },
+      "request_s": 2.009022151993122,
+      "browser_s": 6.365601650992176,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20that%20border%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states that border New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "fa0772ca0e0ac670f956fd5a0e5bcab136b54d9f4733f8255c800ce7a8c68a0d",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Click\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Click\", element=\"12\")",
+      "parse_error": null,
+      "action": "CLICK",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3187,
+        "total_tokens": 3326,
+        "completion_tokens": 139,
+        "completion_tokens_details": {
+          "reasoning_tokens": 120
+        }
+      },
+      "request_s": 2.1703760139935184,
+      "browser_s": 4.343433750997065,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20that%20border%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states that border New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "68b81d5294a73eadcc824986f0e1458507a0a24b1452645cd77b11265fc96378",
+      "raw": {
+        "role": "assistant",
+        "content": "\n<answer> do(action=\"Search\", argument=\"US states bordering New Hampshire\", element=\"13\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Search\", argument=\"US states bordering New Hampshire\", element=\"13\")",
+      "parse_error": null,
+      "action": "SEARCH",
+      "element": "13",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3222,
+        "total_tokens": 3278,
+        "completion_tokens": 56,
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        }
+      },
+      "request_s": 2.2469314909831155,
+      "browser_s": 6.353848516009748,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20that%20border%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states that border New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "bed4628aeaf92a97c93cd4ce7981e6e036617d6079719b840144930967f249ba",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3266,
+        "total_tokens": 3319,
+        "completion_tokens": 53,
+        "completion_tokens_details": {
+          "reasoning_tokens": 29
+        }
+      },
+      "request_s": 1.0158000260125846,
+      "browser_s": 4.4026748850010335,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20that%20border%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "86f468bce1ec394ed48b845a9e21a5221d6c80de0cdf0f7baa35e0ec5bf9919c",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"states bordering New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"states bordering New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3303,
+        "total_tokens": 3381,
+        "completion_tokens": 78,
+        "completion_tokens_details": {
+          "reasoning_tokens": 51
+        }
+      },
+      "request_s": 1.359602193988394,
+      "browser_s": 4.3876037480076775,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20that%20border%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states bordering New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "a2fa2b5ca482252da320b1905541fbc696acc2808421df67e242920029d0abea",
+      "raw": {
+        "role": "assistant",
+        "content": "\n<answer> do(action=\"Search\", argument=\"New Hampshire neighboring states\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Search\", argument=\"New Hampshire neighboring states\", element=\"12\")",
+      "parse_error": null,
+      "action": "SEARCH",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3349,
+        "total_tokens": 3420,
+        "completion_tokens": 71,
+        "completion_tokens_details": {
+          "reasoning_tokens": 45
+        }
+      },
+      "request_s": 1.2970947110152338,
+      "browser_s": 6.351555269007804,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=New%20Hampshire%20neighboring%20states#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire neighboring states\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "507483ed67b5a251621f9dbe5c1cbab65c71a75dfe4f5795f2264e2292e70682",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3390,
+        "total_tokens": 3452,
+        "completion_tokens": 62,
+        "completion_tokens_details": {
+          "reasoning_tokens": 38
+        }
+      },
+      "request_s": 6.8476078450039495,
+      "browser_s": 4.3501265719824005,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=New%20Hampshire%20neighboring%20states#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "4b83476f2eb0f2a667dcc05eb7fe52994bed15fc930fbbe440ef12e716c3f10a",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3428,
+        "total_tokens": 3561,
+        "completion_tokens": 133,
+        "completion_tokens_details": {
+          "reasoning_tokens": 109
+        }
+      },
+      "request_s": 2.718358640995575,
+      "browser_s": 4.297614840004826,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=New%20Hampshire%20neighboring%20states#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "053f49b7af1bbde3e6cd4521abc757735cad9b4a887ffc31cc095de1893dc927",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3468,
+        "total_tokens": 3585,
+        "completion_tokens": 117,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "request_s": 2.688889064011164,
+      "browser_s": 4.311138548975578,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=New%20Hampshire%20neighboring%20states#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "7c5f2870e60de33fdd52f73e67e5ab33a57d10e80a655ac3b52c5eef2c9a3040",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Click\", element=\"2\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Click\", element=\"2\")",
+      "parse_error": null,
+      "action": "CLICK",
+      "element": "2",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3508,
+        "total_tokens": 3596,
+        "completion_tokens": 88,
+        "completion_tokens_details": {
+          "reasoning_tokens": 70
+        }
+      },
+      "request_s": 3.8805689459841233,
+      "browser_s": 4.3363743310037535,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/history#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <a id=\"12\" title=\"Describe the current location using the search engine\" data-text=\"Where is this?\" data-bbox=\"183,69,71,15\"> Where is this? </a> <input id=\"13\" type=\"text\" placeholder=\"Search\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"14\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"15\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,115\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Changesets\" data-bbox=\"16,118,297,38\"> Changesets </h2> <button id=\"16\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <p data-text=\"No changesets in this area.\" data-bbox=\"0,164,350,21\"> No changesets in this area. </p> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"17\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"18\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"23\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"24\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"25\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"26\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"27\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "7e39ce4934207628a65ef8b5e913f0a42d44b34728a4562f8cd8082d4ef5b1cd",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Search\", argument=\"states bordering New Hampshire\", element=\"13\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Search\", argument=\"states bordering New Hampshire\", element=\"13\")",
+      "parse_error": null,
+      "action": "SEARCH",
+      "element": "13",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3509,
+        "total_tokens": 3612,
+        "completion_tokens": 103,
+        "completion_tokens_details": {
+          "reasoning_tokens": 76
+        }
+      },
+      "request_s": 3.703153302980354,
+      "browser_s": 6.328556847991422,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states bordering New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "f4143b03c7f1ff3ac1ccfaf3ea2ab9f6b423edb2bb110a8f42d768b17d2c3ad1",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3590,
+        "total_tokens": 3701,
+        "completion_tokens": 111,
+        "completion_tokens_details": {
+          "reasoning_tokens": 87
+        }
+      },
+      "request_s": 1.8838611970131751,
+      "browser_s": 4.3172500990040135,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "feb01594eea33cc690e04b732442970ff68ce97b6b1e2dcaab2a6042cfecdad1",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"states bordering\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"states bordering\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3628,
+        "total_tokens": 3787,
+        "completion_tokens": 159,
+        "completion_tokens_details": {
+          "reasoning_tokens": 134
+        }
+      },
+      "request_s": 2.549481446010759,
+      "browser_s": 4.363872315996559,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states bordering\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "c8604a0db90b3a9ea8812010cc3aa969ff5835f09ebd81fa24db29c519a55b13",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"states bordering New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"states bordering New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3671,
+        "total_tokens": 3790,
+        "completion_tokens": 119,
+        "completion_tokens_details": {
+          "reasoning_tokens": 92
+        }
+      },
+      "request_s": 1.968776194989914,
+      "browser_s": 4.3375965080049355,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states bordering New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "b3db5740746cc7154163b0a2bc632db0ac596bbc52db1a322c27c2e3ee0b6b1b",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Click\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Click\", element=\"12\")",
+      "parse_error": null,
+      "action": "CLICK",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3717,
+        "total_tokens": 3916,
+        "completion_tokens": 199,
+        "completion_tokens_details": {
+          "reasoning_tokens": 180
+        }
+      },
+      "request_s": 3.699293845013017,
+      "browser_s": 4.301829603005899,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states bordering New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "2a4bb0a55ba420eccbfda1c9aff1b3e23004b3a48da04657be899c86e715e7b2",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3753,
+        "total_tokens": 3841,
+        "completion_tokens": 88,
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        }
+      },
+      "request_s": 1.544466305989772,
+      "browser_s": 4.345870154007571,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "23732dc4d76dc566e1308acf05ed0b6bc12f9367a0c13ef384e52150ee7a85b8",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire neighboring states\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire neighboring states\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3791,
+        "total_tokens": 3918,
+        "completion_tokens": 127,
+        "completion_tokens_details": {
+          "reasoning_tokens": 101
+        }
+      },
+      "request_s": 2.439207843010081,
+      "browser_s": 4.3106037770048715,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire neighboring states\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "5410789effa3d2ca5a49076cd6fef939a559d15e48ec882a0ed080ddbbd36a98",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3836,
+        "total_tokens": 3947,
+        "completion_tokens": 111,
+        "completion_tokens_details": {
+          "reasoning_tokens": 87
+        }
+      },
+      "request_s": 3.202862804988399,
+      "browser_s": 4.346544464991894,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "00e773146defaeb4911538602a161b5c0e13dcf3168450f7b936325d8eb53c11",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"states bordering New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"states bordering New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3875,
+        "total_tokens": 4029,
+        "completion_tokens": 154,
+        "completion_tokens_details": {
+          "reasoning_tokens": 127
+        }
+      },
+      "request_s": 4.29767826598254,
+      "browser_s": 4.320380463002948,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states bordering New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "4525b593ae883455357ea78537320db3882376d5f6980b15865796487f2148be",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3922,
+        "total_tokens": 4118,
+        "completion_tokens": 196,
+        "completion_tokens_details": {
+          "reasoning_tokens": 172
+        }
+      },
+      "request_s": 4.010875808016863,
+      "browser_s": 4.302968393021729,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "f1406c0abae489ecfeda01735ae6d68b1de6a234befd834c0c3303ea2c1df4bc",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"states bordering New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"states bordering New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 3960,
+        "total_tokens": 4138,
+        "completion_tokens": 178,
+        "completion_tokens_details": {
+          "reasoning_tokens": 151
+        }
+      },
+      "request_s": 6.11933878500713,
+      "browser_s": 4.363221522013191,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states bordering New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "bf81c31853062429636217fa4b1cc5d65e4fb76e707554606c8e073fe88100b9",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 4007,
+        "total_tokens": 4235,
+        "completion_tokens": 228,
+        "completion_tokens_details": {
+          "reasoning_tokens": 204
+        }
+      },
+      "request_s": 8.263804983987939,
+      "browser_s": 4.299861862004036,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "383e47beeb388e84fa1aa9e426fe779de077ad59a8283ef21d33281651099a71",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 4045,
+        "total_tokens": 4187,
+        "completion_tokens": 142,
+        "completion_tokens_details": {
+          "reasoning_tokens": 118
+        }
+      },
+      "request_s": 3.100284634012496,
+      "browser_s": 4.29945679299999,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "ff91a91002873b1a46e4ae04214cb9bd708844f3da82596d9603561f365629dd",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 4086,
+        "total_tokens": 4232,
+        "completion_tokens": 146,
+        "completion_tokens_details": {
+          "reasoning_tokens": 122
+        }
+      },
+      "request_s": 4.023454953014152,
+      "browser_s": 4.341306279995479,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "085331470be49b2f4ef0d7794173eab55268d7e31259675210be4bde0ada7768",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire bordering states\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire bordering states\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 4127,
+        "total_tokens": 4305,
+        "completion_tokens": 178,
+        "completion_tokens_details": {
+          "reasoning_tokens": 151
+        }
+      },
+      "request_s": 2.834339594002813,
+      "browser_s": 4.315721391001716,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire bordering states\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "3042446d7f9d28852c0f4d15291cf84b914c36816f28b4871b23fd6c8651ce2f",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire neighboring states\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire neighboring states\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 4174,
+        "total_tokens": 4327,
+        "completion_tokens": 153,
+        "completion_tokens_details": {
+          "reasoning_tokens": 127
+        }
+      },
+      "request_s": 4.684017530991696,
+      "browser_s": 4.323682849004399,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire neighboring states\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "d3fc89a8269bf58169d62af9929fcf66c403bd63aa5614f8652ddf6d9e5bffca",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 4216,
+        "total_tokens": 4256,
+        "completion_tokens": 40,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "request_s": 0.861761808017036,
+      "browser_s": 4.385322096000891,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "c1740d6c8d78da60b076145a1a8ae56ebcf4e122ccd311faefe2abbc7a110033",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 4255,
+        "total_tokens": 4363,
+        "completion_tokens": 108,
+        "completion_tokens_details": {
+          "reasoning_tokens": 84
+        }
+      },
+      "request_s": 2.8140868619957473,
+      "browser_s": 4.329321278986754,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "2ee69f9d08a85960b63bc84285f790ca1ba5006d6abbac893a6163699a9225e0",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"states bordering New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"states bordering New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 4296,
+        "total_tokens": 4456,
+        "completion_tokens": 160,
+        "completion_tokens_details": {
+          "reasoning_tokens": 133
+        }
+      },
+      "request_s": 3.5165687660046387,
+      "browser_s": 4.366162357997382,
+      "execution_error": ""
+    },
+    {
+      "state": {
+        "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+        "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"states bordering New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+      },
+      "messages_sha256": "0bf98679f9107e7ad2da16bf1d32a92320bdd4d3183dde1bf8d0e88e1b873980",
+      "raw": {
+        "role": "assistant",
+        "content": "\n\n<answer> do(action=\"Type\", argument=\"New Hampshire\", element=\"12\") </answer>",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "command": "do(action=\"Type\", argument=\"New Hampshire\", element=\"12\")",
+      "parse_error": null,
+      "action": "TYPE",
+      "element": "12",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 4343,
+        "total_tokens": 4528,
+        "completion_tokens": 185,
+        "completion_tokens_details": {
+          "reasoning_tokens": 161
+        }
+      },
+      "request_s": 3.2031510040105786,
+      "browser_s": 4.299791577999713,
+      "execution_error": ""
+    }
+  ],
+  "reset_s": 5.353065000002971,
+  "reset": {
+    "at_utc": "2026-12-30T03:11:38.133725+00:00",
+    "browser_version": "145.0.7632.6",
+    "contexts": 1,
+    "pages": 1,
+    "login_attempts": [],
+    "site_reset_requested": false,
+    "initial_html_sha256": "8c15eedb303220a8607080e55ae3dc62580823e687cc0703168871a1a520f87b"
+  },
+  "stop": "Reach max steps 30",
+  "final_state": {
+    "url": "http://localhost:9003/search?query=states%20bordering%20New%20Hampshire#map=7/42.896/-73.180",
+    "html": "<html data-bbox=\"0,0,1280,55\"> <body data-bbox=\"0,0,1280,55\"> <header data-bbox=\"0,0,1280,55\"> <a data-text=\"OpenStreetMap\" data-bbox=\"10,17,36,21\"> <source type=\"image/svg+xml\" data-bbox=\"10,17,0,21\"> <img id=\"0\" data-bbox=\"10,13,30,30\"> </img> </source> </a> <nav data-bbox=\"216,0,246,55\"> <div data-bbox=\"226,10,226,35\"> <div data-bbox=\"226,10,80,35\"> <a data-text=\"Edit\" data-bbox=\"226,10,53,35\"> Edit </a> <button id=\"1\" type=\"button\" data-bbox=\"278,10,28,35\"> </button> </div> <a id=\"2\" data-text=\"History\" data-bbox=\"305,10,76,35\"> History </a> <a id=\"3\" data-text=\"Export\" data-bbox=\"380,10,72,35\"> Export </a> </div> </nav> <nav data-bbox=\"643,0,637,55\"> <ul data-bbox=\"657,13,457,28\"> <a id=\"4\" data-text=\"GPS Traces\" data-bbox=\"657,13,83,28\"> GPS Traces </a> <a id=\"5\" data-text=\"User Diaries\" data-bbox=\"745,13,91,28\"> User Diaries </a> <a id=\"6\" data-text=\"Communities\" data-bbox=\"841,13,99,28\"> Communities </a> <a id=\"7\" data-text=\"Copyright\" data-bbox=\"944,13,75,28\"> Copyright </a> <a id=\"8\" data-text=\"Help\" data-bbox=\"1023,13,39,28\"> Help </a> <a id=\"9\" data-text=\"About\" data-bbox=\"1066,13,48,28\"> About </a> </ul> <div data-bbox=\"1122,10,148,35\"> <a id=\"10\" data-text=\"Log In\" data-bbox=\"1122,10,69,35\"> Log In </a> <a id=\"11\" data-text=\"Sign Up\" data-bbox=\"1190,10,80,35\"> Sign Up </a> </div> </nav> </header> <div data-bbox=\"0,55,1280,665\"> <div data-bbox=\"0,55,350,665\"> <div data-bbox=\"0,55,350,47\"> <div data-bbox=\"4,63,342,31\"> <div data-bbox=\"8,63,288,31\"> <div data-bbox=\"8,63,252,31\"> <input id=\"12\" type=\"text\" placeholder=\"Search\" data-value=\"New Hampshire\" data-bbox=\"8,63,252,31\"> </input> </div> <input id=\"13\" value=\"Go\" type=\"submit\" data-bbox=\"259,63,37,31\"> </input> </div> <a title=\"Find directions between two points\" data-bbox=\"304,63,38,31\"> <img id=\"14\" data-bbox=\"313,69,20,20\"> </img> </a> </div> </div> <div data-bbox=\"0,102,350,210\"> <div data-bbox=\"16,118,318,46\"> <h2 data-text=\"Search Results\" data-bbox=\"16,118,297,38\"> Search Results </h2> <button id=\"15\" type=\"button\" data-bbox=\"313,118,21,21\"> </button> </div> <h4 data-text=\"Results from\" data-bbox=\"16,164,318,87\"> Results from <a id=\"16\" data-text=\"OpenStreetMap Nominatim\" data-bbox=\"16,193,188,28\"> OpenStreetMap Nominatim </a> </h4> <li id=\"17\" data-text=\"No results found\" data-bbox=\"0,259,350,37\"> No results found </li> </div> <div data-bbox=\"0,102,350,302\"> <div data-bbox=\"16,118,318,85\"> <h2 data-text=\"Welcome to OpenStreetMap!\" data-bbox=\"16,118,297,77\"> Welcome to OpenStreetMap! </h2> </div> <div data-bbox=\"16,203,318,185\"> <p data-text=\"OpenStreetMap is a map of the world, created by people like you and free to use under an open license.\" data-bbox=\"16,203,318,69\"> OpenStreetMap is a map of the world, created by people like you and free to use under an open license. </p> <p data-text=\"Hosting is supported by,,,,,, and other,.\" data-bbox=\"16,288,318,46\"> Hosting is supported by </p> <div data-bbox=\"12,350,326,38\"> </div> </div> </div> </div> <div data-bbox=\"350,55,930,665\"> <div data-bbox=\"350,55,930,0\"> <span id=\"18\" data-bbox=\"1250,75,20,20\"> </span> <span id=\"19\" data-bbox=\"1250,115,20,20\"> </span> <span id=\"20\" data-bbox=\"1250,155,20,20\"> </span> <span id=\"21\" data-bbox=\"1250,205,20,20\"> </span> <span id=\"22\" data-bbox=\"1250,245,20,20\"> </span> <span id=\"23\" data-bbox=\"1250,285,20,20\"> </span> <a id=\"24\" data-bbox=\"1240,325,40,40\"> </a> <a id=\"25\" data-bbox=\"1240,375,40,40\"> </a> <div data-bbox=\"355,681,90,34\"> <div data-text=\"50 km\" data-bbox=\"355,681,56,18\"> 50 km </div> <div data-text=\"50 mi\" data-bbox=\"355,697,90,18\"> 50 mi </div> </div> <div data-text=\"Â©,â¥,.\" data-bbox=\"874,703,406,17\"> Â© <a id=\"26\" data-text=\"OpenStreetMap contributors\" data-bbox=\"891,704,151,14\"> OpenStreetMap contributors </a> <a id=\"27\" data-text=\"Make a Donation\" data-bbox=\"1056,704,90,14\"> Make a Donation </a> <a id=\"28\" data-text=\"Website and API terms\" data-bbox=\"1153,704,122,14\"> Website and API terms </a> </div> </div> </div> </div> </body> </html>"
+  },
+  "model_answer": "",
+  "runner_notice": "Early stop: Reach max steps 30",
+  "rule_factor": 0,
+  "judge_messages": [],
+  "page_evidence": [],
+  "score": 0,
+  "wall_s": 238.4310401469993,
+  "server_sha256": "f508e206acaf9cb4291cbf2d08e51a0e3f7c72d969dc10548549f601eb1bd804",
+  "runner_commit": "d24ed80af6966f422c3a55ed6be3276f5df66410",
+  "navigation_policy": "task_scope"
+}
