@@ -1018,7 +1018,8 @@ if __name__ == "__main__":
         control = json.loads((results / "environment/term-scroll.json").read_text())
         generated["term-scroll.json"] = json.dumps(term_cues(control), indent=2) + "\n"
     if not args.places_only and not args.probes_only:
-        from study_section import section
+        from evaluation_text import section
+        from study_section import section as earlier
 
         generated["raw-files.sha256"] = "".join(
             f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(ROOT).as_posix()}\n"
@@ -1042,13 +1043,14 @@ if __name__ == "__main__":
             from repair_runs import outputs as repair_outputs
 
             generated.update(repair_outputs(results))
+        generated["earlier-runs.md"] = earlier(generated, results)
         generated["section.md"] = section(generated, results)
         # Keep the study headline identical in both reading paths.
         readme = (ROOT / "README.md").read_text().split("\n\n", 2)
         readme[1] = generated["section.md"].split("\n\n", 2)[1]
         generated["README.md"] = "\n\n".join(readme)
     for name, value in generated.items():
-        if name in {"section.md", "README.md"}:
+        if name in {"section.md", "earlier-runs.md", "README.md"}:
             output = ROOT / name
         else:
             output = ROOT / ("figures" if name.endswith(".svg") else "tables") / name

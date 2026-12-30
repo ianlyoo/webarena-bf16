@@ -1,0 +1,20 @@
+source,command,action,error,exact_count,task_ids
+prompt example,"do(action=""Click"", element=""7"")",CLICK,,2,17 26
+prompt example,"do(action=""Select Dropdown Option"", argument=""Month"", element=""20"")",SELECT_DROPDOWN_OPTION,,0,
+prompt example,"do(action=""Type"", argument=""01/01/2023"", element=""22"")",TYPE,,0,
+prompt example,"do(action=""Scroll Down"")",SCROLL,,5,4 15 25
+prompt example,"exit(message=""The top-3 best-selling products in January 2023 are: 1"")",STOP,,0,
+prompt example,"do(action=""Search"", argument=""international airport near Carnegie Mellon University within a driving distance of 50 km"", element=""13""",NONE,ActionParsingError,0,
+prompt example,"do(action=""Type"", argument=""Cleveland Hopkins International Airport"", element=""14"")",TYPE,,0,
+documented form,"do(action=""Wait"")",NONE,ActionParsingError,1,0
+documented form,"do(action=""Right Click"", element=""1"")",NONE,ActionParsingError,0,
+documented form,"do(action=""Switch Tab"", argument=""1"")",NONE,ActionParsingError,0,
+documented form,go_backward(),NONE,ActionParsingError,2,25
+documented form,go_forward(),NONE,ActionParsingError,0,
+documented form,exit(),NONE,KeyError,0,
+comparison,"do(action=""Switch Tab"", argument=0)",NONE,ActionParsingError,0,
+comparison,"do(action=""Switch Tab"", argument=1)",NONE,ActionParsingError,0,
+comparison,"do(action=""go_backward"")",NONE,ActionParsingError,2,87
+comparison,"do(action=""Go Backward"")",GO_BACK,,0,
+comparison,"do(action=""Go Forward"")",GO_FORWARD,,0,
+comparison,"exit(message=""done"")",STOP,,0,

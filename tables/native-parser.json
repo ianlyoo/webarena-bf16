@@ -1,0 +1,222 @@
+{
+  "stops": {
+    "Reach max steps 30": {
+      "pass_ids": [
+        87
+      ],
+      "fail_ids": [
+        0,
+        3,
+        25
+      ]
+    },
+    "exit": {
+      "pass_ids": [
+        9,
+        15,
+        17,
+        69,
+        73
+      ],
+      "fail_ids": [
+        4,
+        5,
+        28,
+        45,
+        46,
+        48
+      ]
+    },
+    "Same action for 5 times": {
+      "pass_ids": [],
+      "fail_ids": [
+        14,
+        26
+      ]
+    },
+    "Failed to parse actions for 5 times": {
+      "pass_ids": [],
+      "fail_ids": [
+        42
+      ]
+    }
+  },
+  "spacing_checks": [
+    {
+      "task_id": 0,
+      "first": 8,
+      "last": 12,
+      "command": "do(action=\"Click\", element=\"18\")",
+      "spaces": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "later_decisions": 18,
+      "observed_stop": "Reach max steps 30",
+      "observed_score": 0
+    }
+  ],
+  "spacing_pass_ids": [],
+  "spacing_fail_ids": [
+    0
+  ],
+  "cap_replay": [
+    {
+      "task_id": 0,
+      "score": 0,
+      "stop_with_cap_31": null
+    },
+    {
+      "task_id": 3,
+      "score": 0,
+      "stop_with_cap_31": "Same action for 5 times"
+    },
+    {
+      "task_id": 25,
+      "score": 0,
+      "stop_with_cap_31": null
+    },
+    {
+      "task_id": 87,
+      "score": 1,
+      "stop_with_cap_31": null
+    }
+  ],
+  "rejected_exit_replay": [
+    {
+      "task_id": 42,
+      "decision": 3,
+      "finish": "stop",
+      "accepted_with_closing_parenthesis": true
+    },
+    {
+      "task_id": 42,
+      "decision": 4,
+      "finish": "stop",
+      "accepted_with_closing_parenthesis": true
+    },
+    {
+      "task_id": 42,
+      "decision": 5,
+      "finish": "stop",
+      "accepted_with_closing_parenthesis": true
+    },
+    {
+      "task_id": 42,
+      "decision": 6,
+      "finish": "stop",
+      "accepted_with_closing_parenthesis": true
+    },
+    {
+      "task_id": 42,
+      "decision": 7,
+      "finish": "stop",
+      "accepted_with_closing_parenthesis": true
+    }
+  ],
+  "can_continue_ids": [
+    0,
+    25,
+    87
+  ],
+  "can_continue_failed_ids": [
+    0,
+    25
+  ],
+  "decisions": 228,
+  "rejected": 9,
+  "rejected_literal_wait": 3,
+  "wait_ids": [
+    5,
+    15,
+    25
+  ],
+  "wait_then_identical_html": 3,
+  "other_rejections": 6,
+  "errors": [
+    {
+      "task_id": 5,
+      "decision": 6,
+      "error": "ActionParsingError",
+      "command": "do(action=\"Wait\")",
+      "literal_wait": true,
+      "next_action": "CLICK",
+      "same_html_on_next_input": true
+    },
+    {
+      "task_id": 15,
+      "decision": 2,
+      "error": "ActionParsingError",
+      "command": "do(action=\"Wait\")",
+      "literal_wait": true,
+      "next_action": "CLICK",
+      "same_html_on_next_input": true
+    },
+    {
+      "task_id": 25,
+      "decision": 29,
+      "error": "ActionParsingError",
+      "command": "do(action=\"Wait\")",
+      "literal_wait": true,
+      "next_action": "CLICK",
+      "same_html_on_next_input": true
+    },
+    {
+      "task_id": 28,
+      "decision": 3,
+      "error": "ActionParsingError",
+      "command": "do(action=\"Exit\", message=\"Based on your order history, your first purchase on this site was on 2/11/23 (February 11, 2023) for Order #000000158 totaling $174.99. This was the earliest date in your order history, though this order shows as 'Canceled'. The first completed purchase was on 3/10/23 (March 10, 2023) for Order #000000166 totaling $17.99.\")",
+      "literal_wait": false,
+      "next_action": "STOP",
+      "same_html_on_next_input": true
+    },
+    {
+      "task_id": 42,
+      "decision": 3,
+      "error": "ActionParsingError",
+      "command": "exit(message=\"The main criticisms of this printer (PHOTOSMART PLUS B209 CLR INKJET) are:\\n\\n1. 'The wireless connection works on a whim (about 40% of the time I've owned it)' - unreliable wireless connectivity\\n\\n2. 'It seems to constantly run out of ink' - frequent ink depletion issues\\n\\n3. 'This printer seems to have more reasons NOT to work (none that are findable or correctable)' - multiple unfixable technical problems\\n\\n4. 'Error boxes saying that it's out of paper when it automatically switches to photo printing for some reason' - false error messages\\n\\n5. 'Scanner is as slow as my first scanner I ever owne' - poor scanner performance\"",
+      "literal_wait": false,
+      "next_action": "NONE",
+      "same_html_on_next_input": true
+    },
+    {
+      "task_id": 42,
+      "decision": 4,
+      "error": "ActionParsingError",
+      "command": "exit(message=\"The main criticisms of this product (PHOTOSMART PLUS B209 CLR INKJET) based on customer reviews:\\n\\n1. 'The wireless connection works on a whim (about 40% of the time I've owned it)' - Unreliable wireless connectivity\\n\\n2. 'It seems to constantly run out of ink' - Frequent ink depletion issues\\n\\n3. 'This printer seems to have more reasons NOT to work (none that are findable or correctable)' - Multiple unfixable technical problems\\n\\n4. 'Error boxes saying that it's out of paper when it automatically switches to photo printing for some reason' - False error messages\\n\\n5. 'Scanner is as slow as my first scanner I ever owne' - Poor scanner performance\"",
+      "literal_wait": false,
+      "next_action": "NONE",
+      "same_html_on_next_input": true
+    },
+    {
+      "task_id": 42,
+      "decision": 5,
+      "error": "ActionParsingError",
+      "command": "exit(message=\"Main criticisms of the PHOTOSMART PLUS B209 CLR INKJET printer extracted from customer reviews:\\n\\n1. 'The wireless connection works on a whim (about 40% of the time I've owned it)' - Unreliable wireless connectivity\\n\\n2. 'It seems to constantly run out of ink' - Frequent ink depletion issues\\n\\n3. 'This printer seems to have more reasons NOT to work (none that are findable or correctable)' - Multiple unfixable technical problems\\n\\n4. 'Error boxes saying that it's out of paper when it automatically switches to photo printing for some reason' - False error messages\\n\\n5. 'Scanner is as slow as my first scanner I ever owne' - Poor scanner performance\"",
+      "literal_wait": false,
+      "next_action": "NONE",
+      "same_html_on_next_input": true
+    },
+    {
+      "task_id": 42,
+      "decision": 6,
+      "error": "ActionParsingError",
+      "command": "exit(message=\"Main criticisms of the PHOTOSMART PLUS B209 CLR INKJET printer from customer reviews:\\n\\n1. 'The wireless connection works on a whim (about 40% of the time I've owned it)' - Unreliable wireless connectivity\\n\\n2. 'It seems to constantly run out of ink' - Frequent ink depletion issues\\n\\n3. 'This printer seems to have more reasons NOT to work (none that are findable or correctable)' - Multiple unfixable technical problems\\n\\n4. 'Error boxes saying that it's out of paper when it automatically switches to photo printing for some reason' - False error messages\\n\\n5. 'Scanner is as slow as my first scanner I ever own' - Poor scanner performance\\n\\nNote: The review mentioning cartridge prices as being 'less than some printers I've had' is stated as a positive relative point but implies higher costs are justified by the issues mentioned.\"",
+      "literal_wait": false,
+      "next_action": "NONE",
+      "same_html_on_next_input": true
+    },
+    {
+      "task_id": 42,
+      "decision": 7,
+      "error": "ActionParsingError",
+      "command": "exit(message=\"Main criticisms of the PHOTOSMART PLUS B209 CLR INKJET printer extracted from customer reviews:\\n\\n1. 'The wireless connection works on a whim (about 40% of the time I've owned it)' - Unreliable wireless connectivity\\n\\n2. 'It seems to constantly run out of ink' - Frequent ink depletion issues\\n\\n3. 'Cartridge prices are less than some printers I've had, but now I understand why' - High cartridge costs\\n\\n4. 'This printer seems to have more reasons NOT to work (none that are findable or correctable)' - Multiple unfixable technical problems\\n\\n5. 'Error boxes saying that it's out of paper when it automatically switches to photo printing for some reason' - False error messages\\n\\n6. 'Scanner is as slow as my first scanner I ever own' - Poor scanner performance\"",
+      "literal_wait": false,
+      "next_action": null,
+      "same_html_on_next_input": null
+    }
+  ]
+}

@@ -8,6 +8,20 @@ operation=${3:-start}
 root=$PWD/.scratch/instances/$INSTANCE
 prefix=lite-$INSTANCE
 compose=(docker compose -p "$prefix" -f map.yaml)
+# The entry proxy is the only service on the default network.
+if [[ $block == map && $operation == start && -n ${MAP_ENTRY_NETWORK:-} ]]; then
+    [[ $MAP_ENTRY_NETWORK =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]]
+    network=$(docker network inspect "$MAP_ENTRY_NETWORK" --format '{{.Name}} {{.Driver}} {{.Scope}} {{len .Containers}}')
+    [[ "$network" == "$MAP_ENTRY_NETWORK bridge local 0" ]] || {
+        echo "Choose an empty local bridge for the map entry proxy." >&2
+        exit 1
+    }
+    map_compose() {
+        printf '{"networks":{"default":{"external":true,"name":"%s"}}}\n' "$MAP_ENTRY_NETWORK" |
+            docker compose -p "$prefix" -f map.yaml -f - "$@"
+    }
+    compose=(map_compose)
+fi
 export MAP_ROOT=$root/openstreetmap-website
 static=(lite-geocoder lite-tiles lite-car lite-foot lite-bike)
 case "$block" in

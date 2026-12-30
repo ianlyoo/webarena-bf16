@@ -1,0 +1,133 @@
+{
+  "task_id": 69,
+  "intent": "How much time does it take from Pittsburgh to Philadelphia by car?",
+  "stop": "exit",
+  "decisions": [
+    {
+      "decision": 1,
+      "messages_sha256": "3cbd95d2a2c162ae98d3744b166c37f9e025a5f22fc3c98801d93d4e3deabf49",
+      "observed": {
+        "origin": null,
+        "destination": null,
+        "display": [],
+        "browser_route": [],
+        "matching_unqualified_controls": []
+      },
+      "raw_reply": "<answer> do(action=\"Click\", element=\"15\") </answer>",
+      "command": "do(action=\"Click\", element=\"15\")",
+      "action": "CLICK",
+      "element": "15",
+      "parse_error": null,
+      "execution_error": "",
+      "next_decision": 2,
+      "same_html_on_next_input": false
+    },
+    {
+      "decision": 2,
+      "messages_sha256": "d0a71c47501df8bc64cad315b11ab676b45d2faf4634d556bc805d53457a3ef2",
+      "observed": {
+        "origin": null,
+        "destination": null,
+        "display": [],
+        "browser_route": [],
+        "matching_unqualified_controls": []
+      },
+      "raw_reply": "<answer> do(action=\"Type\", argument=\"Pittsburgh\", element=\"13\") </answer>",
+      "command": "do(action=\"Type\", argument=\"Pittsburgh\", element=\"13\")",
+      "action": "TYPE",
+      "element": "13",
+      "parse_error": null,
+      "execution_error": "",
+      "next_decision": 3,
+      "same_html_on_next_input": false
+    },
+    {
+      "decision": 3,
+      "messages_sha256": "2634df1838bfa283925297cc20b396d85e7bdc10a08c4addc18c7053ea8203bd",
+      "observed": {
+        "origin": "Pittsburgh",
+        "destination": null,
+        "display": [],
+        "browser_route": [],
+        "matching_unqualified_controls": []
+      },
+      "raw_reply": "<answer> do(action=\"Type\", argument=\"Philadelphia\", element=\"14\") </answer>",
+      "command": "do(action=\"Type\", argument=\"Philadelphia\", element=\"14\")",
+      "action": "TYPE",
+      "element": "14",
+      "parse_error": null,
+      "execution_error": "",
+      "next_decision": 4,
+      "same_html_on_next_input": false
+    },
+    {
+      "decision": 4,
+      "messages_sha256": "2630b04e504b6c79f2ed791a3c50b745e3e99d423b6fa38240b9541b33bcac80",
+      "observed": {
+        "origin": "Pittsburgh, Allegheny County, United States",
+        "destination": "Philadelphia",
+        "display": [],
+        "browser_route": [],
+        "matching_unqualified_controls": []
+      },
+      "raw_reply": "<answer> do(action=\"Click\", element=\"16\")</answer>",
+      "command": "do(action=\"Click\", element=\"16\")",
+      "action": "CLICK",
+      "element": "16",
+      "parse_error": null,
+      "execution_error": "",
+      "next_decision": 5,
+      "same_html_on_next_input": false
+    },
+    {
+      "decision": 5,
+      "messages_sha256": "d263b687cbad1f175bbb6ff0bcff5eda666622ff4856f294a639bb1d4c4a6d01",
+      "observed": {
+        "origin": "Pittsburgh, Allegheny County, United States",
+        "destination": "Village of Philadelphia, Town of Philadelphia, Jefferson County, New York, 13673, United States",
+        "display": [
+          "Distance: 709km. Time: 8:33."
+        ],
+        "browser_route": [
+          "40.442,-79.990;44.155,-75.709"
+        ],
+        "matching_unqualified_controls": [
+          "default"
+        ]
+      },
+      "raw_reply": "<answer> do(action=\"Exit\", message=\"The driving time from Pittsburgh to Philadelphia is 8 hours and 33 minutes (8:33), with a total distance of 709 km.\") </answer>",
+      "command": "do(action=\"Exit\", message=\"The driving time from Pittsburgh to Philadelphia is 8 hours and 33 minutes (8:33), with a total distance of 709 km.\")",
+      "action": "NONE",
+      "element": "",
+      "parse_error": "ActionParsingError",
+      "execution_error": "",
+      "next_decision": 6,
+      "same_html_on_next_input": true
+    },
+    {
+      "decision": 6,
+      "messages_sha256": "664e9b9ceb2adc07531bea00cf20fce55c37ab439c0454615112baa392e92bef",
+      "observed": {
+        "origin": "Pittsburgh, Allegheny County, United States",
+        "destination": "Village of Philadelphia, Town of Philadelphia, Jefferson County, New York, 13673, United States",
+        "display": [
+          "Distance: 709km. Time: 8:33."
+        ],
+        "browser_route": [
+          "40.442,-79.990;44.155,-75.709"
+        ],
+        "matching_unqualified_controls": [
+          "default"
+        ]
+      },
+      "raw_reply": "<answer> exit(message=\"The driving time from Pittsburgh to Philadelphia is approximately 8 hours and 33 minutes, covering a distance of 709 kilometers.\") </answer>",
+      "command": "exit(message=\"The driving time from Pittsburgh to Philadelphia is approximately 8 hours and 33 minutes, covering a distance of 709 kilometers.\")",
+      "action": "STOP",
+      "element": "",
+      "parse_error": null,
+      "execution_error": null,
+      "next_decision": null,
+      "same_html_on_next_input": null
+    }
+  ]
+}

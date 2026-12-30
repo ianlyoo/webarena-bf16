@@ -1,0 +1,41 @@
+{
+  "eligible": 2,
+  "forced_ids": [
+    33
+  ],
+  "changed_ids": [],
+  "tasks": [
+    {
+      "task_id": 33,
+      "intent": "What's the total number of items sold in the most recent 7 orders?",
+      "decisions": 13,
+      "last_reply": "<answer> do(action=\"Scroll Down\") </answer>",
+      "last_command": "do(action=\"Scroll Down\")",
+      "stop": "Same action for 5 times",
+      "scorer_input": "Early stop: Same action for 5 times",
+      "reference": {
+        "must_include": [
+          "25"
+        ]
+      },
+      "released_score": 0,
+      "blank_diagnostic_score": 0
+    },
+    {
+      "task_id": 47,
+      "intent": "Compare the payment difference of the last 4 cancelled orders and completed orders",
+      "decisions": 16,
+      "last_reply": "<answer> exit(message=\"The task of comparing payment difference of the last 4 cancelled orders and completed orders requires access to order details, which are not visible in the current simplified HTML. Please provide the full HTML or navigate to the orders page to retrieve this information.\") </answer>",
+      "last_command": "exit(message=\"The task of comparing payment difference of the last 4 cancelled orders and completed orders requires access to order details, which are not visible in the current simplified HTML. Please provide the full HTML or navigate to the orders page to retrieve this information.\")",
+      "stop": "exit",
+      "scorer_input": "The task of comparing payment difference of the last 4 cancelled orders and completed orders requires access to order details, which are not visible in the current simplified HTML. Please provide the full HTML or navigate to the orders page to retrieve this information.",
+      "reference": {
+        "must_include": [
+          "194.25"
+        ]
+      },
+      "released_score": 0,
+      "blank_diagnostic_score": 0
+    }
+  ]
+}

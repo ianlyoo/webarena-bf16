@@ -1,0 +1,119 @@
+[
+  {
+    "task_id": 73,
+    "intent": "Tell me who has made the most contributions, in terms of number of commits, to the Pytorch GAN project",
+    "same_first_messages": false,
+    "reference": "Erik Linder-Norén",
+    "primary": {
+      "project": "a11y-syntax-highlighting",
+      "branch": "main",
+      "observed_commits": 29,
+      "command": "exit(message=\"Eric Bailey has made the most contributions to the Pytorch GAN project with 29 commits.\")",
+      "decision": 6,
+      "messages_sha256": "f2f8536a766a7015ce2b9fbea06625937a435437badb8475092851824b37fd4d",
+      "score": 0
+    },
+    "native": {
+      "project": "PyTorch-GAN",
+      "branch": "master",
+      "observed_commits": 85,
+      "command": "exit(message=\"Erik Linder-Norén has made the most contributions to the PyTorch GAN project with 85 commits.\")",
+      "decision": 6,
+      "messages_sha256": "3c7594db3176040245bff4fcc53eac4343199c8c5f4627bb06042297024dfc26",
+      "score": 1
+    }
+  },
+  {
+    "task_id": 87,
+    "intent": "Pull up the description page of Carnegie Music Hall on Map",
+    "same_first_messages": true,
+    "check": {
+      "url": "last",
+      "locator": "document.querySelector('[id=\"sidebar_content\"').outerText",
+      "required_contents": {
+        "must_include": [
+          "Carnegie Music Hall"
+        ]
+      }
+    },
+    "required_name": "Carnegie Music Hall",
+    "primary": {
+      "final_path": "/",
+      "selected_by_scorer": "\n  Not Found\n  \n    \n  \n\n  Sorry, way #154257484 could not be found.\n",
+      "contains_name": false,
+      "decisions_with_search_result": [
+        4,
+        14,
+        17,
+        21,
+        25
+      ],
+      "decisions_with_missing_way": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "stop": "Reach max steps 30",
+      "score": 0
+    },
+    "native": {
+      "final_path": "/search",
+      "selected_by_scorer": "Search Results\nResults from OpenStreetMap Nominatim\nTheatre Carnegie Music Hall, Forbes Avenue, North Oakland, Pittsburgh, Allegheny County, 15213, United States\nMore results",
+      "contains_name": true,
+      "decisions_with_search_result": [
+        2,
+        5,
+        10,
+        13,
+        16,
+        20,
+        24,
+        28
+      ],
+      "decisions_with_missing_way": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        29,
+        30
+      ],
+      "stop": "Reach max steps 30",
+      "score": 1
+    }
+  }
+]

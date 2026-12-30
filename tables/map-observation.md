@@ -1,0 +1,1 @@
+In both map views, “Philadelphia, PA” selected the Philadelphia Museum of Art (489 km) and “Philadelphia, Pennsylvania” selected a point in Bensalem (500 km). Both routes displayed 5 h 45 min. The time alone could not identify the destination.
